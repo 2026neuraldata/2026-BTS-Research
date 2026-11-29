@@ -12,7 +12,7 @@ errors=[]
 def parse_date(s):return datetime.strptime('2026/'+s,'%Y/%m/%d').date()
 if len(by_id)!=len(tasks):errors.append('Duplicate task ID')
 pauses=[(parse_date(x['start']),parse_date(x['end']),x['reason']) for x in cfg['dates']['non_working_periods']]
-statuses={'planned','in_progress','review','done','blocked','conditional','deferred','artifact_present','reported'}
+statuses={'cancelled','planned','in_progress','review','done','blocked','conditional','deferred','artifact_present','reported'}
 for t in tasks:
     try: start,end=map(parse_date,[t['start'],t['due']])
     except ValueError: errors.append(f"{t['id']}: invalid date");continue
@@ -24,7 +24,12 @@ for t in tasks:
         if not t[k].strip():errors.append(f"{t['id']}: missing {k}")
     for dep in filter(None,t['dependencies'].split(';')):
         if dep not in by_id:errors.append(f"{t['id']}: unknown dependency {dep}")
+        elif t['status']!='cancelled' and by_id[dep]['status']=='cancelled':errors.append(f"{t['id']}: active task depends on cancelled task {dep}")
         elif parse_date(by_id[dep]['due'])>parse_date(t['due']):errors.append(f"{t['id']}: dependency due after dependent")
+# Cancelled meeting is retained as history, never a completed meeting.
+if by_id.get('G03',{}).get('status')!='cancelled':errors.append('G03 must remain cancelled')
+if by_id.get('G03',{}).get('dependencies')!='G02':errors.append('G03 history dependency must be G02 only')
+if '11/29' in cfg['dates']['meeting_days']:errors.append('Cancelled meeting remains in meeting_days')
 seen=set();active=set()
 def visit(id):
     if id in active:errors.append('Dependency cycle: '+id);return

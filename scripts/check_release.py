@@ -1,12 +1,12 @@
 """Static checks for the public repository. No network or private evaluation data required.
 Run from the complete checkout; --inventory is for an explicitly partial review copy.
---release validates the selected manifest (defaults to the 11/28 supplement revision).
+--release validates the selected manifest (defaults to the 11/29 schedule change).
 """
 import argparse,csv,fnmatch,hashlib,json,posixpath,re,subprocess,sys
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1]
-ap=argparse.ArgumentParser();ap.add_argument('--release',action='store_true');ap.add_argument('--manifest',default='docs/SUPPLEMENT_MANIFEST_20261128.json');ap.add_argument('--inventory',type=Path,help='verified remote path inventory for partial review only');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--release',action='store_true');ap.add_argument('--manifest',default='docs/SCHEDULE_CHANGE_MANIFEST_20261129.json');ap.add_argument('--inventory',type=Path,help='verified remote path inventory for partial review only');a=ap.parse_args()
 errors=[]
 def fail(msg):errors.append(msg)
 def read(p):return (ROOT/p).read_text(encoding='utf-8-sig')
@@ -60,7 +60,7 @@ from datetime import datetime
 cfg=jsonfile('config.yaml');year=cfg['project']['year'];tasks=list(csv.DictReader(read('management/tasks.csv').splitlines()));by={t['id']:t for t in tasks}
 def dt(s):return datetime.strptime(f'{year}/{s}','%Y/%m/%d').date()
 if len(by)!=len(tasks):fail('duplicate task IDs')
-allowed={'planned','in_progress','review','done','blocked','conditional','deferred','artifact_present','reported'}
+allowed={'cancelled','planned','in_progress','review','done','blocked','conditional','deferred','artifact_present','reported'}
 for t in tasks:
  try:
   start,end=dt(t['start']),dt(t['due'])
@@ -69,8 +69,26 @@ for t in tasks:
   if t['status'] not in allowed:fail('unknown task status: '+t['id'])
   for dep in filter(None,t['dependencies'].split(';')):
    if dep not in by:fail('missing dependency: '+dep)
+   elif t['status']!='cancelled' and by[dep]['status']=='cancelled':fail('active task depends on cancelled task: '+t['id']+' -> '+dep)
    elif dt(by[dep]['due'])>end:fail('dependency deadline after task: '+t['id'])
  except (ValueError,KeyError) as e:fail(str(e))
+# Current instructions only: dated records and immutable manifests are history.
+if by.get('G03',{}).get('status')!='cancelled':fail('G03 must remain cancelled')
+if by.get('G03',{}).get('dependencies')!='G02':fail('G03 history dependency must be G02 only')
+if '11/29' in cfg['dates']['meeting_days']:fail('Cancelled meeting remains in meeting_days')
+if '취소' not in by.get('G03',{}).get('title',''):fail('G03 cancellation title missing')
+schedule_paths=['README.md','PROGRESS.md','docs/TEAM_TASKS.md','docs/ROADMAP.md','docs/DECISIONS.md','docs/EVALUATION_PROTOCOL.md','docs/EVALUATION_ACCESS_CONTROL.md','docs/PDF_EVIDENCE_SPEC.md','docs/DOCUMENT_CONTROL.md','docs/POSTER_PLAN.md','deliverables/C/C01/README.md']
+for path in schedule_paths:
+ text=read(path)
+ for phrase in ['meeting_1129.md','G03/C07','G02/G03','G03 확인 결과','G03 실행 범위 확인','11/29 제출할 실제 PDF','11/28–11/29']:
+  if phrase in text:fail('obsolete schedule instruction: '+path+' : '+phrase)
+ for line in text.splitlines():
+  # Explicit cancellation/transfer notices are allowed; affirmative meeting instructions are not.
+  if re.search(r'G03.{0,12}(?:참석|회의 개최|회의 진행|회의록 제출|통과 후|승인 후)',line) and not re.search(r'취소|이관|금지|아님',line):
+   fail('cancelled meeting execution instruction: '+path)
+for t in tasks:
+ if t['status']!='cancelled' and 'meeting_1129.md' in t['deliverables']:fail('cancelled meeting minutes required: '+t['id'])
+ if dt(t['due'])<dt('12/3') and 'G04' in t['dependencies'].split(';'):fail('pre-12/3 task depends on G04: '+t['id'])
 seen=set();visiting=set()
 def visit(k):
  if k in visiting:fail('cycle: '+k);return

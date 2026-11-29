@@ -11,7 +11,7 @@ def write_view(path, content):
   if not path.exists() or path.read_bytes()!=content.encode('utf-8'): raise SystemExit('OUTDATED: '+str(path))
  else: path.write_text(content,encoding='utf-8')
 colors={'H':'⚪','D':'🔵','E':'🟢','L':'🟣','C':'🟠','G':'🔴','P':'🟡'}
-labels={'planned':'예정','in_progress':'진행 중','done':'완료','blocked':'진행 불가','conditional':'조건부','deferred':'보류','artifact_present':'산출물 확인','reported':'구현 보고','review':'검토 중'}
+labels={'cancelled':'취소','planned':'예정','in_progress':'진행 중','done':'완료','blocked':'진행 불가','conditional':'조건부','deferred':'보류','artifact_present':'산출물 확인','reported':'구현 보고','review':'검토 중'}
 def badge(id):return colors[id[0]]+' **'+id+'**'
 def deps(t):return ', '.join(badge(x) for x in t['dependencies'].split(';') if x) or '없음'
 def period(t):return t['start'] if t['start'] == t['due'] else t['start']+'–'+t['due']
