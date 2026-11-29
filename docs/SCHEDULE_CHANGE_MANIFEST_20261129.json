@@ -1,0 +1,117 @@
+{
+  "base_commit": "f89e3bb5962a850eb08c36350e0a8dc05f45f24e",
+  "revision": "2026-11-29_schedule_change",
+  "scope": "Cancel G03; transfer agenda to G04; extend only D03/E03/L04/C04 to 11/30; preserve execution gates and final deadlines",
+  "replace_files": [
+    {
+      "path": "PROGRESS.md",
+      "new_git_blob_sha1": "d6771de0bf711e6072d9b28e63144897eea6a7fc",
+      "new_sha256": "1e2197613d668a5d655906e3eef746facdfee0cb385109b519d56251eba7f0a4"
+    },
+    {
+      "path": "README.md",
+      "new_git_blob_sha1": "bf9314f1606df5642ff7bcb964c3bd1ccaa1d25f",
+      "new_sha256": "31122fdacd15ac12adcf868d2344cbc95585f0b9f723e53acd3ebaac5d876afc"
+    },
+    {
+      "path": "config.yaml",
+      "new_git_blob_sha1": "bd60296beed104ec7d81e17a52c09e5cbc629221",
+      "new_sha256": "d7cda8c881ea96e3ee0d2eda79ee1c5b63c6d0271e2ffab3f6281743c7a60367"
+    },
+    {
+      "path": "deliverables/C/C01/README.md",
+      "new_git_blob_sha1": "796012d911cbed252d24815f84c714310117e68c",
+      "new_sha256": "977e585c2d7fb9df7acb738e606ab1dcee1525cd27eba0604d6732a99e91f39c"
+    },
+    {
+      "path": "deliverables/G/G01/meeting_agenda_1128.md",
+      "new_git_blob_sha1": "6fc7cdadce46616209dbeef691e7042c01d30824",
+      "new_sha256": "0d97405eeca65d5e530316870ee5c68e84fd0478ea53bdf3e835d1876696654f"
+    },
+    {
+      "path": "deliverables/G/G02/meeting_1128.md",
+      "new_git_blob_sha1": "ff863534641499246e81f538e59e852343f0a562",
+      "new_sha256": "8f9999bc023b7d7f1b42ded744cc829123b4293dfd6c6a81818de0f49ab0906a"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "new_git_blob_sha1": "b02d9a7a186898cdc063d55cf747929f52504a90",
+      "new_sha256": "4eef8ae98e0271b1644e908127cb84530b652d1714fa36dde41a2d6c8df19b3f"
+    },
+    {
+      "path": "docs/DOCUMENT_CONTROL.md",
+      "new_git_blob_sha1": "505ff6f07ba9c8261b530a56ffc4764210562fca",
+      "new_sha256": "2b4c374b3d4ce22d624a49f29348a9d11071bc422b134cdcc93968aac36b90f4"
+    },
+    {
+      "path": "docs/EVALUATION_ACCESS_CONTROL.md",
+      "new_git_blob_sha1": "19bdc2aad31b7f20a7aeececdd1ff23d2fd1eaef",
+      "new_sha256": "e38b0be1e965b589084e8e2c3c8ce90dfb3255db701e96f674b21d88e6a661a9"
+    },
+    {
+      "path": "docs/EVALUATION_PROTOCOL.md",
+      "new_git_blob_sha1": "4fcf6fbcdb3dc0f83b902f6f961112eb3bebdcc8",
+      "new_sha256": "9e7a5b28552fd03072c7cdd094b1d16fee2a85fcbaa2748d20c11b8892cc5fe4"
+    },
+    {
+      "path": "docs/HISTORY_INDEX.md",
+      "new_git_blob_sha1": "07997307fb6438c54f6b9090b0d2243f389e0577",
+      "new_sha256": "ad1b6411147abbe2f19b1ab277484504b5ba725a92cd46d6717bc7aeec735170"
+    },
+    {
+      "path": "docs/PDF_EVIDENCE_SPEC.md",
+      "new_git_blob_sha1": "722150ccf3a03df9958e3db17f2b1fa8e8da59d7",
+      "new_sha256": "0434a473a936b488725dc5e3b6e6422f122b9e49abecbdd4d150748874d5f3b5"
+    },
+    {
+      "path": "docs/POSTER_PLAN.md",
+      "new_git_blob_sha1": "af7807bb6dcb0d075a8ebe39c828361e9f401ba3",
+      "new_sha256": "5318315504d29b00b9f4d2e3c9a54f0d136dad13089bd657d360796213ee9de4"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "new_git_blob_sha1": "9221ed45020282c76da57edb3b98b618fff5982e",
+      "new_sha256": "bcbc687d1e9a66b2379dd38ecd71ea2cd960ffd2fe6a74ce08fab11df4d8c6bd"
+    },
+    {
+      "path": "docs/SCHEDULE_CHANGE_20261129.md",
+      "new_git_blob_sha1": "1d15496c4a044a24ff3093cb11f77d27ccf3b853",
+      "new_sha256": "68a11e2dee5250b8fed6343ab13ca483318119723a57786d02522b222c910159"
+    },
+    {
+      "path": "docs/SCHEDULE_CHANGE_GUIDE_20261129.pdf",
+      "new_git_blob_sha1": "a18112f6a93d2a8921b3e054fcc6eed4c373770a",
+      "new_sha256": "921bd69f76e1f349bfb70687dce984f60e2720f2fdce80043c894d890e9f4774"
+    },
+    {
+      "path": "docs/TEAM_TASKS.md",
+      "new_git_blob_sha1": "897483c4bb6ab64538386b744f4de1b9d9f1c675",
+      "new_sha256": "d5405e8a2c90e3f415c5d3ae7557ddbc3583f8c05c77d7adc7a3258425b783db"
+    },
+    {
+      "path": "management/milestones.csv",
+      "new_git_blob_sha1": "e48d1b35866207f838f1000e5fbe683683b1e67a",
+      "new_sha256": "8c5889dbce0377af2eb0999e323dd5e7bc83da2fd7cd65d58370009a83577dca"
+    },
+    {
+      "path": "management/tasks.csv",
+      "new_git_blob_sha1": "141d1e8ec9af3d7d7447b4666a2401a0333a3f4a",
+      "new_sha256": "3c0603ade11efe28f6ab356d70176e1628672a2d0b5fd2671ba490f60254ad8e"
+    },
+    {
+      "path": "scripts/check_plan.py",
+      "new_git_blob_sha1": "5e962721fff8d6c52c393ca959ff351852eb69eb",
+      "new_sha256": "ed1ab400a367accaab7f1f3cc81594280c5c40394c4d82bae8de5d3ba157dbb3"
+    },
+    {
+      "path": "scripts/check_release.py",
+      "new_git_blob_sha1": "c32bbaa0260277041b7c4a6c1ea0c51c9d92889c",
+      "new_sha256": "2568bd7c5736a52f2c5230ee30b46c02002cd1ac705f99091aad39cef50653e3"
+    },
+    {
+      "path": "scripts/update_trackers.py",
+      "new_git_blob_sha1": "58adf7dfde51e4d061ff128b8f74eb5a425767b9",
+      "new_sha256": "d7e534cc10f6e1634ed0dfe62f782ae7c9a7565203e9330920e320a48a2ca282"
+    }
+  ]
+}
