@@ -1,0 +1,9 @@
+{
+  "commit": "13cf561dd0252576a641fa5544838745ad253ce5",
+  "code_sha256": {
+    "runner.py": "344af7f4ce60794cc67ce35ad2b6c836a3da9731ab5f855167ea487fff9bd723",
+    "logic.py": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476"
+  },
+  "status": "submitted_requires_correction",
+  "note": "Code identity only; not final-run approval."
+}
