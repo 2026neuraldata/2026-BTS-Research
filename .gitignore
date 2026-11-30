@@ -52,3 +52,6 @@ literature_pages.json.gz
 judge_prompt_manual.md
 candidate_judge_scores.csv
 judge_comparison.csv
+
+# C03 private PDF-derived index
+**/eval_runner/index/
