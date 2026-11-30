@@ -21,3 +21,5 @@
 - 11/28 보완사항 R01–R06: [배포 manifest](SUPPLEMENT_MANIFEST_20261128.json) · [지침서](SUPPLEMENT_GUIDE_20261128.pdf). 기존 회의·C02 manifest와 원본 해시는 해당 배포 이력으로 보존.
 
 - 11/29 G03 취소·G04 안건 이관 및 4개 업무 11/30 연장: [변경 기록](SCHEDULE_CHANGE_20261129.md) · [최종 지침서](SCHEDULE_CHANGE_GUIDE_20261129.pdf) · [배포 manifest](SCHEDULE_CHANGE_MANIFEST_20261129.json). 현행 [일정](ROADMAP.md)·[업무표](TEAM_TASKS.md) 우선, 이전 PDF·manifest 원본 유지.
+
+- 11/30 C03 제출 접수·검토: [검토 결과](../deliverables/C/C03/REVIEW.md) · [배포 manifest](C03_REVIEW_MANIFEST_20261130.json). 원본 제출 코드·이전 일정 기록 보존, 현행 C03 상태는 조건부.
