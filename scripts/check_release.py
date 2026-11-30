@@ -6,7 +6,7 @@ import argparse,csv,fnmatch,hashlib,json,posixpath,re,subprocess,sys
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1]
-ap=argparse.ArgumentParser();ap.add_argument('--release',action='store_true');ap.add_argument('--manifest',default='docs/C03_REVIEW_MANIFEST_20261130.json');ap.add_argument('--inventory',type=Path,help='verified remote path inventory for partial review only');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--release',action='store_true');ap.add_argument('--manifest',default='docs/C03_PATCH_MANIFEST_20261130.json');ap.add_argument('--inventory',type=Path,help='verified remote path inventory for partial review only');a=ap.parse_args()
 errors=[]
 def fail(msg):errors.append(msg)
 def read(p):return (ROOT/p).read_text(encoding='utf-8-sig')
@@ -19,7 +19,7 @@ if (ROOT/'.git').exists():
 inventory=files|set(json.loads(a.inventory.read_text())) if a.inventory else files
 for path in sorted(files):
  name=posixpath.basename(path)
- bad=['questions.jsonl','gold.jsonl','source_page_mapping.csv','scoring_rubric.md','split_manifest.csv','calibration_data.jsonl','calibration_split.csv','*responses.jsonl','*judge_scores.csv','human_scores.csv','human_judge_comparison.csv','pairwise_results.csv','judge_selection_data.jsonl','judge_selection_questions.jsonl','candidate_judge_outputs.jsonl','approved_reference_scores.csv','judge_blind.jsonl','judge_run_log.csv','response_score_differences.csv','run_logs.jsonl','access_control_check.csv','pilot_errors.csv','error_analysis.csv','judge_prompt*.md','judge_comparison.csv','L03_judge_packet_*.md','L03_judge_prompt.md','selection_gold*.md','selection_questions*.md','search_eval.json','eval_search.py','test_logic.py','literature_pages.json.gz','*.zip','*.pem','*.key']
+ bad=['questions.jsonl','gold.jsonl','source_page_mapping.csv','scoring_rubric.md','split_manifest.csv','calibration_data.jsonl','calibration_split.csv','*responses.jsonl','*judge_scores.csv','human_scores.csv','human_judge_comparison.csv','pairwise_results.csv','judge_selection_data.jsonl','judge_selection_questions.jsonl','candidate_judge_outputs.jsonl','approved_reference_scores.csv','judge_blind.jsonl','judge_run_log.csv','response_score_differences.csv','run_logs.jsonl','access_control_check.csv','pilot_errors.csv','error_analysis.csv','judge_prompt*.md','judge_comparison.csv','L03_judge_packet_*.md','L03_judge_prompt.md','selection_gold*.md','selection_questions*.md','search_eval.json','eval_search.py','test_logic.py','literature_pages.json.gz','pages.json.gz','*.zip','*.pem','*.key']
  if any(fnmatch.fnmatchcase(name,x) for x in bad) or (name.startswith('.env') and name!='.env.example') or {'private','raw_sources'}&set(path.split('/')):fail('private/secret candidate path: '+path)
  if path.endswith(('.md','.csv','.json','.yaml','.py','.txt','.toml','.bat')):
   try:s=read(path)
