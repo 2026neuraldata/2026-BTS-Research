@@ -65,6 +65,11 @@
       "path": "submission_manifest.json",
       "sha256": "3c1504f48c9fb2f91bedd5071665a1008b274612188287f993b4a25481571fad",
       "bytes": 5672
+    },
+    {
+      "path": "app/eval_runner/release.json",
+      "sha256": "a26db0b42e7bc6c082ef41d367c2dd97f0a7c1ced184849b6bf2cb3f5cc6b2a9",
+      "bytes": 353
     }
   ],
   "excluded": [
