@@ -143,6 +143,33 @@ def test_malformed_json_is_format_failure_without_retry():
     assert rec["format_failure"] and len(m.calls) == 1
 
 
+@pytest.mark.parametrize("ans", [
+    {"selected_option": "B"},                                                  # evidence/sources 누락
+    {"selected_option": "Z", "evidence": "e", "sources": []},                  # 선택지 밖
+    {"selected_option": ["B"], "evidence": "e", "sources": []},                # 배열 선택지
+    {"selected_option": "B", "evidence": 1, "sources": []},                    # 자료형
+    {"selected_option": "B", "evidence": "e", "sources": "S018"},
+    {"selected_option": "B", "evidence": "e", "sources": [], "extra": 1},      # 추가 키
+    ["B"],
+])
+def test_schema_violation_is_format_failure(ans):
+    m = Mock(resp([text(json.dumps(ans))]))
+    rec = runner.run_one(Q, "A", m, None)
+    assert rec["format_failure"] and rec["failure_reason"].startswith("format_failure")
+    assert rec["selected_option"] is None and rec["response"] == json.dumps(ans) and len(m.calls) == 1
+
+
+def test_abnormal_stop_is_format_failure():
+    rec = runner.run_one(Q, "A", Mock(resp([FINAL], stop="max_tokens")), None)
+    assert rec["format_failure"] and "max_tokens" in rec["failure_reason"] and rec["selected_option"] is None
+
+
+def test_null_abstain_is_valid():
+    m = Mock(resp([text(json.dumps({"selected_option": None, "evidence": "근거 부족", "sources": []}))]))
+    rec = runner.run_one(Q, "A", m, None)
+    assert not rec["format_failure"] and rec["failure_reason"] is None and rec["selected_option"] is None
+
+
 @pytest.mark.parametrize("status", [None, 429, 500, 529])
 def test_transport_error_retried_once_and_logged(status):
     m = Mock(api_error(status), resp([FINAL]))

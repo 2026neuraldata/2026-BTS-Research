@@ -77,14 +77,26 @@ def corpus_hash(hashes):
 
 # ---------- 허용 자료 색인 ----------
 
+# 11/30 허용 PDF 2종에서 새로 추출해 기존 캐시와 3516쪽 전부 일치 확인한 색인 내용 해시 (pypdf 추출 결과 기준).
+INDEX_PAGES_SHA256 = "c4725aa79ef6d55dcf896b9d81b729433b7102b0b2b94cf6c3ed92d4951e3a0e"
+
+
+def pages_hash(pages):
+    return hashlib.sha256(json.dumps(pages, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
 def load_pages():
-    """S021/S022 쪽별 본문. 색인 파일은 corpus 해시에 묶여 있어 PDF가 바뀌면 다시 만든다."""
+    """S021/S022 쪽별 본문. 캐시는 sig만 믿지 않고 내용 해시가 고정값과 같을 때만 쓴다.
+    다르면 허용 PDF에서 다시 추출하고, 그 결과도 고정값과 다르면 실행하지 않는다 (ValueError)."""
     sig = {sid: ALLOWED[sid][1] for sid in PDF_IDS}
     if INDEX.exists():
-        with gzip.open(INDEX, "rt", encoding="utf-8") as f:
-            cached = json.load(f)
-        if cached["sig"] == sig:
-            return cached["pages"]
+        try:
+            with gzip.open(INDEX, "rt", encoding="utf-8") as f:
+                cached = json.load(f)
+            if cached["sig"] == sig and pages_hash(cached["pages"]) == INDEX_PAGES_SHA256:
+                return cached["pages"]
+        except (OSError, ValueError, KeyError, TypeError):
+            pass  # 깨진 캐시 → 다시 만든다
     from pypdf import PdfReader
 
     pages = []
@@ -95,6 +107,8 @@ def load_pages():
             except Exception:  # 깨진 쪽 하나 때문에 색인 전체를 잃지 않게
                 text = ""
             pages.append({"source_id": sid, "title": sid, "page": i, "text": text})
+    if pages_hash(pages) != INDEX_PAGES_SHA256:
+        raise ValueError(f"색인 내용 해시 불일치: {pages_hash(pages)} (pypdf 버전 차이 등 확인 후 고정값 갱신)")
     INDEX.parent.mkdir(exist_ok=True)
     with gzip.open(INDEX, "wt", encoding="utf-8") as f:
         json.dump({"sig": sig, "pages": pages}, f)
@@ -233,6 +247,25 @@ def answer_schema(options):
             "properties": {"selected_option": {"anyOf": [{"type": "string", "enum": list(options)}, {"type": "null"}]},
                            "evidence": {"type": "string"},
                            "sources": {"type": "array", "items": {"type": "string"}}}}
+
+
+def answer_error(ans, options):
+    """answer_schema 전체를 로컬에서 다시 검사한다. 위반 사유 문자열, 통과면 None (null 기권은 통과)."""
+    if not isinstance(ans, dict):
+        return f"not an object: {type(ans).__name__}"
+    keys = {"selected_option", "evidence", "sources"}
+    if keys - ans.keys():
+        return f"missing keys: {sorted(keys - ans.keys())}"
+    if ans.keys() - keys:
+        return f"extra keys: {sorted(ans.keys() - keys)}"
+    sel = ans["selected_option"]
+    if sel is not None and (not isinstance(sel, str) or sel not in options):
+        return f"selected_option not in options: {sel!r}"
+    if not isinstance(ans["evidence"], str):
+        return f"evidence not a string: {type(ans['evidence']).__name__}"
+    if not isinstance(ans["sources"], list) or not all(isinstance(s, str) for s in ans["sources"]):
+        return "sources not a list of strings"
+    return None
 
 
 def render(q):
@@ -376,11 +409,18 @@ def run_one(q, variant, cl, pages=None, author=None):
             rec["stop_details"] = {"category": getattr(sd, "category", None),
                                    "explanation": getattr(sd, "explanation", None)} if sd else None
         else:
-            try:
-                ans = json.loads(text)
-                rec["selected_option"] = ans["selected_option"]
-            except (ValueError, KeyError, TypeError):
-                rec["format_failure"] = True  # 재호출하지 않는다 (L02 retry_policy)
+            # 형식 오류는 재호출하지 않고 실패로 기록한다 (L02 retry_policy). 원문은 rec["response"]에 보존.
+            if r.stop_reason not in ("end_turn", "stop_sequence"):
+                err = f"abnormal stop_reason: {r.stop_reason}"
+            else:
+                try:
+                    err = answer_error(json.loads(text), q["options"])
+                except ValueError as e:
+                    err = f"invalid JSON: {e}"
+            if err:
+                rec["format_failure"], rec["failure_reason"] = True, f"format_failure: {err}"
+            else:
+                rec["selected_option"] = json.loads(text)["selected_option"]
     except Exception as e:
         rec["failure_reason"] = f"{type(e).__name__}: {e}"
     rec["latency_s"] = round(time.time() - t0, 2)

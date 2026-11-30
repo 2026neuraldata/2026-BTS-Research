@@ -47,3 +47,15 @@ def test_not_the_app_cache():
     app_cache = runner.HERE.parent / "literature_pages.json.gz"
     assert runner.INDEX.resolve() != app_cache.resolve()
     assert runner.INDEX.resolve().parent.parent == runner.HERE.resolve()
+
+
+def test_tampered_cache_is_not_trusted(tmp_path, monkeypatch, index):
+    """sig는 맞지만 비허용 source_id를 넣은 캐시 → 그대로 쓰지 않고 PDF에서 다시 만든다."""
+    bad = tmp_path / "pages.json.gz"
+    with gzip.open(bad, "wt", encoding="utf-8") as f:
+        json.dump({"sig": index["sig"], "pages": index["pages"] + [{"source_id": "GOLD", "title": "x", "page": 1,
+                                                                     "text": "leak"}]}, f)
+    monkeypatch.setattr(runner, "INDEX", bad)
+    pages = runner.load_pages()
+    assert {p["source_id"] for p in pages} == set(runner.PDF_IDS)
+    assert runner.pages_hash(pages) == runner.INDEX_PAGES_SHA256
