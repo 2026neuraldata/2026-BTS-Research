@@ -1,20 +1,20 @@
 {
   "task_id": "C03",
   "review_date": "2026-11-30",
-  "status": "submitted_requires_correction",
+  "status": "code_patch_applied_runtime_evidence_pending",
   "source_zip_sha256": "14704e97d73094c7ea646184285e2cfaaae545dc2bc8cbfd8420d2d2cced3d62",
   "original_manifest": "submission_manifest.json",
   "review": "REVIEW.md",
   "public_files": [
     {
       "path": "README.md",
-      "sha256": "4b860840e38b6ef669071080db0e59ea45305702a1b0eac8762b9ff88ca089d8",
-      "bytes": 3623
+      "sha256": "5e547a6e1a55119d7bc3b65f917426ef619245013ab2055a9344926954889d57",
+      "bytes": 3886
     },
     {
       "path": "REVIEW.md",
-      "sha256": "1c6abdf0a95fa306ed1b47646c82e31305d29e91101b98feafa149fd4b75341d",
-      "bytes": 6110
+      "sha256": "73f7f18f89bb6196a1fac2c7d218a00d855151d412b20dbdfa58e2f674e93d7e",
+      "bytes": 7981
     },
     {
       "path": "app/app.py",
@@ -23,13 +23,23 @@
     },
     {
       "path": "app/eval_runner/check_access.py",
-      "sha256": "5e162d13ccc56dcce661e299d2414edbade11ff1b6884e705204b27dd303058d",
-      "bytes": 10840
+      "sha256": "1e17cf46ae19a758b45e46a4644888a9439c1a2fc50ed15460720bdd978d16fd",
+      "bytes": 11554
+    },
+    {
+      "path": "app/eval_runner/release.json",
+      "sha256": "7534574a3c57e4809c3a48cb6530cc2061d0486af43f7b05ec058a66d5f9f99c",
+      "bytes": 251
     },
     {
       "path": "app/eval_runner/runner.py",
-      "sha256": "344af7f4ce60794cc67ce35ad2b6c836a3da9731ab5f855167ea487fff9bd723",
-      "bytes": 25552
+      "sha256": "1a28fb22a3ae81729f38b262f904267d83cdec2ffc636a15bb24356adf16abda",
+      "bytes": 27794
+    },
+    {
+      "path": "app/eval_runner/test_check_access.py",
+      "sha256": "e50c6e93d3085c1944018b3b0aaa014faa48f72f42d8c358c585f7b6caa59bae",
+      "bytes": 1405
     },
     {
       "path": "app/eval_runner/test_fixture.py",
@@ -38,13 +48,13 @@
     },
     {
       "path": "app/eval_runner/test_index.py",
-      "sha256": "eaf30a6d96bbeeb3d3a525dd97cafe9c6b3675903e837506ac49c029d7743b36",
-      "bytes": 1739
+      "sha256": "b3a9127ddaa8d6fe3283968d1e3c5653fbcd672c78ecb4cb75fb43e4fb2fed4e",
+      "bytes": 2436
     },
     {
       "path": "app/eval_runner/test_runner.py",
-      "sha256": "d2420aa1f62f9d31f45c66a1698da10263845420d732cf9b62f53535e8aeb27f",
-      "bytes": 12977
+      "sha256": "90f6c4cae193252087c6318f17cb252cb1c454abb0b528231c7e3e5235c2f6ae",
+      "bytes": 14430
     },
     {
       "path": "app/fixtures/synthetic_jar.csv",
@@ -65,11 +75,6 @@
       "path": "submission_manifest.json",
       "sha256": "3c1504f48c9fb2f91bedd5071665a1008b274612188287f993b4a25481571fad",
       "bytes": 5672
-    },
-    {
-      "path": "app/eval_runner/release.json",
-      "sha256": "a26db0b42e7bc6c082ef41d367c2dd97f0a7c1ced184849b6bf2cb3f5cc6b2a9",
-      "bytes": 353
     }
   ],
   "excluded": [
@@ -81,5 +86,7 @@
     "internal/dev_responses.jsonl",
     "internal/payloads.jsonl",
     "regression_test.csv"
-  ]
+  ],
+  "patch_zip_sha256": "16505782992db4fa0d1a66f8019513e92d66b4ff63476bec1840a6aaf575f077",
+  "code_commit": "068b1a6eec0415019693e3f767ced80e6c88b532"
 }
