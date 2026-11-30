@@ -1,0 +1,80 @@
+{
+  "task_id": "C03",
+  "review_date": "2026-11-30",
+  "status": "submitted_requires_correction",
+  "source_zip_sha256": "14704e97d73094c7ea646184285e2cfaaae545dc2bc8cbfd8420d2d2cced3d62",
+  "original_manifest": "submission_manifest.json",
+  "review": "REVIEW.md",
+  "public_files": [
+    {
+      "path": "README.md",
+      "sha256": "4b860840e38b6ef669071080db0e59ea45305702a1b0eac8762b9ff88ca089d8",
+      "bytes": 3623
+    },
+    {
+      "path": "REVIEW.md",
+      "sha256": "1c6abdf0a95fa306ed1b47646c82e31305d29e91101b98feafa149fd4b75341d",
+      "bytes": 6110
+    },
+    {
+      "path": "app/app.py",
+      "sha256": "4528d1d7bd9180ff99b70873650d7fa9818e6d9765ee4fbcf4772e75e19755a4",
+      "bytes": 18699
+    },
+    {
+      "path": "app/eval_runner/check_access.py",
+      "sha256": "5e162d13ccc56dcce661e299d2414edbade11ff1b6884e705204b27dd303058d",
+      "bytes": 10840
+    },
+    {
+      "path": "app/eval_runner/runner.py",
+      "sha256": "344af7f4ce60794cc67ce35ad2b6c836a3da9731ab5f855167ea487fff9bd723",
+      "bytes": 25552
+    },
+    {
+      "path": "app/eval_runner/test_fixture.py",
+      "sha256": "f0e2879dc88e985cb5eb42096894c0bee2ce28dd0e5b7a5bab7c3abcd47f39ac",
+      "bytes": 8005
+    },
+    {
+      "path": "app/eval_runner/test_index.py",
+      "sha256": "eaf30a6d96bbeeb3d3a525dd97cafe9c6b3675903e837506ac49c029d7743b36",
+      "bytes": 1739
+    },
+    {
+      "path": "app/eval_runner/test_runner.py",
+      "sha256": "d2420aa1f62f9d31f45c66a1698da10263845420d732cf9b62f53535e8aeb27f",
+      "bytes": 12977
+    },
+    {
+      "path": "app/fixtures/synthetic_jar.csv",
+      "sha256": "4cb5fdbf41d69a29b668d33b0049c85b113be6f2bb524940cb793572e1c06557",
+      "bytes": 1366
+    },
+    {
+      "path": "app/literature_sources.json",
+      "sha256": "b66b096940d5cc3c8bb92457136a596276ea46d1c60b8fa6f4fb520e0df6c2bc",
+      "bytes": 5447
+    },
+    {
+      "path": "app/logic.py",
+      "sha256": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+      "bytes": 33123
+    },
+    {
+      "path": "submission_manifest.json",
+      "sha256": "3c1504f48c9fb2f91bedd5071665a1008b274612188287f993b4a25481571fad",
+      "bytes": 5672
+    }
+  ],
+  "excluded": [
+    "app/eval_runner/dev_questions.jsonl",
+    "app/regression_test.py",
+    "app/test_logic.py",
+    "internal/access_control_check.csv",
+    "internal/dev_question_audit.json",
+    "internal/dev_responses.jsonl",
+    "internal/payloads.jsonl",
+    "regression_test.csv"
+  ]
+}

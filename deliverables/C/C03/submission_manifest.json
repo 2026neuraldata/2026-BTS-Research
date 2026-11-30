@@ -1,0 +1,158 @@
+{
+  "task_id": "C03",
+  "owner": "허재영",
+  "prepared": "2026-11-29",
+  "status": "steps 1-11 done incl. real API check; team decisions 2026-11-29 applied (observed pH priority, literature pH rules, DEV01 replaced); L04 handoff; final questions not run",
+  "c02_baseline_commit": "a780d88d30e07d7c6d7444aef95d89464dfdeb3d",
+  "repository_commit": null,
+  "code_sha256": {
+    "runner.py": "344af7f4ce60794cc67ce35ad2b6c836a3da9731ab5f855167ea487fff9bd723",
+    "logic.py": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476"
+  },
+  "access_control_check": {
+    "canary": "CANARY-ca75a904a033",
+    "pass": 14,
+    "fail": 0,
+    "not_tested": [
+      "AC15"
+    ]
+  },
+  "regression_test": {
+    "rows": 148,
+    "fail": 0,
+    "by_level": {
+      "로컬 계산": 100,
+      "mock 추출·가상 원문": 29,
+      "mock 추출·실제 원문": 8,
+      "실제 API·실제 원문": 11
+    }
+  },
+  "tests": {
+    "eval_runner_pytest": "91 passed",
+    "test_logic": "ok"
+  },
+  "app_data_pdfs_added": {
+    "Tunc2020_하수-침출수_FeCl3-Alum_응집 (GU J Sci 33-4 679-688).pdf": "012d59a801ba1a29f42f2a9f6e13e20186b1c9e85177090b3e90929d8baa50b1",
+    "Abdo2023_생활-산업혼합폐수_응집-생물-고도산화 (Desalin Water Treat 282 86-95).pdf": "758a2ff8ae244c4bc11e1f7f61ae940e697f2b298b9c0e90c5a267b587df3f8b"
+  },
+  "corpus_required": {
+    "jar_conditions.csv": "557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648",
+    "data_dictionary.csv": "ddebc86e1e90684917fb9469e106a50359f7124b2f96e3289bdce0b3263ffb82",
+    "S021.pdf": "6a3f80c3531dc94d4d519779d4b243af87332d840541df99356da372df8de55b",
+    "S022.pdf": "3dbcae47d8b253ff296be4b4d4ceed2a0ab6c7f4d5494f349e625710b040f50a"
+  },
+  "files": [
+    {
+      "path": "app/app.py",
+      "sha256": "4528d1d7bd9180ff99b70873650d7fa9818e6d9765ee4fbcf4772e75e19755a4",
+      "bytes": 18699,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/eval_runner/check_access.py",
+      "sha256": "5e162d13ccc56dcce661e299d2414edbade11ff1b6884e705204b27dd303058d",
+      "bytes": 10840,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/eval_runner/dev_questions.jsonl",
+      "sha256": "77ce88df0b3f767209bd5d0015a5d1583042f70f523acb3c43e07ecb468dbcb5",
+      "bytes": 1082,
+      "distribution": "internal_only"
+    },
+    {
+      "path": "app/eval_runner/runner.py",
+      "sha256": "344af7f4ce60794cc67ce35ad2b6c836a3da9731ab5f855167ea487fff9bd723",
+      "bytes": 25552,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/eval_runner/test_fixture.py",
+      "sha256": "f0e2879dc88e985cb5eb42096894c0bee2ce28dd0e5b7a5bab7c3abcd47f39ac",
+      "bytes": 8005,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/eval_runner/test_index.py",
+      "sha256": "eaf30a6d96bbeeb3d3a525dd97cafe9c6b3675903e837506ac49c029d7743b36",
+      "bytes": 1739,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/eval_runner/test_runner.py",
+      "sha256": "d2420aa1f62f9d31f45c66a1698da10263845420d732cf9b62f53535e8aeb27f",
+      "bytes": 12977,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/fixtures/synthetic_jar.csv",
+      "sha256": "4cb5fdbf41d69a29b668d33b0049c85b113be6f2bb524940cb793572e1c06557",
+      "bytes": 1366,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/literature_sources.json",
+      "sha256": "b66b096940d5cc3c8bb92457136a596276ea46d1c60b8fa6f4fb520e0df6c2bc",
+      "bytes": 5447,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/logic.py",
+      "sha256": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+      "bytes": 33123,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "app/regression_test.py",
+      "sha256": "904cb28e0f67b3d10bb045c8ed5083574a64b6ed0970402201e9cd97b6e02301",
+      "bytes": 30051,
+      "distribution": "internal_only"
+    },
+    {
+      "path": "app/test_logic.py",
+      "sha256": "5cb0635018f890cddf90d61446a504d75d45f54e645ac631dd45a02b7a56f122",
+      "bytes": 8721,
+      "distribution": "internal_only"
+    },
+    {
+      "path": "internal/access_control_check.csv",
+      "sha256": "9c20b00b2501a7266653284ac2c850e44493787582781cfd82dab1da0f543a41",
+      "bytes": 40162,
+      "distribution": "internal_only"
+    },
+    {
+      "path": "internal/dev_question_audit.json",
+      "sha256": "595f4ee6525ed5058efb5ae1dfdcf9af883cca43af01ee52dd6c5139642ed630",
+      "bytes": 1605,
+      "distribution": "internal_only"
+    },
+    {
+      "path": "internal/dev_responses.jsonl",
+      "sha256": "64d86a447a74e64df3cd3a30a4873889de50bd2ec72d30186834c72a244ac07a",
+      "bytes": 239627,
+      "distribution": "internal_only"
+    },
+    {
+      "path": "internal/payloads.jsonl",
+      "sha256": "2488b7d33a2da80d5ed192b1fd20867e59ff679eff660a8b2239476f1117c1b6",
+      "bytes": 105826,
+      "distribution": "internal_only"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1d4e4a54fe5159b221560954ff126ca80a396b8a1b4c95d9857b20e00df6a66b",
+      "bytes": 12576,
+      "distribution": "public_ok"
+    },
+    {
+      "path": "regression_test.csv",
+      "sha256": "017b569b6abf4644b522b51434271651218d26f04b652493790ac3c09e3d0b7e",
+      "bytes": 33987,
+      "distribution": "internal_only"
+    }
+  ],
+  "dev_questions": {
+    "direct_overlap_with_L01": 0,
+    "DEV01": "replaced with SYNTHETIC table lookup; old version partial overlap (Q4·Q6·Q8 measured values) recorded in internal/dev_question_audit.json"
+  }
+}
