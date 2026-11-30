@@ -23,3 +23,5 @@
 - 11/29 G03 취소·G04 안건 이관 및 4개 업무 11/30 연장: [변경 기록](SCHEDULE_CHANGE_20261129.md) · [최종 지침서](SCHEDULE_CHANGE_GUIDE_20261129.pdf) · [배포 manifest](SCHEDULE_CHANGE_MANIFEST_20261129.json). 현행 [일정](ROADMAP.md)·[업무표](TEAM_TASKS.md) 우선, 이전 PDF·manifest 원본 유지.
 
 - 11/30 C03 제출 접수·검토: [검토 결과](../deliverables/C/C03/REVIEW.md) · [배포 manifest](C03_REVIEW_MANIFEST_20261130.json). 원본 제출 코드·이전 일정 기록 보존, 현행 C03 상태는 조건부.
+
+- 11/30 C03 보완 코드 반영: [현행 검토 결과](../deliverables/C/C03/REVIEW.md) · [보완 배포 manifest](C03_PATCH_MANIFEST_20261130.json). 이전 제출·검토 manifest는 당시 이력으로 보존.

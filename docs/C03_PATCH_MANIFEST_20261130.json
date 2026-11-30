@@ -1,0 +1,82 @@
+{
+  "base_commit": "f8b897df855e2249c2bf0b77ed5d9fd18d5e8b7e",
+  "code_commit": "068b1a6eec0415019693e3f767ced80e6c88b532",
+  "scope": "C03 correction, code identity and review status; private index excluded; no final-run approval",
+  "replace_files": [
+    {
+      "path": ".gitignore",
+      "new_git_blob_sha1": "bbd260c6cb46de706d86d68245d55747326f8606",
+      "new_sha256": "86ba9e5e02bbfb9ef40029c00ce01fe793ebeedf3a725f3bb909491bb6e2b39b"
+    },
+    {
+      "path": "README.md",
+      "new_git_blob_sha1": "52c550aa683aaeba8153a5da1605df5a906817d3",
+      "new_sha256": "8c18b60e45d85a9d062e03ee6fa4d1820ec725ab75f73b8d6c5d0f3bc60c8026"
+    },
+    {
+      "path": "deliverables/C/C03/README.md",
+      "new_git_blob_sha1": "addfcfd84c0e025c15447934e15e92fe4dedf9ab",
+      "new_sha256": "5e547a6e1a55119d7bc3b65f917426ef619245013ab2055a9344926954889d57"
+    },
+    {
+      "path": "deliverables/C/C03/REVIEW.md",
+      "new_git_blob_sha1": "0da045359b73ad29f83bdc4272f86631d1f266c2",
+      "new_sha256": "73f7f18f89bb6196a1fac2c7d218a00d855151d412b20dbdfa58e2f674e93d7e"
+    },
+    {
+      "path": "deliverables/C/C03/app/eval_runner/check_access.py",
+      "new_git_blob_sha1": "8a1a428c65aa2698f9ec09e3e9cd72936b438b7b",
+      "new_sha256": "1e17cf46ae19a758b45e46a4644888a9439c1a2fc50ed15460720bdd978d16fd"
+    },
+    {
+      "path": "deliverables/C/C03/app/eval_runner/release.json",
+      "new_git_blob_sha1": "4c96abf08b94c2fb00cf6fee4b93ee9336aa2a81",
+      "new_sha256": "7534574a3c57e4809c3a48cb6530cc2061d0486af43f7b05ec058a66d5f9f99c"
+    },
+    {
+      "path": "deliverables/C/C03/app/eval_runner/runner.py",
+      "new_git_blob_sha1": "5a74d7652e909948cafb4f5727ed17db10f9c5cc",
+      "new_sha256": "1a28fb22a3ae81729f38b262f904267d83cdec2ffc636a15bb24356adf16abda"
+    },
+    {
+      "path": "deliverables/C/C03/app/eval_runner/test_check_access.py",
+      "new_git_blob_sha1": "eccc1075188997e9a59d554ecc3c929e838a1a3a",
+      "new_sha256": "e50c6e93d3085c1944018b3b0aaa014faa48f72f42d8c358c585f7b6caa59bae"
+    },
+    {
+      "path": "deliverables/C/C03/app/eval_runner/test_index.py",
+      "new_git_blob_sha1": "fcf538df4acd06ab7498496d6006f761d2e90aa3",
+      "new_sha256": "b3a9127ddaa8d6fe3283968d1e3c5653fbcd672c78ecb4cb75fb43e4fb2fed4e"
+    },
+    {
+      "path": "deliverables/C/C03/app/eval_runner/test_runner.py",
+      "new_git_blob_sha1": "f4f576b872f40d382e134c83b5200c380a0f39fc",
+      "new_sha256": "90f6c4cae193252087c6318f17cb252cb1c454abb0b528231c7e3e5235c2f6ae"
+    },
+    {
+      "path": "deliverables/C/C03/publication_manifest.json",
+      "new_git_blob_sha1": "1ff0802237eda972714e4ab5fd9ae8bdca030c6f",
+      "new_sha256": "757779c7fb74eca522139ef0f9a75f330782ef5522a229cb49774010da64db0d"
+    },
+    {
+      "path": "docs/DOCUMENT_CONTROL.md",
+      "new_git_blob_sha1": "7ef0e1a828f38fa0c8ad27bb08252fbc914cb966",
+      "new_sha256": "7ce0958a210f63ff91bef71e099d71fa9992d398a33230139ab243d3e840e692"
+    },
+    {
+      "path": "docs/HISTORY_INDEX.md",
+      "new_git_blob_sha1": "9847179d3538463546457dda131a9cf9320974ed",
+      "new_sha256": "750a90d1f3c8b4b5a7194260031d7945b7d3b52bff21814211a589beb00a6e9c"
+    },
+    {
+      "path": "management/tasks.csv",
+      "new_git_blob_sha1": "0b62f03f58780bb7108b1cb10b2af09633041c5b",
+      "new_sha256": "f8b49028a147c6aac1b5585e809c941d6a7e3f28b8da46fe41b4e31a432b74fe"
+    },
+    {
+      "path": "scripts/check_release.py",
+      "new_git_blob_sha1": "ce4c10281b84b0ca454a1f649ceb8dccd6c7b13b",
+      "new_sha256": "23da4ba004989f7eb58bb39410bbee4e9abbcc72ce0c292ede9bb0cb804176a6"
+    }
+  ]
+}
