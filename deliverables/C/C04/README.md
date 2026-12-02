@@ -3,7 +3,7 @@
 - 담당: 허재영 · 기간 11/27–11/30 · 기준 코드: C03 보완본(C02 기능 포함, `logic.py` SHA-256 `e0236bce…` = release.json)
 - 입력: E01 `energy_factors.csv`(SHA-256 `5eb71ee7…`, 저장소 `ac93bcd`), E02 `condition_energy_mapping.csv`·`energy_scenarios.csv`, `docs/ENERGY_SPEC.md`
 - 제출물: 수정 소스(`app/`), `energy_test.csv` (64건 중 FAIL 0건), `regression_test.csv` (C02·C03 회귀 138건 중 FAIL 0건)
-- 공개 반영 코드 커밋: `GITHUB_COMMIT_PENDING`.
+- 공개 반영 코드 커밋: `a8026c5825365f227eeabbe852760a3231eab2ea`.
 - E04 독립 모듈·D02 연계 검산에서 확인 범위 내 수치 오류 0건. 통합 UI와 C06 출력 대조는 별도 미실행 항목으로 유지함.
 - E04 권고에 따라 화면 경계를 `약품 제조만 계산한 부분합 · E01 전체 경계는 미산정`으로 수정함.
 
