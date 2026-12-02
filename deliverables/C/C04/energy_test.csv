@@ -1,0 +1,65 @@
+﻿group,case,expected,actual,result,note
+계수,energy_factors.csv SHA-256 = E01 인계본,5eb71ee7e5043cc64babb23a928abfe443cda3e240bbf5e3aeb77fc6f76c562c,5eb71ee7e5043cc64babb23a928abfe443cda3e240bbf5e3aeb77fc6f76c562c,PASS,
+계수,GRID_KR_2023 = 0.4173 recommended_default,"(0.4173, 'recommended_default')","(0.4173, 'recommended_default')",PASS,
+계수,산세 폐액 active 0.336804 scenario_only,"(0.336804, 'scenario_only')","(0.336804, 'scenario_only')",PASS,
+계수,산화철 active 0.985464 scenario_only,"(0.985464, 'scenario_only')","(0.985464, 'scenario_only')",PASS,
+계수,FE_LEGACY (deprecated) 신규 산정 거절,거절,거절,PASS,
+계수,FE_SITE (missing) 신규 산정 거절,거절,거절,PASS,
+계수,HCL_SITE (missing) 신규 산정 거절,거절,거절,PASS,
+계수,NAOH_SITE (missing) 신규 산정 거절,거절,거절,PASS,
+계수,GRID_KR_LEGACY (legacy_only) 신규 산정 거절,거절,거절,PASS,
+계수,두 경로 평균값 미사용,"['FE_PICKLING_ACTIVE_FECL3', 'FE_OXIDE_ACTIVE_FECL3']","['FE_PICKLING_ACTIVE_FECL3', 'FE_OXIDE_ACTIVE_FECL3']",PASS,경로별로만 보이고 평균 행 없음
+손계산 E01 §5,"약품량 0.050→0.040 kg, 감소 0.010","(0.05, 0.04, 0.01)","(0.05, 0.04, 0.01)",PASS,
+손계산 E01 §5,산세 폐액 탄소 감소 0.003368 kgCO2e,0.003368,0.003368,PASS,
+손계산 E01 §5,산화철 탄소 감소 0.009855 kgCO2e,0.009855,0.009855,PASS,
+손계산 E01 §5,전력 환산량 산세 0.008071 kWh-eq,0.008071,0.008071,PASS,
+손계산 E01 §5,전력 환산량 산화철 0.023615 kWh-eq,0.023615,0.023615,PASS,
+손계산 E01 §5,감소율 = 100×(50−40)/50 = 20%,20.0,20.0,PASS,
+손계산 E01 §5,예제 전력 탄소 0.020 kWh × 0.4173 = 0.008346,0.008346,0.008346,PASS,
+손계산 ENERGY_SPEC,약품 차이 198 kg/일,198.0,198.0,PASS,
+손계산 ENERGY_SPEC,산세 폐액 198×0.336804 = 66.687 kgCO2e/일,66.687192,66.687192,PASS,
+손계산 ENERGY_SPEC,산화철 198×0.985464 = 195.122 kgCO2e/일,195.121872,195.121872,PASS,
+손계산 ENERGY_SPEC,deprecated 0.6535 결과(129.4)와 다름,True,True,PASS,기존 앱 탄소 절감 129.4 kg은 FE_LEGACY 기반
+손계산 ENERGY_SPEC,D02 실제 dose 정밀도 80.16 보존 (80.2로 반올림 안 함),801.6,801.6,PASS,
+표시 규칙,추천이 더 많으면 음수(증가),True,True,PASS,
+표시 규칙,증가 문구,20.1 kg 증가,20.1 kg 증가,PASS,
+표시 규칙,증가 시 전력 환산량 미표시,"[None, None]","[None, None]",PASS,
+표시 규칙,감소 문구,198.0 kg 감소,198.0 kg 감소,PASS,
+표시 규칙,소량 감소 문구,0.0034 kgCO₂e 감소,0.0034 kgCO₂e 감소,PASS,
+표시 규칙,"같은 dose → 변화 없음, 감소율 0","('변화 없음', 0.0)","('변화 없음', 0.0)",PASS,
+표시 규칙,기준 0이면 감소율 없음,,,PASS,
+표시 규칙,전체 합계 missing(None),,,PASS,
+표시 규칙,미확보 항목: FeCl3 질량 기준·공정 전력·펌프·산염기,"['FeCl3 질량 기준', '공정 전력 (급속·완속교반)', '펌프 전력', 'HCl·NaOH 제조']","['FeCl3 질량 기준', '공정 전력 (급속·완속교반)', '펌프 전력', 'HCl·NaOH 제조']",PASS,
+표시 규칙,응집보조제만 0 (미사용 확인),['응집보조제'],['응집보조제'],PASS,
+표시 규칙,펌프·전력은 0 아님(미확보),True,True,PASS,
+표시 규칙,제외 경계 명시,True,True,PASS,
+표시 규칙,계수 없는 응집제(PAC) → 탄소 미계산,"([], 'PAC 제조계수')","([], 'PAC 제조계수')",PASS,
+표시 규칙,입력 검증: 음수 주입량,거절,거절,PASS,
+표시 규칙,입력 검증: 유량 0,거절,거절,PASS,
+표시 규칙,입력 검증: NaN,거절,거절,PASS,
+표시 규칙,입력 검증: 빈 값,거절,거절,PASS,
+D02↔E02,매핑의 D02 SHA-256 = 앱 D02,{'557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648'},{'557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648'},PASS,
+D02↔E02,24조건 condition_id 일치,"['Eonyang_pH5_D20', 'Eonyang_pH5_D40', 'Eonyang_pH5_D60', 'Eonyang_pH5_D80', 'Eonyang_pH7_D20', 'Eonyang_pH7_D40', 'Eonyang_pH7_D60', 'Eonyang_pH7_D80', 'Eonyang_pH9_D20', 'Eonyang_pH9_D40', 'Eonyang_pH9_D60', 'Eonyang_pH9_D80', 'Gulhwa_pH5_D20', 'Gulhwa_pH5_D40', 'Gulhwa_pH5_D60', 'Gulhwa_pH5_D80', 'Gulhwa_pH7_D20', 'Gulhwa_pH7_D40', 'Gulhwa_pH7_D60', 'Gulhwa_pH7_D80', 'Gulhwa_pH9_D20', 'Gulhwa_pH9_D40', 'Gulhwa_pH9_D60', 'Gulhwa_pH9_D80']","['Eonyang_pH5_D20', 'Eonyang_pH5_D40', 'Eonyang_pH5_D60', 'Eonyang_pH5_D80', 'Eonyang_pH7_D20', 'Eonyang_pH7_D40', 'Eonyang_pH7_D60', 'Eonyang_pH7_D80', 'Eonyang_pH9_D20', 'Eonyang_pH9_D40', 'Eonyang_pH9_D60', 'Eonyang_pH9_D80', 'Gulhwa_pH5_D20', 'Gulhwa_pH5_D40', 'Gulhwa_pH5_D60', 'Gulhwa_pH5_D80', 'Gulhwa_pH7_D20', 'Gulhwa_pH7_D40', 'Gulhwa_pH7_D60', 'Gulhwa_pH7_D80', 'Gulhwa_pH9_D20', 'Gulhwa_pH9_D40', 'Gulhwa_pH9_D60', 'Gulhwa_pH9_D80']",PASS,
+D02↔E02,조건별 실제 dose 일치,True,True,PASS,
+D02↔E02,공통 교반 100 rpm 1분 / 30 rpm 30분,"{(100, 1, 30, 30)}","{(100, 1, 30, 30)}",PASS,
+D02↔E02,실제 전력·산염기 부피 전부 미기록(missing),True,True,PASS,앱은 이 값을 0으로 채우지 않고 미확보로 표시
+D02↔E02,"앱 추천 조건 dose = 매핑 dose (언양 원수 47, 30분≤3)",True,True,PASS,
+E02 재현,LOW_G_PICKLING C_Fe,6.7697604e-06,6.7697604e-06,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+E02 재현,LOW_G_OXIDE C_Fe,1.98078264e-05,1.98078264e-05,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+E02 재현,MID_G_PICKLING C_Fe,6.7697604e-06,6.7697604e-06,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+E02 재현,MID_G_OXIDE C_Fe,1.98078264e-05,1.98078264e-05,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+E02 재현,HIGH_G_PICKLING C_Fe,6.7697604e-06,6.7697604e-06,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+E02 재현,HIGH_G_OXIDE C_Fe,1.98078264e-05,1.98078264e-05,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+E02 재현,MID_G_BASE_PICKLING C_Fe,6.7697604e-06,6.7697604e-06,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+E02 재현,MID_G_BASE_OXIDE C_Fe,1.98078264e-05,1.98078264e-05,PASS,"0.5 L × dose, active FeCl3 가정 (E02 dose_mass_basis)"
+화면,예외 없음,[],[],PASS,
+화면,첫 두 지표 유지(C02·C03),"['추천 주입량', 'pH 우선 검토값 (관측)']","['추천 주입량', 'pH 우선 검토값 (관측)']",PASS,
+화면,지표: 사용량·두 경로 탄소·공정 전력 (80.16→40.2 감소),True,True,PASS,
+화면,값 칸은 숫자만 (칸에서 잘리지 않게),"['399.6', '134.6', '393.8']","['399.6', '134.6', '393.8']",PASS,"(80.16−40.2)×10,000/1000 = 399.6 kg/일 × 0.336804 / 0.985464"
+화면,공정 전력 = 미확보,미확보,미확보,PASS,
+화면,'탄소 절감'·'전력 환산' 카드 없음,True,True,PASS,
+화면,부분합·가정·현장 실측 아님 안내,True,True,PASS,
+화면,근거: 미확보·전체 합계 미산정·kWh-eq 설명,True,True,PASS,
+화면,deprecated 0.6535 미사용 문구,True,True,PASS,
+화면,근거: case ID(추천 condition_id)·기능단위·경계,True,True,PASS,Eonyang_pH7_D40
+화면,입력 섹션 제목 '변화 계산' ('절감' 아님),True,True,PASS,

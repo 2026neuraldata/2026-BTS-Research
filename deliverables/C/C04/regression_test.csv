@@ -1,0 +1,139 @@
+﻿group,case,level,expected,actual,result,note
+D02,jar_conditions.csv SHA-256,로컬 계산,557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648,557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648,PASS,
+D02,조건 수,로컬 계산,24,24,PASS,
+D02,실제 dose 수준 (반올림 없음),로컬 계산,20.1;40.2;60.3;80.16,20.1;40.2;60.3;80.16,PASS,
+D02,명목 dose 미사용,로컬 계산,False,False,PASS,dose 열이 dose_nominal_level_mg_L과 같으면 명목값을 쓴 것
+D02→앱,Eonyang_pH5_D20,로컬 계산,언양|20.1|pH5|5.1|4.1|2026-11-13,언양|20.1|pH5|5.1|4.1|2026-11-13,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH7_D20,로컬 계산,언양|20.1|pH7|5.1|4.8|,언양|20.1|pH7|5.1|4.8|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH9_D20,로컬 계산,언양|20.1|pH9|5|4.4|,언양|20.1|pH9|5|4.4|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH5_D40,로컬 계산,언양|40.2|pH5|2.1|1.9|,언양|40.2|pH5|2.1|1.9|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH7_D40,로컬 계산,언양|40.2|pH7|1.9|1.7|,언양|40.2|pH7|1.9|1.7|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH9_D40,로컬 계산,언양|40.2|pH9|2.1|1.9|,언양|40.2|pH9|2.1|1.9|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH5_D60,로컬 계산,언양|60.3|pH5|1.2|1.1|2026-11-13,언양|60.3|pH5|1.2|1.1|2026-11-13,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH7_D60,로컬 계산,언양|60.3|pH7|1.2|1.2|,언양|60.3|pH7|1.2|1.2|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH9_D60,로컬 계산,언양|60.3|pH9|1.4|1.3|,언양|60.3|pH9|1.4|1.3|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH5_D80,로컬 계산,언양|80.16|pH5|1.2|0.5|,언양|80.16|pH5|1.2|0.5|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH7_D80,로컬 계산,언양|80.16|pH7|1.3|1.1|,언양|80.16|pH7|1.3|1.1|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Eonyang_pH9_D80,로컬 계산,언양|80.16|pH9|0.7|0.7|,언양|80.16|pH9|0.7|0.7|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH5_D20,로컬 계산,굴화|20.1|pH5|13.3|10.8|2026-11-13,굴화|20.1|pH5|13.3|10.8|2026-11-13,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH7_D20,로컬 계산,굴화|20.1|pH7|7.5|7.4|,굴화|20.1|pH7|7.5|7.4|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH9_D20,로컬 계산,굴화|20.1|pH9|7|7.8|,굴화|20.1|pH9|7|7.8|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH5_D40,로컬 계산,굴화|40.2|pH5|6.8|6.1|,굴화|40.2|pH5|6.8|6.1|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH7_D40,로컬 계산,굴화|40.2|pH7|7.2|6.3|,굴화|40.2|pH7|7.2|6.3|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH9_D40,로컬 계산,굴화|40.2|pH9|4|4.2|,굴화|40.2|pH9|4|4.2|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH5_D60,로컬 계산,굴화|60.3|pH5|9.3|8.5|2026-11-13,굴화|60.3|pH5|9.3|8.5|2026-11-13,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH7_D60,로컬 계산,굴화|60.3|pH7|3.3|3.8|,굴화|60.3|pH7|3.3|3.8|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH9_D60,로컬 계산,굴화|60.3|pH9|3.5|3.7|,굴화|60.3|pH9|3.5|3.7|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH5_D80,로컬 계산,굴화|80.16|pH5|2.6|2.9|,굴화|80.16|pH5|2.6|2.9|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH7_D80,로컬 계산,굴화|80.16|pH7|2|2.3|,굴화|80.16|pH7|2|2.3|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+D02→앱,Gulhwa_pH9_D80,로컬 계산,굴화|80.16|pH9|2.6|3|,굴화|80.16|pH9|2.6|3|,PASS,지역|실제 dose|목표 pH|5분 NTU|30분 NTU|실험일
+Excel,C01 Excel SHA-256 vs D02 source_sha256,로컬 계산,3e7680f10157ff622bb2df0aab2c1cf7acb0ec9f5f9bd030d730dca578c4763a,846312ff05d93bac848d6f29b030bef71a623bedfb111b5e114aa10fcc1d62db,PASS,정보: C01 Excel은 D02 원본(S018)과 다른 파일. 값 대조는 아래 행에서 함
+Excel,조건 수,로컬 계산,24,24,PASS,
+Excel→D02,Eonyang_pH5_D20,로컬 계산,20.1,20.1,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH7_D20,로컬 계산,20.1,20.1,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH9_D20,로컬 계산,20.1,20.1,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH5_D40,로컬 계산,40.2,40.2,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH7_D40,로컬 계산,40.2,40.2,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH9_D40,로컬 계산,40.2,40.2,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH5_D60,로컬 계산,60.3,60.3,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH7_D60,로컬 계산,60.3,60.3,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH9_D60,로컬 계산,60.3,60.3,PASS,측정값·dose 동일
+Excel→D02,Eonyang_pH5_D80,로컬 계산,80.16,80.2,PASS,"측정값 동일, dose는 Excel 로더가 소수 1자리로 반올림"
+Excel→D02,Eonyang_pH7_D80,로컬 계산,80.16,80.2,PASS,"측정값 동일, dose는 Excel 로더가 소수 1자리로 반올림"
+Excel→D02,Eonyang_pH9_D80,로컬 계산,80.16,80.2,PASS,"측정값 동일, dose는 Excel 로더가 소수 1자리로 반올림"
+Excel→D02,Gulhwa_pH5_D20,로컬 계산,20.1,20.1,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH7_D20,로컬 계산,20.1,20.1,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH9_D20,로컬 계산,20.1,20.1,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH5_D40,로컬 계산,40.2,40.2,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH7_D40,로컬 계산,40.2,40.2,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH9_D40,로컬 계산,40.2,40.2,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH5_D60,로컬 계산,60.3,60.3,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH7_D60,로컬 계산,60.3,60.3,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH9_D60,로컬 계산,60.3,60.3,PASS,측정값·dose 동일
+Excel→D02,Gulhwa_pH5_D80,로컬 계산,80.16,80.2,PASS,"측정값 동일, dose는 Excel 로더가 소수 1자리로 반올림"
+Excel→D02,Gulhwa_pH7_D80,로컬 계산,80.16,80.2,PASS,"측정값 동일, dose는 Excel 로더가 소수 1자리로 반올림"
+Excel→D02,Gulhwa_pH9_D80,로컬 계산,80.16,80.2,PASS,"측정값 동일, dose는 Excel 로더가 소수 1자리로 반올림"
+C01 휴리스틱,"언양 33 NTU, t5 ≤ 1 NTU",로컬 계산,80.2 mg/L pH9,80.16 mg/L pH9,PASS,"같은 조건, dose 정밀도만 차이 (비교 실험 12→12건)"
+C01 휴리스틱,"언양 33 NTU, t30 ≤ 1 NTU",로컬 계산,80.2 mg/L pH5,80.16 mg/L pH5,PASS,"같은 조건, dose 정밀도만 차이 (비교 실험 12→12건)"
+C01 휴리스틱,"언양 33 NTU, t5 ≤ 2 NTU",로컬 계산,40.2 mg/L pH7,40.2 mg/L pH7,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"언양 33 NTU, t30 ≤ 2 NTU",로컬 계산,40.2 mg/L pH7,40.2 mg/L pH7,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"언양 33 NTU, t5 ≤ 3 NTU",로컬 계산,40.2 mg/L pH7,40.2 mg/L pH7,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"언양 33 NTU, t30 ≤ 3 NTU",로컬 계산,40.2 mg/L pH7,40.2 mg/L pH7,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"언양 33 NTU, t5 ≤ 5 NTU",로컬 계산,20.1 mg/L pH9,20.1 mg/L pH9,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"언양 33 NTU, t30 ≤ 5 NTU",로컬 계산,20.1 mg/L pH5,20.1 mg/L pH5,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"언양 33 NTU, t5 ≤ 8 NTU",로컬 계산,20.1 mg/L pH9,20.1 mg/L pH9,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"언양 33 NTU, t30 ≤ 8 NTU",로컬 계산,20.1 mg/L pH5,20.1 mg/L pH5,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"굴화 60 NTU, t5 ≤ 1 NTU",로컬 계산,없음,없음,PASS,목표 미충족 → 둘 다 거절 (비교 실험 12→12건)
+C01 휴리스틱,"굴화 60 NTU, t30 ≤ 1 NTU",로컬 계산,없음,없음,PASS,목표 미충족 → 둘 다 거절 (비교 실험 12→12건)
+C01 휴리스틱,"굴화 60 NTU, t5 ≤ 2 NTU",로컬 계산,80.2 mg/L pH7,80.16 mg/L pH7,PASS,"같은 조건, dose 정밀도만 차이 (비교 실험 12→12건)"
+C01 휴리스틱,"굴화 60 NTU, t30 ≤ 2 NTU",로컬 계산,없음,없음,PASS,목표 미충족 → 둘 다 거절 (비교 실험 12→12건)
+C01 휴리스틱,"굴화 60 NTU, t5 ≤ 3 NTU",로컬 계산,80.2 mg/L pH7,80.16 mg/L pH7,PASS,"같은 조건, dose 정밀도만 차이 (비교 실험 12→12건)"
+C01 휴리스틱,"굴화 60 NTU, t30 ≤ 3 NTU",로컬 계산,80.2 mg/L pH7,80.16 mg/L pH7,PASS,"같은 조건, dose 정밀도만 차이 (비교 실험 12→12건)"
+C01 휴리스틱,"굴화 60 NTU, t5 ≤ 5 NTU",로컬 계산,40.2 mg/L pH9,40.2 mg/L pH9,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"굴화 60 NTU, t30 ≤ 5 NTU",로컬 계산,40.2 mg/L pH9,40.2 mg/L pH9,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"굴화 60 NTU, t5 ≤ 8 NTU",로컬 계산,20.1 mg/L pH9,20.1 mg/L pH9,PASS,같은 조건 (비교 실험 12→12건)
+C01 휴리스틱,"굴화 60 NTU, t30 ≤ 8 NTU",로컬 계산,20.1 mg/L pH7,20.1 mg/L pH7,PASS,같은 조건 (비교 실험 12→12건)
+거절,없는 응집제 PAC,로컬 계산,비교 실험 0건,비교 실험 0건,PASS,
+거절,범위 밖 원수 200 NTU,로컬 계산,비교 실험 0건,비교 실험 0건,PASS,
+거절,다른 지역 범위 (굴화 33 NTU),로컬 계산,비교 실험 0건,비교 실험 0건,PASS,
+거절,목표 미충족 (굴화 30분 ≤ 1 NTU),로컬 계산,추천 없음,추천 없음,PASS,
+거절,없는 날짜 11월 20일,로컬 계산,['11-20'],['11-20'],PASS,
+pH 우선 검토값(관측),"언양 33 NTU, 30분 ≤ 3",로컬 계산,40.2 mg/L pH7,40.2 mg/L pH7,PASS,"같은 투입량 잔류 탁도: pH5 1.9, pH7 1.7, pH9 1.9 NTU · 각 조합 1회 측정"
+pH 우선 검토값(관측),"굴화 60 NTU, 30분 ≤ 5",로컬 계산,40.2 mg/L pH9,40.2 mg/L pH9,PASS,"같은 투입량 잔류 탁도: pH5 6.1, pH7 6.3, pH9 4.2 NTU · 각 조합 1회 측정"
+pH 우선 검토값(관측),"언양 33 NTU, 5분 ≤ 1.5 (동률)",로컬 계산,60.3 mg/L pH5·7,60.3 mg/L pH5·7,PASS,"같은 투입량 잔류 탁도: pH5 1.2, pH7 1.2, pH9 1.4 NTU · 각 조합 1회 측정"
+가상 fixture(SYNTHETIC),가상 데이터 표시,로컬 계산,True,True,PASS,
+가상 fixture(SYNTHETIC),실측 지역과 겹치지 않음,로컬 계산,set(),set(),PASS,
+가상 fixture(SYNTHETIC),다중 목표 5분≤3·30분≤3 (동률 → 최대 잔류 낮은 pH8),로컬 계산,SynA_pH8_D20,SynA_pH8_D20,PASS,
+가상 fixture(SYNTHETIC),시점별 다른 목표 5분≤6·30분≤3.5,로컬 계산,SynA_pH8_D10,SynA_pH8_D10,PASS,
+가상 fixture(SYNTHETIC),같은 값 단일 목표 5분·30분≤3.5는 더 엄격,로컬 계산,SynA_pH8_D20,SynA_pH8_D20,PASS,SynA_pH8_D10은 5분 5 NTU로 탈락; D20 동률은 최대 잔류 pH6 3.0 vs pH8 2.8 → pH8
+가상 fixture(SYNTHETIC),5분만 ≤2.5,로컬 계산,SynA_pH8_D20,SynA_pH8_D20,PASS,
+가상 fixture(SYNTHETIC),두 지역 공통조건 30분≤3,로컬 계산,pH8_D20,pH8_D20,PASS,SynB_pH8_D10(3.0)은 충족하지만 SynA_pH8_D10(3.5) 미달이라 공통 아님
+가상 fixture(SYNTHETIC),공통조건 행은 두 지역 모두,로컬 계산,SynA;SynB,SynA;SynB,PASS,
+가상 fixture(SYNTHETIC),공통조건 없음 30분≤0.5,로컬 계산,,,PASS,
+가상 fixture(SYNTHETIC),한 지역만 있으면 공통조건 없음,로컬 계산,,,PASS,
+가상 fixture(SYNTHETIC),Pareto 투입량–30분 잔류,로컬 계산,SynA_pH8_D10;SynA_pH6_D20;SynA_pH6_D30,SynA_pH8_D10;SynA_pH6_D20;SynA_pH6_D30,PASS,
+가상 fixture(SYNTHETIC),Pareto 5분·30분 최대 잔류,로컬 계산,SynA_pH8_D10;SynA_pH8_D20;SynA_pH6_D30,SynA_pH8_D10;SynA_pH8_D20;SynA_pH6_D30,PASS,SynA_pH6_D20(최대 3.0)은 같은 dose의 pH8(2.8)에 지배됨
+가상 fixture(SYNTHETIC),단위 계산 mg/L×m³/일→kg/일,로컬 계산,50.25,50.25,PASS,
+가상 fixture(SYNTHETIC),조회: 기록 날짜 / 없는 날짜,로컬 계산,[] ['1-7'],[] ['1-7'],PASS,
+문헌 주입량 등급(SYNTHETIC),"직접 문헌값: 원수 30 NTU(현재 33, ±30% 안)·탁도 기준·mg/L",mock 추출·가상 원문,직접 문헌값 25,직접 문헌값 25,PASS,"문헌값 (원수 30 NTU) [1] · 질량 기준: 문헌 ferric chloride, 우리 D02는 수화물·무수물 기준 미확인 · 원수 탁도 ±30%는 검증되지 않은 휴리스틱(디자인 기준)"
+문헌 주입량 등급(SYNTHETIC),직접값에 응집제 형태·단위·원수·목표·쪽수 연결,mock 추출·가상 원문,True,True,PASS,[1] ferric chloride 25 mg/L · 원수 30 NTU · 탁도 기준(결과 미기재) · 원수 종류 미기재 · 시험 pH 미보고 · PDF p.1
+문헌 주입량 등급(SYNTHETIC),±30%를 검증되지 않은 휴리스틱으로 표시,mock 추출·가상 원문,True,True,PASS,
+문헌 주입량 등급(SYNTHETIC),질량 기준 표시 (D02 수화물·무수물 미확인),mock 추출·가상 원문,True,True,PASS,
+문헌 주입량 등급(SYNTHETIC),직접값 2건 → 원수가 가까운 쪽(30 NTU),mock 추출·가상 원문,25,25,PASS,|30−33|=3 < |40−33|=7
+문헌 주입량 등급(SYNTHETIC),근거 있는 추정: 문헌 범위(원수 20–60 NTU → 15–40 mg/L),mock 추출·가상 원문,"근거 있는 추정 (15, 40)","근거 있는 추정 (15, 40)",PASS,"적용 범위: 문헌 원수 20–60 NTU [2] · 가정: 원수 성상과 질량 기준(문헌 ferric chloride)이 우리와 같음 · 불확실성: 문헌 범위 15–40 mg/L, 우리 Jar Test로 확인하지 않음 · 원수 탁도 ±30%는 검증되지 않은 휴리스틱(디자인 기준)"
+문헌 주입량 등급(SYNTHETIC),추정에 적용 범위·가정·불확실성 표시,mock 추출·가상 원문,True,True,PASS,
+문헌 주입량 등급(SYNTHETIC),조건 불일치 → 참고 사례: 원수 250 NTU (±30% 밖),mock 추출·가상 원문,reference / 추천 불가,reference / 추천 불가,PASS,직접값·추정 없음 — 참고 사례 1건 모두 조건 불일치: 원수 250 NTU가 현재 33 NTU의 ±30% 밖 · 원수 탁도 ±30%는 검증되지 않은 휴리스틱(디자인 기준)
+문헌 주입량 등급(SYNTHETIC),조건 불일치 → 참고 사례: COD 기준 주입량,mock 추출·가상 원문,reference / 추천 불가,reference / 추천 불가,PASS,직접값·추정 없음 — 참고 사례 1건 모두 조건 불일치: 탁도가 아닌 COD 기준
+문헌 주입량 등급(SYNTHETIC),조건 불일치 → 참고 사례: 단위 mg Fe/L,mock 추출·가상 원문,reference / 추천 불가,reference / 추천 불가,PASS,직접값·추정 없음 — 참고 사례 1건 모두 조건 불일치: 단위·질량 기준이 다름(mg Fe/L)
+문헌 주입량 등급(SYNTHETIC),조건 불일치 → 참고 사례: 원수 탁도 미보고,mock 추출·가상 원문,reference / 추천 불가,reference / 추천 불가,PASS,직접값·추정 없음 — 참고 사례 1건 모두 조건 불일치: 원수 탁도 미보고(원수 조건 대조 불가)
+문헌 주입량 등급(SYNTHETIC),근거 부족 → 추천 불가와 사유,mock 추출·가상 원문,추천 불가,추천 불가,PASS,문헌 발췌에서 이 응집제의 주입량 근거를 찾지 못함
+문헌 주입량 등급(SYNTHETIC),원문에 없는 인용문 → 제외,mock 추출·가상 원문,excluded / 추천 불가,excluded / 추천 불가,PASS,인용문·주입량을 발췌 원문에서 확인하지 못함
+문헌 주입량 등급(SYNTHETIC),같은 쪽의 무관한 숫자(30 samples)를 원수 탁도로 짝짓지 않음,mock 추출·가상 원문,reference / 추천 불가,reference / 추천 불가,PASS,원수 탁도를 같은 문헌의 인용에서 확인하지 못함 · C02 규칙이었다면 통과: True
+문헌 주입량 등급(SYNTHETIC),다른 응집제(PAC) 주입량 → 제외,mock 추출·가상 원문,excluded,excluded,PASS,다른 응집제(PAC)
+문헌 주입량 등급(SYNTHETIC),다른 문헌의 원수 탁도와 짝짓지 않음,mock 추출·가상 원문,reference,reference,PASS,원수 탁도를 같은 문헌의 인용에서 확인하지 못함
+문헌 주입량 등급(SYNTHETIC),근거 목록: 등급·이유를 보이고 뺀 항목은 개수만,mock 추출·가상 원문,True,True,PASS,- **직접 문헌값** [1] ferric chloride 25 mg/L · 원수 30 NTU · 탁도 기준(결과 미기재) · 원수 종류 미기재 · 시험 pH 미보고 · PDF p.1 | - **참고 사례(조건 불일치)** [3] ferric chloride 500 mg/L · 원수 250 NTU · 탁도 기준(결과 미기재) · 원수 종류 미기재 · 시험 pH 미보고 · PDF p.3 — 원수 250 NTU가 현재 33 NTU의 ±30% 밖 | - 다른 응집제이거나 인용을 확인하지 못해 뺀 주입량 1건
+문헌 pH 근거(SYNTHETIC),원문 미확인 직접 시험 pH 5만 → 근거 보기에만,mock 추출·가상 원문,None None,None None,PASS,문헌에 이 응집제의 pH 근거 없음 · 직접 시험 pH 5 [9]는 비교 불가·미확인이라 근거 보기에만 | [9] 직접 시험 최적값 pH 5 · ferric chloride · PDF p.9 — 참고만: 원문 확인 전이라 비교 가능성 미확인
+문헌 pH 근거(SYNTHETIC),고정 시험 pH 7.5만 → 근거 아님,mock 추출·가상 원문,None None,None None,PASS,문헌에 이 응집제의 pH 근거 없음 | [10] 고정 시험 pH 7.5 · unspecified · PDF p.10 — 제외: 고정 시험 pH(최적 근거 아님)
+문헌 pH 근거(SYNTHETIC),일반 범위 6.0–8.5만 → 범위까지만,mock 추출·가상 원문,6–8.5 참고 범위,6–8.5 참고 범위,PASS,응집제 유효 범위 (응집제 미특정) pH 6–8.5 [11] · 비교 가능한 직접 시험이 없어 범위까지만 제시 | [11] 응집제 유효 범위 (응집제 미특정) pH 6–8.5 · unspecified · PDF p.11 — 참고 범위
+문헌 pH 근거(SYNTHETIC),근거 없음,mock 추출·가상 원문,None None,None None,PASS,문헌에 이 응집제의 pH 근거 없음 | 
+문헌 pH 근거(SYNTHETIC),같은 계열(ferric salts) 4–9가 미특정 범위보다 우선,mock 추출·가상 원문,4–9 참고 범위,4–9 참고 범위,PASS,응집제 유효 범위 (같은 계열 응집제) pH 4–9 [14] · 비교 가능한 직접 시험이 없어 범위까지만 제시 | [11] 응집제 유효 범위 (응집제 미특정) pH 6–8.5 · unspecified · PDF p.11 — 참고 범위 | [14] 응집제 유효 범위 (같은 계열 응집제) pH 4–9 · ferric salts · PDF p.14 — 참고 범위
+문헌 pH 근거(SYNTHETIC),"원문 미확인 직접 시험 + 일반 범위 → 범위, 직접 시험은 근거 보기",mock 추출·가상 원문,6–8.5 참고 범위,6–8.5 참고 범위,PASS,응집제 유효 범위 (응집제 미특정) pH 6–8.5 [11] · 비교 가능한 직접 시험이 없어 범위까지만 제시 · 직접 시험 pH 5 [9]는 비교 불가·미확인이라 근거 보기에만 | [9] 직접 시험 최적값 pH 5 · ferric chloride · PDF p.9 — 참고만: 원문 확인 전이라 비교 가능성 미확인 | [11] 응집제 유효 범위 (응집제 미특정) pH 6–8.5 · unspecified · PDF p.11 — 참고 범위
+문헌 pH 근거(SYNTHETIC),비교 가능한 직접 시험 pH 7 → 값 제시,mock 추출·가상 원문,7 비교 가능한 직접 시험,7 비교 가능한 직접 시험,PASS,pH 7 [16] | [16] 직접 시험 최적값 pH 7 · ferric chloride · p.1 (PDF p.1) · DOI SYNTHETIC — 비교 가능한 직접 시험 | [11] 응집제 유효 범위 (응집제 미특정) pH 6–8.5 · unspecified · PDF p.11 — 참고 범위
+문헌 pH 근거(SYNTHETIC),비교 가능한 직접 시험 둘 일치(7·7) → 경고 없음,mock 추출·가상 원문,7 비교 가능한 직접 시험,7 비교 가능한 직접 시험,PASS,"pH 7 [16], pH 7 [17] | [16] 직접 시험 최적값 pH 7 · ferric chloride · p.1 (PDF p.1) · DOI SYNTHETIC — 비교 가능한 직접 시험 | [17] 직접 시험 최적값 pH 7 · ferric chloride · p.2 (PDF p.2) · DOI SYNTHETIC — 비교 가능한 직접 시험"
+문헌 pH 근거(SYNTHETIC),원문에 없는 pH 인용 → 제외,mock 추출·가상 원문,None None,None None,PASS,문헌에 이 응집제의 pH 근거 없음 | [9] 직접 시험 최적값 pH 6 · ferric chloride · PDF p.9 — 제외: 인용문·pH를 원문에서 확인하지 못함
+문헌 pH 근거(SYNTHETIC),다른 응집제(alum)의 pH → 제외,mock 추출·가상 원문,None None,None None,PASS,문헌에 이 응집제의 pH 근거 없음 | [13] 직접 시험 최적값 pH 6.5 · alum · PDF p.13 — 제외: 다른 응집제(alum)
+문헌 pH 근거(SYNTHETIC),"색도 대상 pH 4–5 → 탁도 근거 아님, 일반 범위만",mock 추출·가상 원문,6–8.5 참고 범위,6–8.5 참고 범위,PASS,응집제 유효 범위 (응집제 미특정) pH 6–8.5 [11] · 비교 가능한 직접 시험이 없어 범위까지만 제시 | [15] 응집제 유효 범위 pH 4–5 · ferric chloride · PDF p.15 — 제외: 색도·NOM 대상 pH(탁도 응집 근거 아님) | [11] 응집제 유효 범위 (응집제 미특정) pH 6–8.5 · unspecified · PDF p.11 — 참고 범위
+문헌 pH 근거(SYNTHETIC),비교 가능한 직접 시험끼리 충돌(7 vs 5.5) → 경고,mock 추출·가상 원문,True,True,PASS,"7 · 5.5 · 비교 가능한 직접 시험 결과가 서로 다릅니다: pH 7 [16], pH 5.5 [18]"
+확인된 문헌(Tunç 2020·Abdo 2023),Tunc2020: data/ 파일 = 원문 확인 기록 SHA-256,로컬 계산,012d59a801ba1a29f42f2a9f6e13e20186b1c9e85177090b3e90929d8baa50b1,012d59a801ba1a29f42f2a9f6e13e20186b1c9e85177090b3e90929d8baa50b1,PASS,Gazi University Journal of Science 33(4): 679-688 (2020) · DOI 10.35378/gujs.645757
+확인된 문헌(Tunç 2020·Abdo 2023),Tunc2020: 평가 실행기 corpus에 없음,로컬 계산,False,False,PASS,L02: Tunç·Abdo는 평가 후보 입력 제외
+확인된 문헌(Tunç 2020·Abdo 2023),Abdo2023: data/ 파일 = 원문 확인 기록 SHA-256,로컬 계산,758a2ff8ae244c4bc11e1f7f61ae940e697f2b298b9c0e90c5a267b587df3f8b,758a2ff8ae244c4bc11e1f7f61ae940e697f2b298b9c0e90c5a267b587df3f8b,PASS,Desalination and Water Treatment 282 (2023) 86-95 · DOI 10.5004/dwt.2023.29173
+확인된 문헌(Tunç 2020·Abdo 2023),Abdo2023: 평가 실행기 corpus에 없음,로컬 계산,False,False,PASS,L02: Tunç·Abdo는 평가 후보 입력 제외
+확인된 문헌(Tunç 2020·Abdo 2023),실제 원문(pypdf 추출본) 인용 대조 5건 통과,mock 추출·실제 원문,5/5,5/5,PASS,줄바꿈·이중 공백·'remov als' 같은 추출 차이는 공백 제거로 대조
+확인된 문헌(Tunç 2020·Abdo 2023),Tunç FeCl3·6H2O 500 mg/L → 참고 사례 (원수 230–282 NTU),mock 추출·실제 원문,reference,reference,PASS,"[2] FeCl3·6H2O 500 mg/L · 원수 230–282 NTU · 탁도 기준(결과 미기재) · 원수 종류 미기재 · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 원수 230–282 NTU가 현재 33 NTU의 ±30% 밖; 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각) · 미확보: 혼합 시료 탁도, D02 질량 기준"
+확인된 문헌(Tunç 2020·Abdo 2023),Tunç 인쇄 쪽·DOI 표시,mock 추출·실제 원문,True,True,PASS,[2] FeCl3·6H2O 500 mg/L · 원수 230–282 NTU · 탁도 기준(결과 미기재) · 원수 종류 미기재 · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757
+확인된 문헌(Tunç 2020·Abdo 2023),Abdo 400 mg/L → 참고 사례 (탁도 미보고·COD 기준),mock 추출·실제 원문,reference,reference,PASS,"[4] FeCl3·6H2O 400 mg/L · 원수 미보고 · COD 기준(결과 미기재) · 원수 종류 미기재 · 시험 pH 7.5 · p.89 (PDF p.4) · DOI 10.5004/dwt.2023.29173 — 탁도가 아닌 COD 기준; 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 탁도 미보고, COD·BOD5·TSS 기준, PAM 보조제 병용"
+확인된 문헌(Tunç 2020·Abdo 2023),두 논문 모두 조건 불일치 → 문헌 주입량 추천 불가,mock 추출·실제 원문,추천 불가,추천 불가,PASS,"직접값·추정 없음 — 참고 사례 2건 모두 조건 불일치: 원수 230–282 NTU가 현재 33 NTU의 ±30% 밖; 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각); 탁도가 아닌 COD 기준; 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 탁도 미보고, COD·BOD5·TSS 기준, PAM 보조제 병용 · 원수 탁도 ±30%는 검증되지 않은 휴리스틱(디자인 기준)"
+확인된 문헌(Tunç 2020·Abdo 2023),pH: 비교 가능한 직접 시험 없음 → Abdo 인용 6.0–8.5를 참고 범위로,mock 추출·실제 원문,6–8.5 참고 범위,6–8.5 참고 범위,PASS,응집제 유효 범위 (응집제 미특정) pH 6–8.5 [3] · 비교 가능한 직접 시험이 없어 범위까지만 제시 · 직접 시험 pH 5 [2]는 비교 불가·미확인이라 근거 보기에만
+확인된 문헌(Tunç 2020·Abdo 2023),"pH: Tunç pH 5는 혼합 시료 결과로 근거 보기에만, Abdo 고정 7.5는 제외",mock 추출·실제 원문,True,True,PASS,[2] 직접 시험 최적값 pH 5 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 참고만: 도시하수·침출수 혼합 시료에서 얻은 결과 | [3] 고정 시험 pH 7.5 · unspecified · p.88 (PDF p.3) · DOI 10.5004/dwt.2023.29173 — 제외: 고정 시험 pH(최적 근거 아님) | [3] 응집제 유효 범위 (응집제 미특정) pH 6–8.5 · unspecified · p.88 (PDF p.3) · DOI 10.5004/dwt.2023.29173 — 참고 범위
+확인된 문헌(Tunç 2020·Abdo 2023),원수 250 NTU(±30% 안)여도 Tunç는 원문 확인 제한으로 참고 사례,mock 추출·실제 원문,reference,reference,PASS,원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)
+확인된 문헌(Tunç 2020·Abdo 2023),실제 API 재검증,실제 API·실제 원문,--api로 실행,미실행,PASS,mock 행만으로는 문헌 기능 검증 완료라고 쓰지 않는다
