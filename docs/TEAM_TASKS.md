@@ -7,7 +7,7 @@
 - **진행 관리 규칙:** 김선우가 제출물의 형식 준수 여부 및 연구 진행 상황을 검토하고 GitHub를 업데이트함.
 - **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.
 - **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.
-- **11/30 상태 기준:** 취소 1개 · 조건부 2개 · 완료 11개 · 예정 20개. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 회의 및 독립 업무는 예정대로 진행하고 미완료는 기록함.
+- **11/30 상태 기준:** 취소 1개 · 조건부 3개 · 완료 16개 · 예정 14개. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 회의 및 독립 업무는 예정대로 진행하고 미완료는 기록함.
 - **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.
 
 **핵심 운영 원칙:** 제출 기한 준수 · 제출 형식 엄수 · 제출 경로 일원화
@@ -25,9 +25,9 @@
 <tr><td width="90">🔴 <strong>G02</strong></td><td width="390">11/28 회의: 연구 범위·평가 모델·제출물 점검</td><td width="180">김선우</td><td width="140">11/28</td><td width="80">완료</td></tr>
 <tr><td width="90">🟡 <strong>P01</strong></td><td width="390">포스터 크기 확인과 내용 배치 설계</td><td width="180">김선우</td><td width="140">11/25–11/28</td><td width="80">완료</td></tr>
 <tr><td width="90">🔴 <strong>G03</strong></td><td width="390">11/29 회의 취소: 기존 안건 G04 이관</td><td width="180">김선우</td><td width="140">11/29</td><td width="80">취소</td></tr>
-<tr><td width="90">🔵 <strong>D03</strong></td><td width="390">언양·굴화 비교 표와 설명 작성</td><td width="180">김선우</td><td width="140">11/27–11/30</td><td width="80">예정</td></tr>
-<tr><td width="90">🔵 <strong>D04</strong></td><td width="390">전국 하수처리장 시설 자료·출처 정리</td><td width="180">김선우</td><td width="140">11/29–11/30</td><td width="80">예정</td></tr>
-<tr><td width="90">🟢 <strong>E03</strong></td><td width="390">탄소 증빙용 PDF 양식 조사·예시 제작</td><td width="180">김선우·임수현</td><td width="140">11/28–11/30</td><td width="80">예정</td></tr>
+<tr><td width="90">🔵 <strong>D03</strong></td><td width="390">언양·굴화 비교 표와 설명 작성</td><td width="180">김선우</td><td width="140">11/27–11/30</td><td width="80">완료</td></tr>
+<tr><td width="90">🔵 <strong>D04</strong></td><td width="390">전국 하수처리장 시설 자료·출처 정리</td><td width="180">김선우</td><td width="140">11/29–11/30</td><td width="80">완료</td></tr>
+<tr><td width="90">🟢 <strong>E03</strong></td><td width="390">탄소 증빙용 PDF 양식 조사·예시 제작</td><td width="180">김선우·임수현</td><td width="140">11/28–11/30</td><td width="80">완료</td></tr>
 <tr><td width="90">🔴 <strong>G04</strong></td><td width="390">12/3 회의: G03 이관 안건 및 포스터에 넣을 최종 표·그림·결론 확정</td><td width="180">김선우</td><td width="140">12/3</td><td width="80">예정</td></tr>
 <tr><td width="90">🟡 <strong>P02</strong></td><td width="390">포스터 전체 초안 완성</td><td width="180">김선우</td><td width="140">12/3–12/4</td><td width="80">예정</td></tr>
 <tr><td width="90">🟡 <strong>P03</strong></td><td width="390">포스터 최종 PDF와 편집 원본 저장</td><td width="180">김선우</td><td width="140">12/6</td><td width="80">예정</td></tr>
@@ -43,8 +43,8 @@
 <tbody>
 <tr><td width="90">🟢 <strong>E01</strong></td><td width="390">에너지·탄소 계산식과 배출계수 확정</td><td width="180">임수현</td><td width="140">11/24–11/26</td><td width="80">완료</td></tr>
 <tr><td width="90">🟢 <strong>E02</strong></td><td width="390">에너지 계산에 넣을 값과 가정 정리</td><td width="180">임수현</td><td width="140">11/25–11/27</td><td width="80">완료</td></tr>
-<tr><td width="90">🟢 <strong>E03</strong></td><td width="390">탄소 증빙용 PDF 양식 조사·예시 제작</td><td width="180">김선우·임수현</td><td width="140">11/28–11/30</td><td width="80">예정</td></tr>
-<tr><td width="90">🟢 <strong>E04</strong></td><td width="390">앱의 에너지·탄소 계산 결과 검산</td><td width="180">임수현</td><td width="140">11/30–12/2</td><td width="80">예정</td></tr>
+<tr><td width="90">🟢 <strong>E03</strong></td><td width="390">탄소 증빙용 PDF 양식 조사·예시 제작</td><td width="180">김선우·임수현</td><td width="140">11/28–11/30</td><td width="80">완료</td></tr>
+<tr><td width="90">🟢 <strong>E04</strong></td><td width="390">앱의 에너지·탄소 계산 결과 검산</td><td width="180">임수현</td><td width="140">11/30–12/2</td><td width="80">조건부</td></tr>
 <tr><td width="90">🟡 <strong>P05</strong></td><td width="390">예상 질문과 답변 작성</td><td width="180">김선우·임수현·이건희</td><td width="140">12/19–12/22</td><td width="80">예정</td></tr>
 </tbody>
 </table>
@@ -57,7 +57,7 @@
 <tr><td width="90">🟣 <strong>L01</strong></td><td width="390">신규 평가 20문항과 정답 근거 제작</td><td width="180">이건희</td><td width="140">11/24–11/26</td><td width="80">완료</td></tr>
 <tr><td width="90">🟣 <strong>L02</strong></td><td width="390">일반·응집 전문 LLM 비교 설계 및 실행 조건 인계</td><td width="180">이건희</td><td width="140">11/25–11/27</td><td width="80">완료</td></tr>
 <tr><td width="90">🟣 <strong>L03</strong></td><td width="390">GPT·Claude·Gemini 심사위원 제공사 잠정 선정</td><td width="180">이건희</td><td width="140">11/26–11/27</td><td width="80">조건부</td></tr>
-<tr><td width="90">🟣 <strong>L04</strong></td><td width="390">LLM 비교와 심사위원 채점 예행연습</td><td width="180">이건희</td><td width="140">11/28–11/30</td><td width="80">예정</td></tr>
+<tr><td width="90">🟣 <strong>L04</strong></td><td width="390">LLM 비교와 심사위원 채점 예행연습</td><td width="180">이건희</td><td width="140">11/28–11/30</td><td width="80">조건부</td></tr>
 <tr><td width="90">🟣 <strong>L05</strong></td><td width="390">독립 인간 채점과 심사위원 추가 비교</td><td width="180">이건희</td><td width="140">11/29–11/30</td><td width="80">예정</td></tr>
 <tr><td width="90">🟣 <strong>L06</strong></td><td width="390">최종 일반·응집 전문 LLM 답변 수집 및 사람 채점</td><td width="180">이건희</td><td width="140">12/1–12/2</td><td width="80">예정</td></tr>
 <tr><td width="90">🟣 <strong>L07</strong></td><td width="390">심사위원 LLM 최종 채점과 사람 점수 비교</td><td width="180">이건희</td><td width="140">12/1–12/2</td><td width="80">예정</td></tr>
@@ -72,8 +72,8 @@
 <tbody>
 <tr><td width="90">🟠 <strong>C01</strong></td><td width="390">현재 앱 코드와 실행 버전 확보</td><td width="180">허재영</td><td width="140">11/24–11/25</td><td width="80">완료</td></tr>
 <tr><td width="90">🟠 <strong>C02</strong></td><td width="390">실험·문헌 기준 추천 기능 및 출처 표시 개선</td><td width="180">허재영</td><td width="140">11/25–11/28</td><td width="80">완료</td></tr>
-<tr><td width="90">🟠 <strong>C03</strong></td><td width="390">일반·응집 전문 LLM의 답변 수집 기능 구현</td><td width="180">허재영</td><td width="140">11/27–11/28</td><td width="80">조건부</td></tr>
-<tr><td width="90">🟠 <strong>C04</strong></td><td width="390">앱에 에너지·탄소 계산 기능 연결</td><td width="180">허재영</td><td width="140">11/27–11/30</td><td width="80">예정</td></tr>
+<tr><td width="90">🟠 <strong>C03</strong></td><td width="390">일반·응집 전문 LLM의 답변 수집 기능 구현</td><td width="180">허재영</td><td width="140">11/27–11/28</td><td width="80">완료</td></tr>
+<tr><td width="90">🟠 <strong>C04</strong></td><td width="390">앱에 에너지·탄소 계산 기능 연결</td><td width="180">허재영</td><td width="140">11/27–11/30</td><td width="80">완료</td></tr>
 <tr><td width="90">🟠 <strong>C05</strong></td><td width="390">수동 심사위원 프롬프트 설계·최종 고정</td><td width="180">허재영</td><td width="140">11/30–12/1</td><td width="80">예정</td></tr>
 <tr><td width="90">🟠 <strong>C06</strong></td><td width="390">최적화 결과·탄소 증빙 PDF 내보내기 구현</td><td width="180">허재영</td><td width="140">11/30–12/1</td><td width="80">예정</td></tr>
 <tr><td width="90">🟠 <strong>C08</strong></td><td width="390">시설별 현황·원수 해석 지도 화면 구현</td><td width="180">허재영</td><td width="140">12/1–12/2</td><td width="80">예정</td></tr>
@@ -278,7 +278,7 @@
 ### 🟠 C03 · 일반·응집 전문 LLM의 답변 수집 기능 구현
 
 - **담당:** 허재영.
-- **기간:** 11/27–11/28. **상태:** 조건부.
+- **기간:** 11/27–11/28. **상태:** 완료.
 - **목적:** 동일한 질문을 각 비교 조건에 실행하고 원문 답변을 빠짐없이 남기기 위함.
 - **먼저 필요한 작업:** 🟠 **C01**, 🟣 **L02**.
 - **준비 자료:** docs/EVALUATION_PROTOCOL.md, docs/EVALUATION_ACCESS_CONTROL.md, deliverables/L/L02/evaluation_config.json·corpus_manifest.json, C01 evaluation_handoff.json; 별도 개발용 문항; deliverables/C/C02 (기준 commit a780d88d30e07d7c6d7444aef95d89464dfdeb3d); submission_manifest.json의 운영 파일 SHA-256; C03 제출본·검토 결과: deliverables/C/C03/README.md, deliverables/C/C03/REVIEW.md.
@@ -356,7 +356,7 @@
 ### 🟠 C04 · 앱에 에너지·탄소 계산 기능 연결
 
 - **담당:** 허재영.
-- **기간:** 11/27–11/30. **상태:** 예정.
+- **기간:** 11/27–11/30. **상태:** 완료.
 - **목적:** 사용자가 추천 조건의 약품·전력·탄소 시나리오를 함께 확인하도록 하기 위함.
 - **먼저 필요한 작업:** 🟠 **C01**, 🟢 **E01**, 🟢 **E02**.
 - **준비 자료:** docs/ENERGY_SPEC.md; deliverables/E/E01/formulas.md·energy_factors.csv·energy_references.csv 및 E02 condition_energy_mapping.csv·energy_inputs.csv·energy_scenarios.csv·missing_inputs.csv; deliverables/C/C02 (기준 commit a780d88d30e07d7c6d7444aef95d89464dfdeb3d); submission_manifest.json의 운영 파일 SHA-256.
@@ -376,7 +376,7 @@
 ### 🔵 D03 · 언양·굴화 비교 표와 설명 작성
 
 - **담당:** 김선우.
-- **기간:** 11/27–11/30. **상태:** 예정.
+- **기간:** 11/27–11/30. **상태:** 완료.
 - **목적:** 지역별 차이를 앱과 포스터에서 정확하게 설명하기 위함.
 - **먼저 필요한 작업:** 🔵 **D02**.
 - **준비 자료:** 기존 15개 그림의 재사용; 최신 deliverables/D/D02/jar_conditions.csv; 11/23 재분석본(측정값 변화 없음).
@@ -394,7 +394,7 @@
 ### 🔵 D04 · 전국 하수처리장 시설 자료·출처 정리
 
 - **담당:** 김선우.
-- **기간:** 11/29–11/30. **상태:** 예정.
+- **기간:** 11/29–11/30. **상태:** 완료.
 - **목적:** 시설별 현황과 해석 근거를 실험 결과와 구분해 시각화하기 위함.
 - **먼저 필요한 작업:** 🔵 **D03**.
 - **준비 자료:** 11/28 회의 결정·D03 시설 맥락 및 공식 시설 자료.
@@ -412,7 +412,7 @@
 ### 🟢 E03 · 탄소 증빙용 PDF 양식 조사·예시 제작
 
 - **담당:** 김선우·임수현.
-- **기간:** 11/28–11/30. **상태:** 예정.
+- **기간:** 11/28–11/30. **상태:** 완료.
 - **목적:** LLM 추천 결과가 탄소 관련 보고와 제3자 검증에 연결되도록 C06 개발 전에 문서 구조와 근거 추적 방법을 정하기 위함.
 - **먼저 필요한 작업:** 🟢 **E02**.
 - **준비 자료:** docs/PDF_EVIDENCE_SPEC.md; CBAM·RE100·ISO 공식 자료; 기존 데이터·에너지 산식.
@@ -431,7 +431,7 @@
 ### 🟣 L04 · LLM 비교와 심사위원 채점 예행연습
 
 - **담당:** 이건희.
-- **기간:** 11/28–11/30. **상태:** 예정.
+- **기간:** 11/28–11/30. **상태:** 조건부.
 - **목적:** 최종 평가 전에 답변 저장·채점·출처 확인 과정이 연결되는지 점검하기 위함.
 - **먼저 필요한 작업:** 🟠 **C02**, 🟠 **C03**, 🟣 **L03**.
 - **준비 자료:** L02 설계 기준안 및 실행 전 승인 규칙; L02 통합 기준안·C03 실실행 검증 기록·L03 잠정 역할; 최종 L01 및 L03/L05 문제군과 분리한 개발 문항.
@@ -533,7 +533,7 @@
 ### 🟢 E04 · 앱의 에너지·탄소 계산 결과 검산
 
 - **담당:** 임수현.
-- **기간:** 11/30–12/2. **상태:** 예정.
+- **기간:** 11/30–12/2. **상태:** 조건부.
 - **목적:** 앱의 기준 조건과 추천 조건 비교가 손계산과 일치하는지 확인하기 위함.
 - **먼저 필요한 작업:** 🟠 **C04**.
 - **준비 자료:** 동일 목표 탁도·유량·경계.
