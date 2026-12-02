@@ -1,0 +1,3 @@
+﻿report_id,role,condition_id,source_row,target_ph,measured_ph,dose_actual_mg_L,volume_L,initial_ntu,ntu_5min,ntu_30min,removal_30_pct,data_status
+BTS-E03-DEMO-20261129-001,baseline,Eonyang_pH5_D80,15,5,5.04,80.16,0.5,35,1.2,0.5,98.57142857142858,observed
+BTS-E03-DEMO-20261129-001,recommended,Eonyang_pH5_D40,9,5,5.13,40.2,0.5,33.3,2.1,1.9,94.29429429429429,observed

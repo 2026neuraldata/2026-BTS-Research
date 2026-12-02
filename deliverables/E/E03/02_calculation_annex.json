@@ -1,0 +1,2942 @@
+{
+  "report_id": "BTS-E03-DEMO-20261129-001",
+  "document": "02 탄소 계산 근거서",
+  "version": "0.3",
+  "timestamp": null,
+  "timestamp_note": "C06 실제 생성 시 기록",
+  "app_commit": null,
+  "verification_status": "not_verified",
+  "claim_type": "demo_observed_and_separate_assumed_scenarios",
+  "reporting_scope": {
+    "functional_unit": "동일 처리 목표를 충족하는 폐수 1 m³",
+    "raw_basis": "Jar 0.5 L batch (Q_m3=0.0005)",
+    "boundary": "교반 전력, 확인된 응집 관련 펌프, FeCl3·HCl·NaOH 제조",
+    "site": "Eonyang",
+    "target": "pH 5, 30분 잔류 탁도 ≤ 2 NTU (연구용 가상 목표)",
+    "reporting_period": null,
+    "reporting_period_note": "단일 Jar 시험 예시; 담당자가 실험일을 알고 있으나 구체 날짜 미전달, D02 해당 행 공란. 채수일 미확보.",
+    "example_date": "2026-11-29",
+    "revision_date": "2026-11-30",
+    "comparison_boundary_definition_same": true,
+    "pump_scope_confirmed": false,
+    "applicable_framework": "supporting_evidence_only"
+  },
+  "factors": {
+    "electricity": {
+      "factor_id": "GRID_KR_2023",
+      "value": 0.4173,
+      "unit": "kgCO2e/kWh",
+      "year": "2023",
+      "geography": "KR",
+      "source_id": "GIR_KR_GRID_2023",
+      "status": "recommended_default",
+      "mass_basis": "consumed electricity",
+      "concentration": "not_applicable",
+      "boundary": "grid electricity consumption",
+      "manufacturing_route": "national grid",
+      "page_or_table": "본문"
+    },
+    "FeCl3_PK": {
+      "factor_id": "FE_PICKLING_ACTIVE_FECL3",
+      "value": 0.336804,
+      "unit": "kgCO2e/kg_active_FeCl3",
+      "manufacturing_route": "pickling acids",
+      "source_id": "INCOPA_LCA_2014",
+      "page_or_table": "p.10 Table D-1",
+      "status": "scenario_only",
+      "mass_basis": "active_FeCl3",
+      "concentration": "FeCl3 anhydrous equivalent",
+      "geography": "European/global datasets; route-specific country not disclosed",
+      "year": "2014 revision; inventory year not disclosed",
+      "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+      "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+    },
+    "FeCl3_OX": {
+      "factor_id": "FE_OXIDE_ACTIVE_FECL3",
+      "value": 0.985464,
+      "unit": "kgCO2e/kg_active_FeCl3",
+      "manufacturing_route": "iron oxide",
+      "source_id": "INCOPA_LCA_2014",
+      "page_or_table": "p.10 Table D-1",
+      "status": "scenario_only",
+      "mass_basis": "active_FeCl3",
+      "concentration": "FeCl3 anhydrous equivalent",
+      "geography": "European/global datasets; route-specific country not disclosed",
+      "year": "2014 revision; inventory year not disclosed",
+      "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+      "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+    },
+    "HCl": {
+      "factor_id": "HCL30_TUCSON",
+      "value": 0.735,
+      "unit": "kgCO2e/kg_product",
+      "status": "scenario_only",
+      "note": "미적용: 실제 투입 부피 및 구매품 정보 미확보; 1 M 용액 직접 적용 금지",
+      "mass_basis": "product_solution",
+      "concentration": "0.30 mass fraction",
+      "geography": "US report; production country not disclosed",
+      "year": "WEF 2013 cited by 2021 report",
+      "boundary": "cradle-to-gate",
+      "manufacturing_route": "not disclosed",
+      "source_id": "TUCSON_GHG_2021",
+      "page_or_table": "p. 9 Table 2-2"
+    },
+    "NaOH": {
+      "factor_id": "NAOH50_TUCSON",
+      "value": 1.01,
+      "unit": "kgCO2e/kg_product",
+      "status": "scenario_only",
+      "note": "미적용: 실제 투입 부피 및 구매품 정보 미확보; 1 M 용액 직접 적용 금지",
+      "mass_basis": "product_solution",
+      "concentration": "0.50 mass fraction",
+      "geography": "US report; production country not disclosed",
+      "year": "WEF 2013 cited by 2021 report",
+      "boundary": "cradle-to-gate",
+      "manufacturing_route": "not disclosed",
+      "source_id": "TUCSON_GHG_2021",
+      "page_or_table": "p. 9 Table 2-2"
+    }
+  },
+  "missing_items": [
+    {
+      "item_id": "energy_mix",
+      "missing_id": "M05",
+      "reason": "실측 소비전력 및 실제 정격 30 W 미확인",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item_id": "energy_pump",
+      "missing_id": "M15",
+      "reason": "펌프 사용 여부·경계 미확인 (pump_scope=unknown)",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item_id": "FeCl3_active_mass",
+      "missing_id": "M10;M11",
+      "reason": "형태·수화수·순도·활성성분 기준 미확인",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item_id": "FeCl3_factor_site",
+      "missing_id": "M14",
+      "reason": "실제 공급품 제조계수 미확보",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item_id": "acid_base_volume",
+      "missing_id": "M12",
+      "reason": "비커별 HCl/NaOH 1 M 투입 부피 기록 없음(11/30 확인); null 유지, 목표 pH 역산 금지",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item_id": "acid_base_product",
+      "missing_id": "M13;M14",
+      "reason": "원제품 농도·제조계수 미확보",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item_id": "equipment_model_and_allocation",
+      "missing_id": "M04",
+      "reason": "6구 및 6개 동시 사용 확인; 실제 모델·정격·모터 구성·전체/개별 전력 범위 미확인",
+      "status": "missing",
+      "value": null,
+      "resolved_fields": {
+        "jar_capacity": 6,
+        "jar_count": 6
+      },
+      "upstream_status": "pending",
+      "local_resolution": "partially_resolved"
+    },
+    {
+      "item_id": "comparison_equivalence",
+      "missing_id": "M17",
+      "reason": "초기 탁도 차이, 단일 관측, 펌프 범위 미확인",
+      "status": "missing",
+      "value": null
+    }
+  ],
+  "excluded_items": [
+    {
+      "item_id": "chemical_transport",
+      "reason": "E01 기본 산정 경계 밖",
+      "status": "excluded",
+      "value": null
+    },
+    {
+      "item_id": "sludge_post_treatment",
+      "reason": "E01 기본 산정 경계 밖",
+      "status": "excluded",
+      "value": null
+    },
+    {
+      "item_id": "direct_CH4_N2O",
+      "reason": "E01 기본 산정 경계 밖",
+      "status": "excluded",
+      "value": null
+    },
+    {
+      "item_id": "equipment_construction",
+      "reason": "E01 기본 산정 경계 밖",
+      "status": "excluded",
+      "value": null
+    }
+  ],
+  "not_used_items": [
+    {
+      "item_id": "coagulant_aid",
+      "reason": "담당자 확인 2026-11-27 및 2026-11-30 미사용",
+      "value": 0,
+      "status": "not_used"
+    }
+  ],
+  "energy_results": {
+    "comparison": {
+      "comparison_id": "CMP-02-OBS",
+      "baseline_condition_id": "Eonyang_pH5_D80",
+      "recommended_condition_id": "Eonyang_pH5_D40",
+      "baseline_scenario_id": null,
+      "recommended_scenario_id": null,
+      "comparison_eligible": false,
+      "comparison_limitations": [
+        "실측 전력·약품 활성질량·산염기 부피·펌프 경계 missing",
+        "초기 탁도 차이 35.0 vs 33.3 NTU",
+        "조건별 단일 관측",
+        "현장 미검증"
+      ],
+      "delta_energy_kWh": null,
+      "delta_carbon_kgCO2e": null,
+      "carbon_equivalent_kWh": null,
+      "recorded_dose_difference_mg_L": 39.96,
+      "recorded_reagent_mass_difference_mg_per_jar": 19.98,
+      "recorded_reagent_dose_reduction_pct": 49.8502994011976,
+      "observed_or_predicted": {
+        "recorded_dose_difference_mg_L": "calculated_from_observed",
+        "recorded_reagent_mass_difference_mg_per_jar": "calculated_from_observed",
+        "recorded_reagent_dose_reduction_pct": "calculated_from_observed"
+      }
+    },
+    "baseline": {
+      "comparison_role": "baseline",
+      "condition_id": "Eonyang_pH5_D80",
+      "source_row": 15,
+      "scenario_id": null,
+      "Q_m3": 0.0005,
+      "V_m3": null,
+      "basis": {
+        "type": "batch",
+        "unit": "single_jar",
+        "volume_L": 0.5
+      },
+      "inputs": {
+        "dose_actual_mg_L": 80.16,
+        "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+        "stock_reagent_mass_mg": 40.08,
+        "FeCl3_form": null,
+        "rapid_rpm": 100,
+        "rapid_min": 1,
+        "slow_rpm": 30,
+        "slow_min": 30,
+        "mixing_method": null,
+        "power_W": null,
+        "rated_power_W": null,
+        "equipment_model": null,
+        "pump_use": "unknown",
+        "pump_scope": "unknown",
+        "acid_concentration_mol_L": 1,
+        "base_concentration_mol_L": 1,
+        "acid_volume_mL": null,
+        "base_volume_mL": null,
+        "acid_active_kg": null,
+        "base_active_kg": null,
+        "aid_mass_kg": 0,
+        "acid_product_fraction": null,
+        "base_product_fraction": null,
+        "jar_capacity": 6,
+        "jar_count": 6,
+        "acid_base_volume_record_available": false
+      },
+      "chemical_mass_kg": [
+        {
+          "substance": "FeCl3",
+          "value": 4.0079999999999996e-05,
+          "mass_basis": "recorded_stock_reagent",
+          "source_id": "D02"
+        },
+        {
+          "substance": "FeCl3",
+          "value": null,
+          "mass_basis": "active_FeCl3"
+        }
+      ],
+      "factor_ids": {
+        "electricity": "GRID_KR_2023",
+        "FeCl3": null,
+        "HCl": null,
+        "NaOH": null
+      },
+      "item_status": {
+        "energy_mix": "missing",
+        "energy_pump": "missing",
+        "FeCl3_carbon": "missing",
+        "acid_base": "missing",
+        "coagulant_aid": "not_used",
+        "energy_grid": "missing",
+        "carbon_grid": "missing",
+        "carbon_chemical": "missing",
+        "carbon_total": "missing",
+        "carbon_intensity": "missing",
+        "C_partial": "missing"
+      },
+      "results": {
+        "energy_mix_kWh": null,
+        "energy_pump_kWh": null,
+        "energy_grid_kWh": null,
+        "carbon_grid_kgCO2e": null,
+        "carbon_chemical_kgCO2e": null,
+        "carbon_total_kgCO2e": null,
+        "C_partial_kgCO2e": null,
+        "C_partial_note": "확보된 탄소 항목 없음(응집보조제 not_used 0만 확인)",
+        "carbon_intensity_kgCO2e_m3": null,
+        "carbon_mix_kgCO2e": null,
+        "carbon_FeCl3_kgCO2e": null,
+        "C_partial_items": [],
+        "C_partial_missing": [
+          "M04",
+          "M05",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M15"
+        ],
+        "C_partial_per_m3": null,
+        "carbon_aid_kgCO2e": 0
+      },
+      "observed_or_predicted": {
+        "dose_actual_mg_L": "observed",
+        "rapid_rpm": "observed",
+        "rapid_min": "observed",
+        "slow_rpm": "observed",
+        "slow_min": "observed",
+        "acid_concentration_mol_L": "observed",
+        "base_concentration_mol_L": "observed",
+        "aid_mass_kg": "observed",
+        "stock_reagent_mass_mg": "calculated_from_observed",
+        "carbon_aid_kgCO2e": "calculated_from_observed",
+        "observations": "observed",
+        "removal_30_pct": "calculated_from_observed",
+        "jar_capacity": "observed",
+        "jar_count": "observed",
+        "acid_base_volume_record_available": "observed"
+      },
+      "observations": {
+        "report_id": "BTS-E03-DEMO-20261129-001",
+        "role": "baseline",
+        "condition_id": "Eonyang_pH5_D80",
+        "source_row": 15,
+        "target_ph": 5.0,
+        "measured_ph": 5.04,
+        "dose_actual_mg_L": 80.16,
+        "volume_L": 0.5,
+        "initial_ntu": 35.0,
+        "ntu_5min": 1.2,
+        "ntu_30min": 0.5,
+        "removal_30_pct": 98.57142857142858,
+        "data_status": "observed",
+        "experiment_date": null,
+        "sample_date": null,
+        "qc_flag": [
+          "experiment_date_missing",
+          "mixing_operator_confirmed",
+          "adjustment_input_incomplete"
+        ],
+        "stock_mass_mg": 200.4,
+        "stock_volume_mL": 50,
+        "stock_dose_mL": 10,
+        "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+      },
+      "sources": [
+        "D02",
+        "E01_formulas",
+        "E01_factors",
+        "E02_inputs",
+        "E02_missing",
+        "E02_mapping",
+        "E02_scenarios",
+        "E03_USER_20261130"
+      ],
+      "assumptions": [],
+      "factor_value": {
+        "GRID_KR_2023": {
+          "factor_id": "GRID_KR_2023",
+          "value": 0.4173,
+          "unit": "kgCO2e/kWh",
+          "year": "2023",
+          "geography": "KR",
+          "source_id": "GIR_KR_GRID_2023",
+          "status": "recommended_default",
+          "mass_basis": "consumed electricity",
+          "concentration": "not_applicable",
+          "boundary": "grid electricity consumption",
+          "manufacturing_route": "national grid",
+          "page_or_table": "본문"
+        }
+      },
+      "factor_status": {
+        "GRID_KR_2023": "recommended_default"
+      },
+      "manufacturing_route": {
+        "FeCl3": null,
+        "HCl": null,
+        "NaOH": null
+      },
+      "upstream_links": {
+        "dose_input_id": "DOSE_LEVEL_04",
+        "rapid_input_id": "COMMON_RAPID",
+        "slow_input_id": "COMMON_SLOW",
+        "ph_input_id": "COMMON_PH",
+        "pump_input_id": "COMMON_PUMP",
+        "mixing_reference_scenario_id": null,
+        "site_factor_reference_ids": [
+          "FE_SITE",
+          "HCL_SITE",
+          "NAOH_SITE",
+          "AID_SITE"
+        ],
+        "operator_confirmation_id": "E03_USER_20261130"
+      }
+    },
+    "recommended": {
+      "comparison_role": "recommended",
+      "condition_id": "Eonyang_pH5_D40",
+      "source_row": 9,
+      "scenario_id": null,
+      "Q_m3": 0.0005,
+      "V_m3": null,
+      "basis": {
+        "type": "batch",
+        "unit": "single_jar",
+        "volume_L": 0.5
+      },
+      "inputs": {
+        "dose_actual_mg_L": 40.2,
+        "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+        "stock_reagent_mass_mg": 20.1,
+        "FeCl3_form": null,
+        "rapid_rpm": 100,
+        "rapid_min": 1,
+        "slow_rpm": 30,
+        "slow_min": 30,
+        "mixing_method": null,
+        "power_W": null,
+        "rated_power_W": null,
+        "equipment_model": null,
+        "pump_use": "unknown",
+        "pump_scope": "unknown",
+        "acid_concentration_mol_L": 1,
+        "base_concentration_mol_L": 1,
+        "acid_volume_mL": null,
+        "base_volume_mL": null,
+        "acid_active_kg": null,
+        "base_active_kg": null,
+        "aid_mass_kg": 0,
+        "acid_product_fraction": null,
+        "base_product_fraction": null,
+        "jar_capacity": 6,
+        "jar_count": 6,
+        "acid_base_volume_record_available": false
+      },
+      "chemical_mass_kg": [
+        {
+          "substance": "FeCl3",
+          "value": 2.01e-05,
+          "mass_basis": "recorded_stock_reagent",
+          "source_id": "D02"
+        },
+        {
+          "substance": "FeCl3",
+          "value": null,
+          "mass_basis": "active_FeCl3"
+        }
+      ],
+      "factor_ids": {
+        "electricity": "GRID_KR_2023",
+        "FeCl3": null,
+        "HCl": null,
+        "NaOH": null
+      },
+      "item_status": {
+        "energy_mix": "missing",
+        "energy_pump": "missing",
+        "FeCl3_carbon": "missing",
+        "acid_base": "missing",
+        "coagulant_aid": "not_used",
+        "energy_grid": "missing",
+        "carbon_grid": "missing",
+        "carbon_chemical": "missing",
+        "carbon_total": "missing",
+        "carbon_intensity": "missing",
+        "C_partial": "missing"
+      },
+      "results": {
+        "energy_mix_kWh": null,
+        "energy_pump_kWh": null,
+        "energy_grid_kWh": null,
+        "carbon_grid_kgCO2e": null,
+        "carbon_chemical_kgCO2e": null,
+        "carbon_total_kgCO2e": null,
+        "C_partial_kgCO2e": null,
+        "C_partial_note": "확보된 탄소 항목 없음(응집보조제 not_used 0만 확인)",
+        "carbon_intensity_kgCO2e_m3": null,
+        "carbon_mix_kgCO2e": null,
+        "carbon_FeCl3_kgCO2e": null,
+        "C_partial_items": [],
+        "C_partial_missing": [
+          "M04",
+          "M05",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M15"
+        ],
+        "C_partial_per_m3": null,
+        "carbon_aid_kgCO2e": 0
+      },
+      "observed_or_predicted": {
+        "dose_actual_mg_L": "observed",
+        "rapid_rpm": "observed",
+        "rapid_min": "observed",
+        "slow_rpm": "observed",
+        "slow_min": "observed",
+        "acid_concentration_mol_L": "observed",
+        "base_concentration_mol_L": "observed",
+        "aid_mass_kg": "observed",
+        "stock_reagent_mass_mg": "calculated_from_observed",
+        "carbon_aid_kgCO2e": "calculated_from_observed",
+        "observations": "observed",
+        "removal_30_pct": "calculated_from_observed",
+        "jar_capacity": "observed",
+        "jar_count": "observed",
+        "acid_base_volume_record_available": "observed"
+      },
+      "observations": {
+        "report_id": "BTS-E03-DEMO-20261129-001",
+        "role": "recommended",
+        "condition_id": "Eonyang_pH5_D40",
+        "source_row": 9,
+        "target_ph": 5.0,
+        "measured_ph": 5.13,
+        "dose_actual_mg_L": 40.2,
+        "volume_L": 0.5,
+        "initial_ntu": 33.3,
+        "ntu_5min": 2.1,
+        "ntu_30min": 1.9,
+        "removal_30_pct": 94.29429429429429,
+        "data_status": "observed",
+        "experiment_date": null,
+        "sample_date": null,
+        "qc_flag": [
+          "experiment_date_missing",
+          "mixing_operator_confirmed",
+          "adjustment_input_incomplete"
+        ],
+        "stock_mass_mg": 100.5,
+        "stock_volume_mL": 50,
+        "stock_dose_mL": 10,
+        "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+      },
+      "sources": [
+        "D02",
+        "E01_formulas",
+        "E01_factors",
+        "E02_inputs",
+        "E02_missing",
+        "E02_mapping",
+        "E02_scenarios",
+        "E03_USER_20261130"
+      ],
+      "assumptions": [],
+      "factor_value": {
+        "GRID_KR_2023": {
+          "factor_id": "GRID_KR_2023",
+          "value": 0.4173,
+          "unit": "kgCO2e/kWh",
+          "year": "2023",
+          "geography": "KR",
+          "source_id": "GIR_KR_GRID_2023",
+          "status": "recommended_default",
+          "mass_basis": "consumed electricity",
+          "concentration": "not_applicable",
+          "boundary": "grid electricity consumption",
+          "manufacturing_route": "national grid",
+          "page_or_table": "본문"
+        }
+      },
+      "factor_status": {
+        "GRID_KR_2023": "recommended_default"
+      },
+      "manufacturing_route": {
+        "FeCl3": null,
+        "HCl": null,
+        "NaOH": null
+      },
+      "upstream_links": {
+        "dose_input_id": "DOSE_LEVEL_02",
+        "rapid_input_id": "COMMON_RAPID",
+        "slow_input_id": "COMMON_SLOW",
+        "ph_input_id": "COMMON_PH",
+        "pump_input_id": "COMMON_PUMP",
+        "mixing_reference_scenario_id": null,
+        "site_factor_reference_ids": [
+          "FE_SITE",
+          "HCL_SITE",
+          "NAOH_SITE",
+          "AID_SITE"
+        ],
+        "operator_confirmation_id": "E03_USER_20261130"
+      }
+    },
+    "scenarios": [
+      {
+        "comparison": {
+          "comparison_id": "CMP-SCN-02-AN-PK",
+          "baseline_scenario_id": "SCN-02-AN-PK",
+          "recommended_scenario_id": "SCN-02-AN-PK",
+          "comparison_eligible": false,
+          "comparison_limitations": [
+            "가정 시나리오; 산·염기·펌프 missing으로 전체 합계 불가",
+            "부분합 차이는 범위 한정 값이며 전체 delta 아님",
+            "초기 탁도 차이, 조건별 단일 관측 및 현장 미검증"
+          ],
+          "delta_energy_kWh": null,
+          "delta_energy_note": "가정 교반 전력 차이만 0; 전체 전력 차이는 미확보로 null",
+          "delta_carbon_kgCO2e": null,
+          "partial_subtotal_difference_kgCO2e": 6.729343920000141e-06,
+          "partial_subtotal_difference_per_m3": 0.013458687840000282,
+          "partial_subtotal_difference_pct": 0.6165089614940205,
+          "baseline_condition_id": "Eonyang_pH5_D80",
+          "recommended_condition_id": "Eonyang_pH5_D40",
+          "carbon_equivalent_kWh": null,
+          "assumed_mixing_energy_difference_kWh": 0.0,
+          "partial_subtotal_provenance": "assumed"
+        },
+        "baseline": {
+          "comparison_role": "baseline",
+          "condition_id": "Eonyang_pH5_D80",
+          "source_row": 15,
+          "scenario_id": "SCN-02-AN-PK",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 80.16,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 40.08,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 4.0079999999999996e-05,
+            "basis_note": "기록상 질량 = 무수 FeCl3 활성 질량",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_PICKLING_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.00109152410432,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.1830482086400003,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 1.3499104319999998e-05,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "baseline",
+            "condition_id": "Eonyang_pH5_D80",
+            "source_row": 15,
+            "target_ph": 5.0,
+            "measured_ph": 5.04,
+            "dose_actual_mg_L": 80.16,
+            "volume_L": 0.5,
+            "initial_ntu": 35.0,
+            "ntu_5min": 1.2,
+            "ntu_30min": 0.5,
+            "removal_30_pct": 98.57142857142858,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 200.4,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-AN",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 4.0079999999999996e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 4.0079999999999996e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-AN"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_PICKLING_ACTIVE_FECL3": {
+              "factor_id": "FE_PICKLING_ACTIVE_FECL3",
+              "value": 0.336804,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "pickling acids",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_PICKLING_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "pickling acids",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_04",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        },
+        "recommended": {
+          "comparison_role": "recommended",
+          "condition_id": "Eonyang_pH5_D40",
+          "source_row": 9,
+          "scenario_id": "SCN-02-AN-PK",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 40.2,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 20.1,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 2.01e-05,
+            "basis_note": "기록상 질량 = 무수 FeCl3 활성 질량",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_PICKLING_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.0010847947604,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.1695895208,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 6.7697604e-06,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "recommended",
+            "condition_id": "Eonyang_pH5_D40",
+            "source_row": 9,
+            "target_ph": 5.0,
+            "measured_ph": 5.13,
+            "dose_actual_mg_L": 40.2,
+            "volume_L": 0.5,
+            "initial_ntu": 33.3,
+            "ntu_5min": 2.1,
+            "ntu_30min": 1.9,
+            "removal_30_pct": 94.29429429429429,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 100.5,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-AN",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 2.01e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 2.01e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-AN"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_PICKLING_ACTIVE_FECL3": {
+              "factor_id": "FE_PICKLING_ACTIVE_FECL3",
+              "value": 0.336804,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "pickling acids",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_PICKLING_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "pickling acids",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_02",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        }
+      },
+      {
+        "comparison": {
+          "comparison_id": "CMP-SCN-02-AN-OX",
+          "baseline_scenario_id": "SCN-02-AN-OX",
+          "recommended_scenario_id": "SCN-02-AN-OX",
+          "comparison_eligible": false,
+          "comparison_limitations": [
+            "가정 시나리오; 산·염기·펌프 missing으로 전체 합계 불가",
+            "부분합 차이는 범위 한정 값이며 전체 delta 아님",
+            "초기 탁도 차이, 조건별 단일 관측 및 현장 미검증"
+          ],
+          "delta_energy_kWh": null,
+          "delta_energy_note": "가정 교반 전력 차이만 0; 전체 전력 차이는 미확보로 null",
+          "delta_carbon_kgCO2e": null,
+          "partial_subtotal_difference_kgCO2e": 1.968957071999994e-05,
+          "partial_subtotal_difference_per_m3": 0.039379141439999876,
+          "partial_subtotal_difference_pct": 1.7618949535814687,
+          "baseline_condition_id": "Eonyang_pH5_D80",
+          "recommended_condition_id": "Eonyang_pH5_D40",
+          "carbon_equivalent_kWh": null,
+          "assumed_mixing_energy_difference_kWh": 0.0,
+          "partial_subtotal_provenance": "assumed"
+        },
+        "baseline": {
+          "comparison_role": "baseline",
+          "condition_id": "Eonyang_pH5_D80",
+          "source_row": 15,
+          "scenario_id": "SCN-02-AN-OX",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 80.16,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 40.08,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 4.0079999999999996e-05,
+            "basis_note": "기록상 질량 = 무수 FeCl3 활성 질량",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_OXIDE_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.00111752239712,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.23504479424,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 3.9497397119999995e-05,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "baseline",
+            "condition_id": "Eonyang_pH5_D80",
+            "source_row": 15,
+            "target_ph": 5.0,
+            "measured_ph": 5.04,
+            "dose_actual_mg_L": 80.16,
+            "volume_L": 0.5,
+            "initial_ntu": 35.0,
+            "ntu_5min": 1.2,
+            "ntu_30min": 0.5,
+            "removal_30_pct": 98.57142857142858,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 200.4,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-AN",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 4.0079999999999996e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 4.0079999999999996e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-AN"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_OXIDE_ACTIVE_FECL3": {
+              "factor_id": "FE_OXIDE_ACTIVE_FECL3",
+              "value": 0.985464,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "iron oxide",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_OXIDE_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "iron oxide",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_04",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        },
+        "recommended": {
+          "comparison_role": "recommended",
+          "condition_id": "Eonyang_pH5_D40",
+          "source_row": 9,
+          "scenario_id": "SCN-02-AN-OX",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 40.2,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 20.1,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 2.01e-05,
+            "basis_note": "기록상 질량 = 무수 FeCl3 활성 질량",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_OXIDE_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.0010978328264,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.1956656528000003,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 1.98078264e-05,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "recommended",
+            "condition_id": "Eonyang_pH5_D40",
+            "source_row": 9,
+            "target_ph": 5.0,
+            "measured_ph": 5.13,
+            "dose_actual_mg_L": 40.2,
+            "volume_L": 0.5,
+            "initial_ntu": 33.3,
+            "ntu_5min": 2.1,
+            "ntu_30min": 1.9,
+            "removal_30_pct": 94.29429429429429,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 100.5,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-AN",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 2.01e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 2.01e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-AN"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_OXIDE_ACTIVE_FECL3": {
+              "factor_id": "FE_OXIDE_ACTIVE_FECL3",
+              "value": 0.985464,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "iron oxide",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_OXIDE_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "iron oxide",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_02",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        }
+      },
+      {
+        "comparison": {
+          "comparison_id": "CMP-SCN-02-HY-PK",
+          "baseline_scenario_id": "SCN-02-HY-PK",
+          "recommended_scenario_id": "SCN-02-HY-PK",
+          "comparison_eligible": false,
+          "comparison_limitations": [
+            "가정 시나리오; 산·염기·펌프 missing으로 전체 합계 불가",
+            "부분합 차이는 범위 한정 값이며 전체 delta 아님",
+            "초기 탁도 차이, 조건별 단일 관측 및 현장 미검증"
+          ],
+          "delta_energy_kWh": null,
+          "delta_energy_note": "가정 교반 전력 차이만 0; 전체 전력 차이는 미확보로 null",
+          "delta_carbon_kgCO2e": null,
+          "partial_subtotal_difference_kgCO2e": 4.0382934922702455e-06,
+          "partial_subtotal_difference_per_m3": 0.008076586984540491,
+          "partial_subtotal_difference_pct": 0.37180714608115756,
+          "baseline_condition_id": "Eonyang_pH5_D80",
+          "recommended_condition_id": "Eonyang_pH5_D40",
+          "carbon_equivalent_kWh": null,
+          "assumed_mixing_energy_difference_kWh": 0.0,
+          "partial_subtotal_provenance": "assumed"
+        },
+        "baseline": {
+          "comparison_role": "baseline",
+          "condition_id": "Eonyang_pH5_D80",
+          "source_row": 15,
+          "scenario_id": "SCN-02-HY-PK",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 80.16,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 40.08,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 2.4052092610268822e-05,
+            "basis_note": "기록상 질량 = FeCl3·6H2O(순도 100%) → 무수 환산 ×162.204/270.294",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_PICKLING_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.001086125840999509,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.172251681999018,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 8.10084099950898e-06,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "baseline",
+            "condition_id": "Eonyang_pH5_D80",
+            "source_row": 15,
+            "target_ph": 5.0,
+            "measured_ph": 5.04,
+            "dose_actual_mg_L": 80.16,
+            "volume_L": 0.5,
+            "initial_ntu": 35.0,
+            "ntu_5min": 1.2,
+            "ntu_30min": 0.5,
+            "removal_30_pct": 98.57142857142858,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 200.4,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-HY",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 4.0079999999999996e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 2.4052092610268822e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-HY"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_PICKLING_ACTIVE_FECL3": {
+              "factor_id": "FE_PICKLING_ACTIVE_FECL3",
+              "value": 0.336804,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "pickling acids",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_PICKLING_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "pickling acids",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_04",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        },
+        "recommended": {
+          "comparison_role": "recommended",
+          "condition_id": "Eonyang_pH5_D40",
+          "source_row": 9,
+          "scenario_id": "SCN-02-HY-PK",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 40.2,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 20.1,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 1.2062052431796491e-05,
+            "basis_note": "기록상 질량 = FeCl3·6H2O(순도 100%) → 무수 환산 ×162.204/270.294",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_PICKLING_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.0010820875475072388,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.1641750950144774,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 4.0625475072387855e-06,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "recommended",
+            "condition_id": "Eonyang_pH5_D40",
+            "source_row": 9,
+            "target_ph": 5.0,
+            "measured_ph": 5.13,
+            "dose_actual_mg_L": 40.2,
+            "volume_L": 0.5,
+            "initial_ntu": 33.3,
+            "ntu_5min": 2.1,
+            "ntu_30min": 1.9,
+            "removal_30_pct": 94.29429429429429,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 100.5,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-HY",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 2.01e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 1.2062052431796491e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-HY"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_PICKLING_ACTIVE_FECL3": {
+              "factor_id": "FE_PICKLING_ACTIVE_FECL3",
+              "value": 0.336804,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "pickling acids",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_PICKLING_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "pickling acids",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_02",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        }
+      },
+      {
+        "comparison": {
+          "comparison_id": "CMP-SCN-02-HY-OX",
+          "baseline_scenario_id": "SCN-02-HY-OX",
+          "recommended_scenario_id": "SCN-02-HY-OX",
+          "comparison_eligible": false,
+          "comparison_limitations": [
+            "가정 시나리오; 산·염기·펌프 missing으로 전체 합계 불가",
+            "부분합 차이는 범위 한정 값이며 전체 delta 아님",
+            "초기 탁도 차이, 조건별 단일 관측 및 현장 미검증"
+          ],
+          "delta_energy_kWh": null,
+          "delta_energy_note": "가정 교반 전력 차이만 0; 전체 전력 차이는 미확보로 null",
+          "delta_carbon_kgCO2e": null,
+          "partial_subtotal_difference_kgCO2e": 1.1815752954438038e-05,
+          "partial_subtotal_difference_per_m3": 0.023631505908876076,
+          "partial_subtotal_difference_pct": 1.072475113968817,
+          "baseline_condition_id": "Eonyang_pH5_D80",
+          "recommended_condition_id": "Eonyang_pH5_D40",
+          "carbon_equivalent_kWh": null,
+          "assumed_mixing_energy_difference_kWh": 0.0,
+          "partial_subtotal_provenance": "assumed"
+        },
+        "baseline": {
+          "comparison_role": "baseline",
+          "condition_id": "Eonyang_pH5_D80",
+          "source_row": 15,
+          "scenario_id": "SCN-02-HY-OX",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 80.16,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 40.08,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 2.4052092610268822e-05,
+            "basis_note": "기록상 질량 = FeCl3·6H2O(순도 100%) → 무수 환산 ×162.204/270.294",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_OXIDE_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.001101727471392086,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.203454942784172,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 2.3702471392085954e-05,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "baseline",
+            "condition_id": "Eonyang_pH5_D80",
+            "source_row": 15,
+            "target_ph": 5.0,
+            "measured_ph": 5.04,
+            "dose_actual_mg_L": 80.16,
+            "volume_L": 0.5,
+            "initial_ntu": 35.0,
+            "ntu_5min": 1.2,
+            "ntu_30min": 0.5,
+            "removal_30_pct": 98.57142857142858,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 200.4,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-HY",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 4.0079999999999996e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 2.4052092610268822e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-HY"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_OXIDE_ACTIVE_FECL3": {
+              "factor_id": "FE_OXIDE_ACTIVE_FECL3",
+              "value": 0.985464,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "iron oxide",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_OXIDE_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "iron oxide",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_04",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        },
+        "recommended": {
+          "comparison_role": "recommended",
+          "condition_id": "Eonyang_pH5_D40",
+          "source_row": 9,
+          "scenario_id": "SCN-02-HY-OX",
+          "Q_m3": 0.0005,
+          "V_m3": null,
+          "basis": {
+            "type": "batch",
+            "unit": "single_jar",
+            "volume_L": 0.5
+          },
+          "inputs": {
+            "dose_actual_mg_L": 40.2,
+            "dose_mass_basis": "recorded_stock_reagent_mass; active_basis_unconfirmed",
+            "stock_reagent_mass_mg": 20.1,
+            "FeCl3_form": null,
+            "rapid_rpm": 100,
+            "rapid_min": 1,
+            "slow_rpm": 30,
+            "slow_min": 30,
+            "mixing_method": "rated_device_power_assumed",
+            "power_W": null,
+            "rated_power_W": 30,
+            "equipment_model": null,
+            "pump_use": "unknown",
+            "pump_scope": "unknown",
+            "acid_concentration_mol_L": 1,
+            "base_concentration_mol_L": 1,
+            "acid_volume_mL": null,
+            "base_volume_mL": null,
+            "acid_active_kg": null,
+            "base_active_kg": null,
+            "aid_mass_kg": 0,
+            "acid_product_fraction": null,
+            "base_product_fraction": null,
+            "jars_assumed": 6,
+            "time_h": 0.5166666666666667,
+            "FeCl3_active_kg": 1.2062052431796491e-05,
+            "basis_note": "기록상 질량 = FeCl3·6H2O(순도 100%) → 무수 환산 ×162.204/270.294",
+            "jar_capacity": 6,
+            "jar_count": 6,
+            "acid_base_volume_record_available": false,
+            "rated_power_scope_assumed": "whole_device"
+          },
+          "factor_ids": {
+            "electricity": "GRID_KR_2023",
+            "FeCl3": "FE_OXIDE_ACTIVE_FECL3",
+            "HCl": null,
+            "NaOH": null
+          },
+          "item_status": {
+            "energy_mix": "available",
+            "energy_pump": "missing",
+            "FeCl3_carbon": "available",
+            "acid_base": "missing",
+            "coagulant_aid": "not_used",
+            "energy_grid": "missing",
+            "carbon_grid": "missing",
+            "carbon_chemical": "missing",
+            "carbon_total": "missing",
+            "carbon_intensity": "missing",
+            "C_partial": "available"
+          },
+          "results": {
+            "energy_mix_kWh": 0.0025833333333333333,
+            "carbon_grid_kgCO2e": null,
+            "carbon_total_kgCO2e": null,
+            "C_partial_kgCO2e": 0.001089911718437648,
+            "C_partial_items": [
+              "energy_mix",
+              "FeCl3"
+            ],
+            "C_partial_missing": [
+              "M12",
+              "M13",
+              "M14",
+              "M15"
+            ],
+            "C_partial_per_m3": 2.179823436875296,
+            "carbon_mix_kgCO2e": 0.001078025,
+            "carbon_FeCl3_kgCO2e": 1.1886718437647897e-05,
+            "C_partial_note": "교반 전력 및 FeCl3 제조 대리계수 부분합; 실제 총량 아님",
+            "energy_pump_kWh": null,
+            "energy_grid_kWh": null,
+            "carbon_chemical_kgCO2e": null,
+            "carbon_intensity_kgCO2e_m3": null,
+            "carbon_aid_kgCO2e": 0
+          },
+          "observed_or_predicted": {
+            "dose_actual_mg_L": "observed",
+            "rapid_rpm": "observed",
+            "rapid_min": "observed",
+            "slow_rpm": "observed",
+            "slow_min": "observed",
+            "acid_concentration_mol_L": "observed",
+            "base_concentration_mol_L": "observed",
+            "aid_mass_kg": "observed",
+            "stock_reagent_mass_mg": "calculated_from_observed",
+            "carbon_aid_kgCO2e": "calculated_from_observed",
+            "observations": "observed",
+            "removal_30_pct": "calculated_from_observed",
+            "rated_power_W": "assumed",
+            "jars_assumed": "observed",
+            "mixing_method": "assumed",
+            "time_h": "calculated_from_observed",
+            "FeCl3_active_kg": "assumed",
+            "energy_mix_kWh": "assumed",
+            "carbon_mix_kgCO2e": "assumed",
+            "carbon_FeCl3_kgCO2e": "assumed",
+            "C_partial_kgCO2e": "assumed",
+            "C_partial_per_m3": "assumed",
+            "manufacturing_route": "assumed",
+            "jar_capacity": "observed",
+            "jar_count": "observed",
+            "acid_base_volume_record_available": "observed",
+            "rated_power_scope_assumed": "assumed"
+          },
+          "observations": {
+            "report_id": "BTS-E03-DEMO-20261129-001",
+            "role": "recommended",
+            "condition_id": "Eonyang_pH5_D40",
+            "source_row": 9,
+            "target_ph": 5.0,
+            "measured_ph": 5.13,
+            "dose_actual_mg_L": 40.2,
+            "volume_L": 0.5,
+            "initial_ntu": 33.3,
+            "ntu_5min": 2.1,
+            "ntu_30min": 1.9,
+            "removal_30_pct": 94.29429429429429,
+            "data_status": "observed",
+            "experiment_date": null,
+            "sample_date": null,
+            "qc_flag": [
+              "experiment_date_missing",
+              "mixing_operator_confirmed",
+              "adjustment_input_incomplete"
+            ],
+            "stock_mass_mg": 100.5,
+            "stock_volume_mL": 50,
+            "stock_dose_mL": 10,
+            "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+          },
+          "sources": [
+            "D02",
+            "E01_formulas",
+            "E01_factors",
+            "E02_inputs",
+            "E02_missing",
+            "E02_mapping",
+            "E02_scenarios",
+            "E03_USER_20261130"
+          ],
+          "assumptions": [
+            "A1",
+            "A2-HY",
+            "A3"
+          ],
+          "chemical_mass_kg": [
+            {
+              "substance": "FeCl3",
+              "value": 2.01e-05,
+              "mass_basis": "recorded_stock_reagent",
+              "source_id": "D02"
+            },
+            {
+              "substance": "FeCl3",
+              "value": 1.2062052431796491e-05,
+              "mass_basis": "active_FeCl3",
+              "source_id": "A2-HY"
+            }
+          ],
+          "factor_value": {
+            "GRID_KR_2023": {
+              "factor_id": "GRID_KR_2023",
+              "value": 0.4173,
+              "unit": "kgCO2e/kWh",
+              "year": "2023",
+              "geography": "KR",
+              "source_id": "GIR_KR_GRID_2023",
+              "status": "recommended_default",
+              "mass_basis": "consumed electricity",
+              "concentration": "not_applicable",
+              "boundary": "grid electricity consumption",
+              "manufacturing_route": "national grid",
+              "page_or_table": "본문"
+            },
+            "FE_OXIDE_ACTIVE_FECL3": {
+              "factor_id": "FE_OXIDE_ACTIVE_FECL3",
+              "value": 0.985464,
+              "unit": "kgCO2e/kg_active_FeCl3",
+              "manufacturing_route": "iron oxide",
+              "source_id": "INCOPA_LCA_2014",
+              "page_or_table": "p.10 Table D-1",
+              "status": "scenario_only",
+              "mass_basis": "active_FeCl3",
+              "concentration": "FeCl3 anhydrous equivalent",
+              "geography": "European/global datasets; route-specific country not disclosed",
+              "year": "2014 revision; inventory year not disclosed",
+              "boundary": "cradle-to-gate; IPCC 2007 GWP100",
+              "note": "액상 제품의 활성성분 환산 대리계수; 고체 제조계수 아님"
+            }
+          },
+          "factor_status": {
+            "GRID_KR_2023": "recommended_default",
+            "FE_OXIDE_ACTIVE_FECL3": "scenario_only"
+          },
+          "manufacturing_route": {
+            "FeCl3": "iron oxide",
+            "HCl": null,
+            "NaOH": null
+          },
+          "upstream_links": {
+            "dose_input_id": "DOSE_LEVEL_02",
+            "rapid_input_id": "COMMON_RAPID",
+            "slow_input_id": "COMMON_SLOW",
+            "ph_input_id": "COMMON_PH",
+            "pump_input_id": "COMMON_PUMP",
+            "mixing_reference_scenario_id": "RATED_30W_6JAR",
+            "site_factor_reference_ids": [
+              "FE_SITE",
+              "HCL_SITE",
+              "NAOH_SITE",
+              "AID_SITE"
+            ],
+            "operator_confirmation_id": "E03_USER_20261130"
+          }
+        }
+      }
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "6구 장비에 비커 6개 동시 사용은 담당자 확인(2026-11-30). E02 RATED_30W_6JAR 참조: 장비 전체 30 W 일정 소비(31분), 6개 Jar 균등 배분만 가정. 실제 장비 모델·정격·소비전력·모터 구성 미확인.",
+      "source": "E02 energy_scenarios.csv RATED_30W_6JAR; E02 energy_inputs.csv COMMON_RAPID/COMMON_SLOW; E03_USER_20261130"
+    },
+    {
+      "id": "A2-AN",
+      "text": "기록상 시약 질량을 무수 FeCl3 활성 질량으로 간주"
+    },
+    {
+      "id": "A2-HY",
+      "text": "기록상 시약 질량을 순도 100% FeCl3·6H2O로 간주하고 ×162.204/270.294 환산"
+    },
+    {
+      "id": "A3",
+      "text": "INCOPA 2014 제조 경로(산세 폐액/산화철)별 계수를 각각 적용; 평균 금지; 실제 공급품 계수 아님; 액상 제품 활성성분 환산 대리계수, 고체 제조계수 아님. 두 값은 전 세계 상·하한이 아님."
+    }
+  ],
+  "sources": [
+    {
+      "id": "E01_formulas",
+      "path": "deliverables/E/E01/formulas.md",
+      "sha256": "bd841f68c08569fbe67151f74dde42ffc9f00fba54d3b681a860660bd7b0e1a5",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E01/formulas.md",
+      "hash_status": "inherited_not_recomputed",
+      "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+      "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/28 문구 정비(산식·수치 변경 없음).; 11/30 main 원문 내용/관련 ID 재대조.",
+      "content_checked_date": "2026-11-30"
+    },
+    {
+      "id": "E01_factors",
+      "path": "deliverables/E/E01/energy_factors.csv",
+      "sha256": "5eb71ee7e5043cc64babb23a928abfe443cda3e240bbf5e3aeb77fc6f76c562c",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E01/energy_factors.csv",
+      "hash_status": "inherited_not_recomputed",
+      "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+      "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+      "content_checked_date": "2026-11-30"
+    },
+    {
+      "id": "E02_inputs",
+      "path": "deliverables/E/E02/energy_inputs.csv",
+      "sha256": "2f75432865f414184553de3b733ba70f86c8fc1ac3dc7ed530e03cbb4c66f745",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/energy_inputs.csv",
+      "hash_status": "inherited_not_recomputed",
+      "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+      "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+      "content_checked_date": "2026-11-30"
+    },
+    {
+      "id": "E02_missing",
+      "path": "deliverables/E/E02/missing_inputs.csv",
+      "sha256": "7c36eee9eacb654239b6cf5d3f70724bb9ad844af5f63014ddf1b67d563862ad",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/missing_inputs.csv",
+      "hash_status": "inherited_not_recomputed",
+      "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+      "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+      "content_checked_date": "2026-11-30"
+    },
+    {
+      "id": "E02_mapping",
+      "path": "deliverables/E/E02/condition_energy_mapping.csv",
+      "sha256": "5aafae615f2196a7e81960ecc2f304acc375a34ede23cc4e85c0286e961eb6ec",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/condition_energy_mapping.csv",
+      "hash_status": "inherited_not_recomputed",
+      "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+      "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+      "content_checked_date": "2026-11-30"
+    },
+    {
+      "id": "D02",
+      "path": "deliverables/D/D02/jar_conditions.csv",
+      "sha256": "557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648",
+      "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/D/D02/jar_conditions.csv",
+      "hash_status": "inherited_not_recomputed",
+      "hash_basis": "E02 인계 기록",
+      "content_checked_date": "2026-11-30"
+    },
+    {
+      "id": "E03_peer_README",
+      "path": "E03/README.md",
+      "sha256": "cc173fcf33289b446e61ef7e7d1c249060686db2478a220eee62da6ed6b54e0d",
+      "hash_status": "verified_attachment"
+    },
+    {
+      "id": "E03_peer_fields",
+      "path": "E03/C06_report_fields.csv",
+      "sha256": "9051b586db4c0b83493ee73a88a0841e0b2cd167eeed7064951276d94e097d4a",
+      "hash_status": "verified_attachment"
+    },
+    {
+      "id": "E03_peer_observations",
+      "path": "E03/example_observations.csv",
+      "sha256": "a011c3b5eae19c0eaeceb1d49e3ac2090b6dc12f62ce1bd3d425c12c2a22a832",
+      "hash_status": "verified_attachment"
+    },
+    {
+      "id": "E02_scenarios",
+      "path": "deliverables/E/E02/energy_scenarios.csv",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/energy_scenarios.csv",
+      "sha256": null,
+      "hash_status": "not_recomputed",
+      "content_checked_date": "2026-11-30",
+      "note": "RATED_30W_6JAR 참조; 기존 3/1 Jar 가정은 이 비교에 미적용"
+    },
+    {
+      "id": "REPORT_FIELDS",
+      "path": "templates/REPORT_FIELDS.csv",
+      "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/templates/REPORT_FIELDS.csv",
+      "sha256": null,
+      "hash_status": "not_recomputed",
+      "content_checked_date": "2026-11-30"
+    },
+    {
+      "id": "E03_USER_20261130",
+      "date": "2026-11-30",
+      "type": "operator_confirmation",
+      "sha256": null,
+      "note": "E03 사용자 확인 응답; 신규 로컬 ID, GitHub 미등록"
+    }
+  ],
+  "limitations": [
+    "현장 실증 아님",
+    "Jar 0.5 L 결과의 1 m³ 정규화는 기능단위 환산이며 처리장 실측량 아님",
+    "공식 신고서·인증서 아님; 보조 증빙 한정",
+    "원본 최신 바이트 해시 미검증; 인계 기록 해시만 유지",
+    "C06 확장 필드 및 자동 생성 실행 미검증"
+  ],
+  "revision_history": [
+    {
+      "version": "0.1",
+      "author": "임수현",
+      "date": "2026-11-29",
+      "note": "최초 작성; 선우 v0.2 공통 조건 반영"
+    },
+    {
+      "version": "0.2",
+      "author": "임수현 (검토용 수정본)",
+      "date": "2026-11-30",
+      "note": "비교 부적격 delta null, 전체/부분합 분리, provenance 및 대응표 수정; C06 확장 필드 합의 전"
+    },
+    {
+      "version": "0.3",
+      "author": "임수현",
+      "date": "2026-11-30",
+      "note": "6구·6개 동시 사용 담당자 확인, 산염기 투입 부피 기록 없음, GitHub main ID 명시; 모델·전력·실험일 미확정 유지"
+    }
+  ],
+  "user_inputs": {
+    "site": "Eonyang",
+    "target_ph": 5,
+    "target_ntu": 2,
+    "target_time_min": 30,
+    "target_ntu_origin": "demo_assumption",
+    "functional_unit": "동일 처리 목표를 충족하는 폐수 1 m³",
+    "boundary": "교반 전력, 확인된 응집 관련 펌프, FeCl3·HCl·NaOH 제조"
+  },
+  "recommendation": {
+    "baseline_condition_id": "Eonyang_pH5_D80",
+    "recommended_condition_id": "Eonyang_pH5_D40",
+    "selection_rule": "언양 목표 pH 5의 관측 조건 중 30분 잔류 탁도 2 NTU 이하를 충족하는 최소 기록상 dose",
+    "observations": {
+      "baseline": {
+        "report_id": "BTS-E03-DEMO-20261129-001",
+        "role": "baseline",
+        "condition_id": "Eonyang_pH5_D80",
+        "source_row": 15,
+        "target_ph": 5.0,
+        "measured_ph": 5.04,
+        "dose_actual_mg_L": 80.16,
+        "volume_L": 0.5,
+        "initial_ntu": 35.0,
+        "ntu_5min": 1.2,
+        "ntu_30min": 0.5,
+        "removal_30_pct": 98.57142857142858,
+        "data_status": "observed",
+        "experiment_date": null,
+        "sample_date": null,
+        "qc_flag": [
+          "experiment_date_missing",
+          "mixing_operator_confirmed",
+          "adjustment_input_incomplete"
+        ],
+        "stock_mass_mg": 200.4,
+        "stock_volume_mL": 50,
+        "stock_dose_mL": 10,
+        "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+      },
+      "recommended": {
+        "report_id": "BTS-E03-DEMO-20261129-001",
+        "role": "recommended",
+        "condition_id": "Eonyang_pH5_D40",
+        "source_row": 9,
+        "target_ph": 5.0,
+        "measured_ph": 5.13,
+        "dose_actual_mg_L": 40.2,
+        "volume_L": 0.5,
+        "initial_ntu": 33.3,
+        "ntu_5min": 2.1,
+        "ntu_30min": 1.9,
+        "removal_30_pct": 94.29429429429429,
+        "data_status": "observed",
+        "experiment_date": null,
+        "sample_date": null,
+        "qc_flag": [
+          "experiment_date_missing",
+          "mixing_operator_confirmed",
+          "adjustment_input_incomplete"
+        ],
+        "stock_mass_mg": 100.5,
+        "stock_volume_mL": 50,
+        "stock_dose_mL": 10,
+        "experiment_date_note": "담당자 알고 있으나 날짜 미전달; D02 해당 행 공란"
+      }
+    },
+    "baseline_note": "비교용 고투입량 관측 조건; 실제 현장 기준선 아님"
+  },
+  "conditional_or_out_of_scope_inputs": [
+    {
+      "missing_id": "M06–M09",
+      "note": "G 또는 임펠러식 대안 입력; 실측전력 확보 시 생략 가능"
+    },
+    {
+      "missing_id": "M16",
+      "note": "펌프 사용 시에만 운전자료 필요"
+    },
+    {
+      "missing_id": "M18",
+      "note": "현장 day 시나리오에만 필요; Jar 계산 필수 입력 아님"
+    }
+  ],
+  "input_data_version": {
+    "sources": [
+      {
+        "id": "E01_formulas",
+        "path": "deliverables/E/E01/formulas.md",
+        "sha256": "bd841f68c08569fbe67151f74dde42ffc9f00fba54d3b681a860660bd7b0e1a5",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E01/formulas.md",
+        "hash_status": "inherited_not_recomputed",
+        "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+        "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/28 문구 정비(산식·수치 변경 없음).; 11/30 main 원문 내용/관련 ID 재대조.",
+        "content_checked_date": "2026-11-30"
+      },
+      {
+        "id": "E01_factors",
+        "path": "deliverables/E/E01/energy_factors.csv",
+        "sha256": "5eb71ee7e5043cc64babb23a928abfe443cda3e240bbf5e3aeb77fc6f76c562c",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E01/energy_factors.csv",
+        "hash_status": "inherited_not_recomputed",
+        "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+        "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+        "content_checked_date": "2026-11-30"
+      },
+      {
+        "id": "E02_inputs",
+        "path": "deliverables/E/E02/energy_inputs.csv",
+        "sha256": "2f75432865f414184553de3b733ba70f86c8fc1ac3dc7ed530e03cbb4c66f745",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/energy_inputs.csv",
+        "hash_status": "inherited_not_recomputed",
+        "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+        "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+        "content_checked_date": "2026-11-30"
+      },
+      {
+        "id": "E02_missing",
+        "path": "deliverables/E/E02/missing_inputs.csv",
+        "sha256": "7c36eee9eacb654239b6cf5d3f70724bb9ad844af5f63014ddf1b67d563862ad",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/missing_inputs.csv",
+        "hash_status": "inherited_not_recomputed",
+        "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+        "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+        "content_checked_date": "2026-11-30"
+      },
+      {
+        "id": "E02_mapping",
+        "path": "deliverables/E/E02/condition_energy_mapping.csv",
+        "sha256": "5aafae615f2196a7e81960ecc2f304acc375a34ede23cc4e85c0286e961eb6ec",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/condition_energy_mapping.csv",
+        "hash_status": "inherited_not_recomputed",
+        "hash_basis": "v0.1의 2026-11-27 인계 ZIP 기록",
+        "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+        "content_checked_date": "2026-11-30"
+      },
+      {
+        "id": "D02",
+        "path": "deliverables/D/D02/jar_conditions.csv",
+        "sha256": "557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648",
+        "note": "현재 GitHub 텍스트 조회와 별개; 최신 원본 바이트 해시 미검증; 11/30 main 원문 내용/관련 ID 재대조.",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/D/D02/jar_conditions.csv",
+        "hash_status": "inherited_not_recomputed",
+        "hash_basis": "E02 인계 기록",
+        "content_checked_date": "2026-11-30"
+      },
+      {
+        "id": "E03_peer_README",
+        "path": "E03/README.md",
+        "sha256": "cc173fcf33289b446e61ef7e7d1c249060686db2478a220eee62da6ed6b54e0d",
+        "hash_status": "verified_attachment"
+      },
+      {
+        "id": "E03_peer_fields",
+        "path": "E03/C06_report_fields.csv",
+        "sha256": "9051b586db4c0b83493ee73a88a0841e0b2cd167eeed7064951276d94e097d4a",
+        "hash_status": "verified_attachment"
+      },
+      {
+        "id": "E03_peer_observations",
+        "path": "E03/example_observations.csv",
+        "sha256": "a011c3b5eae19c0eaeceb1d49e3ac2090b6dc12f62ce1bd3d425c12c2a22a832",
+        "hash_status": "verified_attachment"
+      },
+      {
+        "id": "E02_scenarios",
+        "path": "deliverables/E/E02/energy_scenarios.csv",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/deliverables/E/E02/energy_scenarios.csv",
+        "sha256": null,
+        "hash_status": "not_recomputed",
+        "content_checked_date": "2026-11-30",
+        "note": "RATED_30W_6JAR 참조; 기존 3/1 Jar 가정은 이 비교에 미적용"
+      },
+      {
+        "id": "REPORT_FIELDS",
+        "path": "templates/REPORT_FIELDS.csv",
+        "url": "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/templates/REPORT_FIELDS.csv",
+        "sha256": null,
+        "hash_status": "not_recomputed",
+        "content_checked_date": "2026-11-30"
+      },
+      {
+        "id": "E03_USER_20261130",
+        "date": "2026-11-30",
+        "type": "operator_confirmation",
+        "sha256": null,
+        "note": "E03 사용자 확인 응답; 신규 로컬 ID, GitHub 미등록"
+      }
+    ],
+    "condition_ids": [
+      "Eonyang_pH5_D80",
+      "Eonyang_pH5_D40"
+    ],
+    "latest_raw_hash_verified": false,
+    "id_check": "2026-11-30 GitHub main 원문 관련 D02/E01/E02 ID 대조; E03 로컬 SCN/CMP ID는 upstream ID와 별도"
+  },
+  "calculation_annex": {
+    "csv": "02_calculation_annex.csv",
+    "json": "02_calculation_annex.json",
+    "formulas": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07"
+    ],
+    "layout": "energy_results.baseline/recommended/comparison = observed; energy_results.scenarios = separate comparison pairs"
+  },
+  "extensions_pending_C06_review": [
+    "energy_results.scenarios",
+    "carbon_mix_kgCO2e",
+    "carbon_FeCl3_kgCO2e",
+    "carbon_aid_kgCO2e",
+    "assumed_mixing_energy_difference_kWh",
+    "partial_subtotal_difference_*",
+    "C_partial_per_m3",
+    "upstream_links",
+    "operator_confirmation",
+    "inputs.jar_count",
+    "inputs.jar_capacity",
+    "inputs.acid_base_volume_record_available",
+    "inputs.rated_power_scope_assumed"
+  ],
+  "operator_confirmation": {
+    "source_id": "E03_USER_20261130",
+    "date": "2026-11-30",
+    "scope": "E03 기준·추천 실험 확인",
+    "jar_capacity": 6,
+    "jar_count": 6,
+    "equipment_model": null,
+    "rated_power_W": null,
+    "rated_power_scope": null,
+    "acid_concentration_mol_L": 1,
+    "base_concentration_mol_L": 1,
+    "acid_base_volume_record_available": false,
+    "aid_mass_kg": 0,
+    "experiment_date_known_by_operator": true,
+    "experiment_date": null,
+    "note": "담당자 응답; 실물 라벨 및 실험 기록 독립 검증 없음. 자체 E03 증빙 ID이며 기존 GitHub ID 아님."
+  },
+  "observed_or_predicted": {
+    "note": "각 조건 객체 및 비교 객체에서 필드별 provenance 관리"
+  },
+  "evidence_manifest": {
+    "file": "manifest_02.json",
+    "source_hashes": "sources",
+    "note": "GitHub 최신 원본 바이트 해시는 미검증"
+  },
+  "framework_mapping": {
+    "file": "E03_탄소증빙_데이터대응표.xlsx",
+    "scope": "supporting_evidence_only"
+  }
+}
