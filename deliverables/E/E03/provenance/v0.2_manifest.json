@@ -1,0 +1,17 @@
+{
+  "report_id": "BTS-E03-DEMO-20261129-001",
+  "status": "individual_package_pending_joint_review_and_02",
+  "sha256": {
+    "01_optimization_report.docx": "bdcad701207dd3e3949b0f1c9e6c37d1968c6b69874fb5bbec514a4a01b1c55e",
+    "01_optimization_report.pdf": "d9c498b2f43c368120f7f1a90fa036b0ae361a349947d698999c31a384b75b84",
+    "03_evidence_verification.docx": "6849b1667bfa8afba50e1a96ef0598fcee5e9c4f33a6e913a1a34258cedf4b72",
+    "03_evidence_verification.pdf": "be4ff5a8293f5d118358c69f202984aeb6f4ae3903c5972750c5b4e1ee54f178",
+    "C06_report_fields.csv": "9051b586db4c0b83493ee73a88a0841e0b2cd167eeed7064951276d94e097d4a",
+    "README.md": "cc173fcf33289b446e61ef7e7d1c249060686db2478a220eee62da6ed6b54e0d",
+    "example_observations.csv": "a011c3b5eae19c0eaeceb1d49e3ac2090b6dc12f62ce1bd3d425c12c2a22a832",
+    "framework_comparison.xlsx": "782212446045579ec79476c337e5a907f6285966c0330a5e0345678cf41afe7d",
+    "received_evidence_mapping.xlsx": "722beb70d26a3686de52cf67a1110c7f215af823d4452b1fd4935ab31bc79440",
+    "reliability_technology.xlsx": "d171ebc3767d96b7a332e67e3987ad8cf751a8c97aa2b2f91a737eb734dacd90"
+  },
+  "version": "0.2"
+}
