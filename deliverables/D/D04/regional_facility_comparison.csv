@@ -1,0 +1,3 @@
+﻿facility_id,lab_site_id,national_source_row,national_influent_reported,local_reported_treated_flow,capacity_reported,process,inlet_bod_mg_L,inlet_toc_mg_L,inlet_ss_mg_L,inlet_tn_mg_L,inlet_tp_mg_L,interpretation
+D04-NAT-b0d8607b49ee6b59,Eonyang,143,39733.7,41218,60000,DNR,137.2,69.3,184,61.718,5.734,공식 시설 보고값 비교; 시점·시료·측정정의 불일치 가능; Jar와 직접 매칭 금지
+D04-NAT-d767e0b7ca53c733,Gulhwa,145,39799.9,40599,47000,MSBR,210.3,63.8,221.7,52.723,5.588,공식 시설 보고값 비교; 시점·시료·측정정의 불일치 가능; Jar와 직접 매칭 금지

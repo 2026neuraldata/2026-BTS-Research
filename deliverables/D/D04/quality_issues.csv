@@ -1,0 +1,19 @@
+﻿issue_id,source_id,issue,observed,handling
+Q01,NAT,기준기간 충돌,2025-12-31 파일명 / 2015–2024 포털 시간범위 / 2026-09-10 수정일,시점별 비교 금지; 기관 확인 필요
+Q02,NAT,열별 단위 미확인,현재 카탈로그 단위 공란; 과거 설명 m3/day; 수질 mg/L 통상 단위,UI에 잠정 단위 표시; 단위 확정 전 단위 변환·운영 계산 금지
+Q03,NAT,좌표·pH·탁도 없음,4556,사전 좌표 미확보. C08 선택형 주소 변환; 후보점 표시 조건 및 실패 처리 적용. pH·탁도 및 예측은 미확보/미실행 유지.
+Q04,NAT,국가 공식 시설 ID 없음,4556,로컬 ID 사용; 신규 버전 자동 병합 금지
+Q05,NAT,기존 지역표와 시점/지표 상이,110개 레코드의 v0.9 별도 보존,전국 자료에 합산하지 않음
+Q06,NAT,시설별 수질의 시점/채수 위치 불명,4556,D03 실험값과 결합하거나 현장 실측 단정 금지
+Q07,NAT,address_missing,5,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q08,NAT,district_missing,26,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q09,NAT,inflow_above_capacity_reported,519,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q10,NAT,inlet_zero_meaning_unverified,23,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q11,NAT,outlet_zero_meaning_unverified,28,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q12,NAT,process_missing,231,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q13,NAT,reported_region_differs_from_site_address,1,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q14,NAT,shared_address_text,63,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q15,NAT,zero_inflow_unverified,29,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q16,NAT,zero_outflow_unverified,26,원문 보존; qc_flag 표시; 0·초과·공유 주소 의미 확인 전 삭제/보정 금지
+Q17,NAT,상세주소 숫자 미포함,142,일반 주소 변환 자동 실행 제외; 필지/시설 식별 검토
+Q18,NAT,좌표 사전 구축 제외 및 런타임 미검증,4556,188건 우선 검토; 나머지 4368건도 성공 보장 아님. 5개 주소 누락 중 후보 2개는 수동 검증 전 사용 금지

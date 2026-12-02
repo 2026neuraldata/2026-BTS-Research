@@ -1,0 +1,18 @@
+﻿region_label,region_scheme,facility_records,address_candidates,verified_coordinates,facility_inlet_quality_records,positive_all_five_inlet_records,lab_site_links,coverage_status,source_ids,missing_scope,runtime_eligible_records,manual_review_records,runtime_geocoded_records
+강원특별자치도,national_csv_reported_sido_not_site_coordinates,397,397,0,397,396,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,387,10,0
+경기도,national_csv_reported_sido_not_site_coordinates,419,418,0,419,418,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,410,9,0
+경상남도,national_csv_reported_sido_not_site_coordinates,674,674,0,674,673,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,666,8,0
+경상북도,national_csv_reported_sido_not_site_coordinates,520,520,0,520,513,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,471,49,0
+광주광역시,national_csv_reported_sido_not_site_coordinates,27,27,0,27,27,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,27,0,0
+대구광역시,national_csv_reported_sido_not_site_coordinates,39,39,0,39,39,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,39,0,0
+대전광역시,national_csv_reported_sido_not_site_coordinates,2,2,0,2,2,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,2,0,0
+부산광역시,national_csv_reported_sido_not_site_coordinates,31,31,0,31,30,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,31,0,0
+서울특별시,national_csv_reported_sido_not_site_coordinates,4,4,0,4,4,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,4,0,0
+세종특별자치시,national_csv_reported_sido_not_site_coordinates,25,25,0,25,25,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,25,0,0
+울산광역시,national_csv_reported_sido_not_site_coordinates,16,16,0,16,16,2,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,16,0,0
+인천광역시,national_csv_reported_sido_not_site_coordinates,33,33,0,33,31,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,31,2,0
+전라남도,national_csv_reported_sido_not_site_coordinates,1030,1026,0,1030,1028,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,930,100,0
+전북특별자치도,national_csv_reported_sido_not_site_coordinates,512,512,0,512,507,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,511,1,0
+제주특별자치도,national_csv_reported_sido_not_site_coordinates,33,33,0,33,33,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,33,0,0
+충청남도,national_csv_reported_sido_not_site_coordinates,427,427,0,427,426,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,421,6,0
+충청북도,national_csv_reported_sido_not_site_coordinates,367,367,0,367,365,0,records_acquired_not_independent_census,NAT,사전 좌표·채수정보·pH·탁도 미확보; 런타임 주소 변환 미실행; 자료 기준기간 미확정,364,3,0

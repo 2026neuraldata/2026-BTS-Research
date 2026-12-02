@@ -1,0 +1,43 @@
+{
+  "version": "1.1",
+  "date": "2026-11-30",
+  "inventory_records": 4556,
+  "raw_columns": 60,
+  "national_raw_file_acquired": true,
+  "national_sha256": "51d324ce8d7fdc73881ae59cc84fcde76cb582d6a09a7ebec3dc59c6e8601513",
+  "region_count": 17,
+  "address_candidates": 4551,
+  "verified_coordinate_records": 0,
+  "facility_chemical_quality_records": 4556,
+  "positive_all_five_inlet_records": 4533,
+  "lab_link_records": 2,
+  "jar_records": 24,
+  "source_counts": {
+    "NAT": 4556
+  },
+  "qc_counts": {
+    "district_missing": 26,
+    "reported_region_differs_from_site_address": 1,
+    "process_missing": 231,
+    "zero_inflow_unverified": 29,
+    "zero_outflow_unverified": 26,
+    "inlet_zero_meaning_unverified": 23,
+    "outlet_zero_meaning_unverified": 28,
+    "inflow_above_capacity_reported": 519,
+    "shared_address_text": 63,
+    "address_missing": 5
+  },
+  "d03_zip_sha256": "4e1bdf0ca59044e369c5c7acad1e3e4028b9cae03427ab13d107a81f3aa246db",
+  "completion_status": "inventory_ready_runtime_geocoding_handoff_ready_live_map_not_validated",
+  "reference_period_status": "unresolved_file_label_vs_catalog",
+  "geocoding_mode": "on_demand",
+  "runtime_eligible_records": 4368,
+  "manual_review_records": 188,
+  "runtime_geocoded_records": 0,
+  "preflight_missing_address": 5,
+  "preflight_no_number": 142,
+  "preflight_shared_address": 63,
+  "preflight_manual_candidates": 2,
+  "all_records_searchable": true,
+  "all_facilities_mapped_verified": false
+}
