@@ -63,7 +63,7 @@ C03 평가 실행기 `pytest eval_runner`: 103 passed (C04 반영 후, 11/30). `
 | app/regression_test.py | C03 + `--out` 옵션 | 6c9cbb5cefd4 |
 | app/test_logic.py | 내부 전용 원본·Git 이력 보존, 12/5 공개 추적 제외 | 5cb0635018f8 |
 | app/data/energy_factors.csv | E01 인계본 그대로 | 5eb71ee7e504 |
-| app/fixtures/E02_*.csv | E02 매핑·시나리오 그대로 (검산용, 앱은 읽지 않음) | 5aafae615f21 / af97fb57de3b |
+| app/fixtures/E02_*.csv | E02 매핑·시나리오 그대로 (검산용, 앱은 읽지 않음) | 5aafae615f21 / e0421b28e3ad |
 | energy_test.csv | C04 검산 결과 | 6eeb698f1795 |
 | regression_test.csv | 회귀 결과 | 60c1d35e1869 |
 | app/data/jar_conditions.csv | C02 기준 D02 연계 데이터 | 557c98b75443 |
@@ -82,3 +82,5 @@ C03 실행 환경에 `app/`의 파일을 덮어쓰고 `data/energy_factors.csv`�
 - `logic.savings`·`CO2_PER_KG`(0.6535 포함)는 C02·C03 테스트가 쓰고 있어 `logic.py`에 남겨 둠. 화면은 더 이상 쓰지 않음. L06 버전 고정 뒤 정리 여부를 정할 것.
 - 브라우저 확인(11/30, Edge 1400px, 80.16 mg/L): 카드 4칸 한 줄은 라벨 "(kgCO₂e)"가 잘려 2×2로 바꿈 → 라벨·값 잘림 없음, case·기능단위·경계 줄 표시 확인. 모바일 폭(390px)에서는 카드가 한 줄에 하나씩 쌓이며 라벨·값 잘림·가로 스크롤 없음.
 - GitHub 반영 완료. 위 커밋과 파일 SHA-256을 기준으로 후속 C06·C08 통합 변경을 추적함.
+
+12/5 원본 E02 시나리오와 C04 사본 SHA-256은 e0421b28e3ad694972383057910213c33050b1001a8aedfcd83cc3b66b9f2a61임. 제출 당시 af97fb57de3b 이후 출처·가정 주석만 갱신함. regression_test.py와 regression_test.csv에는 D02 조건·기대값·추천 비교 및 문헌 검산 기록이 있음. 에너지 시험·fixture와 과거 test_logic.py도 노출 검토 범위임. 내부 L01 Gold·개발/선정/보정 사용 기록 대조 전 중복·실제 후보 접근은 미확인임. C04 담당자와 평가 담당자가 내부에서 문구·조건·파생 근거와 사용 이력을 대조함. 기존 회귀 결과를 보존함.
