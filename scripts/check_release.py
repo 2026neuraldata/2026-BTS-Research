@@ -77,6 +77,12 @@ if by.get('G03',{}).get('status')!='cancelled':fail('G03 must remain cancelled')
 if by.get('G03',{}).get('dependencies')!='G02':fail('G03 history dependency must be G02 only')
 if '11/29' in cfg['dates']['meeting_days']:fail('Cancelled meeting remains in meeting_days')
 if '취소' not in by.get('G03',{}).get('title',''):fail('G03 cancellation title missing')
+milestones=list(csv.DictReader(read('management/milestones.csv').splitlines()))
+g04=by.get('G04',{})
+g04_m=[x for x in milestones if 'G03 이관 안건' in x.get('title','')]
+if len(g04_m)!=1:fail('milestones must contain exactly one current G04 row')
+elif g04_m[0]['date']!=g04.get('due') or not g04_m[0]['title'].startswith(g04.get('due','')+' 회의'):
+ fail('milestones G04 date/title mismatch with task ledger')
 schedule_paths=['README.md','PROGRESS.md','docs/TEAM_TASKS.md','docs/ROADMAP.md','docs/DECISIONS.md','docs/EVALUATION_PROTOCOL.md','docs/EVALUATION_ACCESS_CONTROL.md','docs/PDF_EVIDENCE_SPEC.md','docs/DOCUMENT_CONTROL.md','docs/POSTER_PLAN.md','deliverables/C/C01/README.md']
 for path in schedule_paths:
  text=read(path)
