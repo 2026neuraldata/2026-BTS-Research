@@ -25,3 +25,4 @@
 - 11/30 C03 제출 접수·검토: [검토 결과](../deliverables/C/C03/REVIEW.md) · [배포 manifest](C03_REVIEW_MANIFEST_20261130.json). 원본 제출 코드·이전 일정 기록 보존. 12/2 후속 실행 증빙 확인으로 현행 C03 상태는 완료.
 
 - 11/30 C03 보완 코드 반영: [현행 검토 결과](../deliverables/C/C03/REVIEW.md) · [보완 배포 manifest](C03_PATCH_MANIFEST_20261130.json). 이전 제출·검토 manifest는 당시 이력으로 보존.
+- C03 `publication_manifest.json`의 `code_patch_applied_runtime_evidence_pending`은 11/30 당시 상태이며 파일·해시는 보존함. 12/2 후속 실행 증빙 확보에 따른 완료 판정은 [C03 README](../deliverables/C/C03/README.md)와 [REVIEW](../deliverables/C/C03/REVIEW.md)를 우선함.
