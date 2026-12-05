@@ -56,8 +56,9 @@
       "settings_status": "pending_account_check"
     }
   ],
-  "next_gate": "L05 독립 인간 채점·선정/검증 자료와 추가 비교 집계(미실행 사유 포함)를 확인하고 C05 실제 수동 프롬프트·모델 설정·루브릭·선정 근거·해시를 최종 답변 열람 전에 동결함. DSPy는 11/28 회의에서 제외 확정. C03/L04 실제 API·접근통제·형식 및 실제 개발 활용 검토 미통과 시 L06 실행 금지. L07은 L06의 동일 저장 응답만 사용함.",
+  "next_gate": "C05는 12/5 연구책임자 승인으로 완료. L07에서 실제 심사위원 수·선정 시점·사유·모델 표시명·세션·프롬프트·미실행 후보를 확인하고 승인된 웹 채팅으로 문항별 수동 심사함.",
   "security": "Public aggregate only. Raw scoring, question/gold packets and internal prompts withheld.",
   "team_sharing_policy": "Team-internal group sharing for human review; no final item/gold use in candidate development or judge optimization; no public release without separate approval. Actual judging environment remains separate.",
-  "dspy_enabled": false
+  "dspy_enabled": false,
+  "manual_judging_policy": "후속 심사위원 판단은 담당자가 승인된 웹 인터페이스에서 문항별 수동 입력·수집하며 사람 기준 점수와 별도 기록함. API 미확인 이력과 잠정 역할은 보존함."
 }
