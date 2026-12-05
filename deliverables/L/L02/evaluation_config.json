@@ -22,7 +22,8 @@
     "rubric": "scoring_rubric.md",
     "split_status": "수정 전후 20문항 및 L03/L04/L05 문제군 노출 검토 전 독립 평가 미확정",
     "path_base": "L02 configuration directory; repository corpus paths resolve from repository root, not this directory",
-    "access_note": "팀 내부 단체방 공유 및 팀원 열람 허용. 실제 평가 파일은 후보/개발 작업 환경에서 제외; 평가 담당자 실행 환경에서만 사용. 공개본에는 경로만 포함."
+    "access_note": "팀 내부 단체방 공유 및 팀원 열람 허용. 실제 평가 파일은 후보/개발 작업 환경에서 제외; 평가 담당자 실행 환경에서만 사용. 공개본에는 경로만 포함.",
+    "gold_authority": "11/28 L01 최종 원본 3종이 공개 manifest 해시와 일치하며 최종 Gold를 채점 기준으로 사용함."
   },
   "variants": [
     {
@@ -187,13 +188,13 @@
     "evidence_scoring": "정답인 경우에만 Gold 문항별 핵심 근거 충족 여부를 0/1로 채점",
     "human_reference": "실제 L06: 김선우 18건(기존 R09 보존, 나머지 17건 LLM 보조 후 검토·확정), 임수현 21건, 이건희 21건의 비중복 분담; 타 평가자 보조 여부 미확인; 전체 독립 인간 채점·평가자 간 일치도 주장 금지. 최초 이건희 1인 설계는 이력임.",
     "judge_models": {
-      "primary_model_id": null,
+      "primary_model_id": "claude-opus-5-5",
       "cross_provider_model_id": null,
-      "selection_task": "L03",
-      "primary_provider": "Gemini",
-      "cross_provider": "GPT",
-      "reserve_provider": "Claude",
-      "status": "provisional_provider_selection; exact API model IDs and settings not verified"
+      "selection_task": "C05",
+      "primary_provider": "Anthropic",
+      "cross_provider": null,
+      "reserve_provider": null,
+      "status": "v1.0 team report; returned ID and freeze hash unverified"
     },
     "quality_assessment": {
       "dimensions": [
@@ -233,7 +234,16 @@
       "judge_failure": "null",
       "approval": "사람이 문항별 형식·실패·점수를 확인하고 기록; 후보 접근통제·자료 동결·노출 검토 유지"
     },
-    "manual_operation": "사람 점수와 심사위원 점수는 담당자가 문항별 수동 확인·입력함. 후보 생성의 과거 API 설정은 이력으로 보존하되 채점 API 자동화는 현행 필수 조건이 아님."
+    "manual_operation": "팀원 보고상 Claude Opus 5.5 후보 API로 A/B/C 각 20건, 총 60건을 생성·수집하고 블라인드 응답을 3인이 비중복 분담해 수동 확정함. 팀원 보고상 C05 v1.0 심사위원은 Claude Opus 5.5 단독이며 동일 L06 고정 응답의 심사에 별도 API 사용을 허용함.",
+    "judge_models_history": {
+      "primary_model_id": null,
+      "cross_provider_model_id": null,
+      "selection_task": "L03",
+      "primary_provider": "Gemini",
+      "cross_provider": "GPT",
+      "reserve_provider": "Claude",
+      "status": "provisional_provider_selection; exact API model IDs and settings not verified"
+    }
   },
   "reporting": {
     "metrics": [
@@ -252,7 +262,8 @@
       "개발 노출 시 개발셋 평가로 표시",
       "MCQ 점수로 검색·추천·계산 기능 개별 검증을 대체하지 않음",
       "실험 3지선다/문헌 4지선다: 추측 확률 차이; 분야별 점수와 분모를 구분",
-      "동일 문제군 간 의존성; 일반화·독립 표본 주장 금지"
+      "동일 문제군 간 의존성; 일반화·독립 표본 주장 금지",
+      "후보와 심사위원이 같은 모델로 보고되어 자기 모델 선호 가능성이 있음. 블라인드·별도 호출은 타 모델 교차 검증을 제공하지 않으며, 사람 점수에도 LLM 보조와 비중복 분담 한계가 있음."
     ]
   },
   "logging": {
@@ -318,11 +329,11 @@
       "owner": "이건희·허재영 / C05",
       "items": [
         "C05는 12/5 연구책임자 승인으로 완료. 내부 동결본의 독립 확인 범위와 교차 심사위원 미실행을 L07/G04 한계로 기록",
-        "후속 심사는 승인된 웹 채팅에서 문항별 수동 수행하고 모델 표시명·세션·프롬프트·미실행 후보를 기록"
+        "추가 Pointwise 호출 전 C05 v1.0 모델 ID·프롬프트·루브릭·설정·승인 Gold·실패 정책·비용 및 실행 권한 확인 필요. Pairwise는 중복·누락, C/A 및 C/B 양순서, 모델·설정·입출력 버전, 인증 오류 복구 로그와 당시 승인 기록을 확인한 뒤 채택함. 동일 기록이면 재실행하지 않고 차이가 있으면 영향 범위만 검토함."
       ]
     }
   ],
-  "freeze_rule": "C05는 12/3 동결 보고와 12/5 연구책임자 승인으로 완료함. 기존 false/null 승인 플래그는 소급 변경하지 않음. 미래 수동 심사에서는 후보 접근통제·자료 동결·노출 검토·비공개 규칙을 유지하고 채점 API 자동화를 필수 조건으로 두지 않음.",
+  "freeze_rule": "추가 Pointwise 호출 전 C05 v1.0 모델 ID·프롬프트·루브릭·설정·승인 Gold·실패 정책·비용 및 실행 권한 확인 필요. Pairwise는 중복·누락, C/A 및 C/B 양순서, 모델·설정·입출력 버전, 인증 오류 복구 로그와 당시 승인 기록을 확인한 뒤 채택함. 동일 기록이면 재실행하지 않고 차이가 있으면 영향 범위만 검토함.",
   "revision_date": "2026-11-28",
   "integration_revision": "2026-11-28_team_sharing",
   "team_sharing": {
