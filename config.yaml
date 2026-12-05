@@ -3,7 +3,7 @@
     "title": "2026 BTS Research",
     "repository": "2026neuraldata/2026-BTS-Research",
     "visibility": "public",
-    "as_of": "12/2",
+    "as_of": "12/5",
     "timezone": "Asia/Seoul",
     "plan_status": "execution_schedule_integrated_pending_runtime_validation",
     "year": 2026,
@@ -13,7 +13,7 @@
   "dates": {
     "meeting_days": [
       "11/28",
-      "12/3"
+      "12/6"
     ],
     "poster_final": "12/6",
     "pause_start": "12/7",
