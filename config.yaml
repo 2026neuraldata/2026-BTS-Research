@@ -117,7 +117,8 @@
     "access_control_path": "docs/EVALUATION_ACCESS_CONTROL.md",
     "access_control_verified": false,
     "ready_for_final_run": false,
-    "freeze_gate": "C03/L04 runtime/access/format pass; L05 independent comparison report; C05 manual model/config/prompt/rubric freeze; actual development-use review before L06",
+    "freeze_gate": "현행 수동 채점: 후보 접근통제·자료 동결·노출 검토·비공개 규칙 유지; 채점 API 자동화는 필수 조건 아님. 원래 L06 사전 게이트는 이력으로 보존",
+    "freeze_gate_history": "C03/L04 runtime/access/format pass; L05 independent comparison report; C05 manual model/config/prompt/rubric freeze; actual development-use review before L06",
     "base_model_target": "claude-opus-5-5 (configured target, actual API unverified)",
     "design_status": "complete",
     "dspy_enabled": false
