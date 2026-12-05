@@ -1,5 +1,7 @@
 # 과거 기록 및 변경 이력 (현행 지시 아님)
 
+11/30 제출 패키지의 원본 manifest 및 verify_E03.py는 원본 ZIP 전용임. 승인된 내부 저장소의 원본 ZIP 전체는 이번 검토에서 미검증임. 12/5 공지가 추가된 공개 파일은 scripts/verify_e03_public.py로 검증함. M04의 과거 pending 기록은 당시 상태이며 현행 E02는 confirmed_partial임.
+
 아래 파일은 각 시점의 상태와 변경 증빙을 보존하기 위한 스냅샷임. 현행 업무는 [업무 원장](../management/tasks.csv), [담당별 상세 업무](TEAM_TASKS.md), [평가 규격](EVALUATION_PROTOCOL.md), [에너지 규격](ENERGY_SPEC.md), [문서 관리 기준](DOCUMENT_CONTROL.md)을 따름. 과거 내용과 충돌하면 현행 기준 파일 우선. 기존 해시·커밋·PDF 원본을 보존함.
 
 - [INTEGRATION_20261127.md](INTEGRATION_20261127.md) — 과거 기록/검토 시점 스냅샷; 현행 실행 지시 아님.
