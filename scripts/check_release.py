@@ -88,7 +88,8 @@ for path in schedule_paths:
    fail('cancelled meeting execution instruction: '+path)
 for t in tasks:
  if t['status']!='cancelled' and 'meeting_1129.md' in t['deliverables']:fail('cancelled meeting minutes required: '+t['id'])
- if dt(t['due'])<dt('12/3') and 'G04' in t['dependencies'].split(';'):fail('pre-12/3 task depends on G04: '+t['id'])
+ g04_due=next(x['due'] for x in tasks if x['id']=='G04')
+ if dt(t['due'])<dt(g04_due) and 'G04' in t['dependencies'].split(';'):fail('task due before G04 depends on G04: '+t['id'])
 seen=set();visiting=set()
 def visit(k):
  if k in visiting:fail('cycle: '+k);return
