@@ -1,5 +1,9 @@
 # C04 · 앱에 에너지·탄소 계산 기능 연결
 
+> **12/5 후속 현황:** E04 독립 검산과 C06 완료 요약을 현행 기준으로 연결함. C06의 449건·FAIL 0은 제출 보고값이며 이번 공개 검토의 내부 재현 결과가 아님. 선택적 서명 미구현·미확보 입력·실측 절감 미검증은 유지함. [C06 완료 요약](../C06/README.md)
+
+> 공개 저장소에 잘못 포함된 `app/test_logic.py`는 구체적 시험 입력·기대값을 포함하여 12/5 공개 추적에서 제외함. 원본 SHA-256 `5cb0635018f890cddf90d61446a504d75d45f54e645ac631dd45a02b7a56f122` 및 Git 이력은 보존함. 공개 차단 검사를 완화하지 않음.
+
 - 담당: 허재영 · 기간 11/27–11/30 · 기준 코드: C03 보완본(C02 기능 포함, `logic.py` SHA-256 `e0236bce…` = release.json)
 - 입력: E01 `energy_factors.csv`(SHA-256 `5eb71ee7…`, 저장소 `ac93bcd`), E02 `condition_energy_mapping.csv`·`energy_scenarios.csv`, `docs/ENERGY_SPEC.md`
 - 제출물: 수정 소스(`app/`), `energy_test.csv` (64건 중 FAIL 0건), `regression_test.csv` (C02·C03 회귀 138건 중 FAIL 0건)
@@ -57,7 +61,7 @@ C03 평가 실행기 `pytest eval_runner`: 103 passed (C04 반영 후, 11/30). `
 | app/logic.py | C03 그대로 (수정 없음) | e0236bcedb80 |
 | app/energy_test.py | C04 검산 → energy_test.csv | 28cd331f3cf8 |
 | app/regression_test.py | C03 + `--out` 옵션 | 6c9cbb5cefd4 |
-| app/test_logic.py | C03 그대로 | 5cb0635018f8 |
+| app/test_logic.py | 내부 전용 원본·Git 이력 보존, 12/5 공개 추적 제외 | 5cb0635018f8 |
 | app/data/energy_factors.csv | E01 인계본 그대로 | 5eb71ee7e504 |
 | app/fixtures/E02_*.csv | E02 매핑·시나리오 그대로 (검산용, 앱은 읽지 않음) | 5aafae615f21 / af97fb57de3b |
 | energy_test.csv | C04 검산 결과 | 6eeb698f1795 |
