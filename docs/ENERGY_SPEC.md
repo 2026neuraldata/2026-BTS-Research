@@ -1,5 +1,7 @@
 # 공정 에너지·탄소 계산 규격
 
+> **12/5 장비 확인 갱신:** 6구 수용량과 비커 6개 동시 사용은 11/30 담당자 확인값임. 장비 모델·모터 구성·실제 소비전력은 미확정이며, 30 W 일정 소비·균등 배분은 가정 시나리오로만 사용함.
+
 - 담당: 임수현 산식·계수·입력 확보, 허재영 구현, 선우 원본 조건 대조.
 - 근거: [Energy_Usage_임수현.pdf](https://drive.google.com/file/d/13_P8N2nwInXZqbeVw2PwCMmkdxmX8ZBG/view?usp=drivesdk) 및 [Dev_Status_Features_허재영.pdf](https://drive.google.com/file/d/1UctLqjikQwz9aCi_4hPZ3Ef4RUAcu-s1/view?usp=drivesdk)임. 아래는 현재 자료에서 확인한 계산 문제를 정리한 구현 요구사항임. 11/27부터 계산 구현 기준은 [E01 산식](../deliverables/E/E01/formulas.md)·[계수표](../deliverables/E/E01/energy_factors.csv)·[E02 입력 및 매핑](../deliverables/E/E02)임.
 
