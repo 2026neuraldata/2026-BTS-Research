@@ -1,6 +1,7 @@
 {
   "task_id": "L03",
   "schema_version": "0.2.0",
+  "status_scope": "Historical L03 selection and API access metadata. Current operations follow next_gate and manual_judging_policy.",
   "status": "provisional_provider_roles_integrated_pending_API_verification",
   "provisional_roles": {
     "primary": "Gemini",
