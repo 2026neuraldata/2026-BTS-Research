@@ -2,7 +2,7 @@
   "task_id": "L03",
   "schema_version": "0.2.0",
   "status_scope": "L03 provisional_roles and selection metrics are historical. Current C05 v1.0 role is team-reported; returned model and frozen settings hash unverified.",
-  "status": "provisional_provider_roles_integrated_pending_API_verification",
+  "status": "L03_provisional_selection_historical_C05_single_judge_L07_accepted",
   "provisional_roles": {
     "primary": "Gemini",
     "cross": "GPT",
@@ -57,7 +57,7 @@
       "settings_status": "pending_account_check"
     }
   ],
-  "next_gate": "추가 Pointwise 호출 전 C05 v1.0 모델 ID·프롬프트·루브릭·설정·승인 Gold·실패 정책·비용 및 실행 권한 확인 필요. Pairwise는 중복·누락, C/A 및 C/B 양순서, 모델·설정·입출력 버전, 인증 오류 복구 로그와 당시 승인 기록을 확인한 뒤 채택함. 동일 기록이면 재실행하지 않고 차이가 있으면 영향 범위만 검토함.",
+  "next_gate": "L07은 12/6 완료 승인. 추가 평가 시에만 동결본·설정·입력·권한·예산·실패 정책을 확인함.",
   "security": "Public aggregate only. Raw scoring, question/gold packets and internal prompts withheld.",
   "team_sharing_policy": "Team-internal group sharing for human review; no final item/gold use in candidate development or judge optimization; no public release without separate approval. Actual judging environment remains separate.",
   "dspy_enabled": false,

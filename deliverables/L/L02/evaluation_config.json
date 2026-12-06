@@ -2,7 +2,7 @@
   "schema_version": "0.2.0",
   "task_id": "L02",
   "prepared_date": "2026-11-27",
-  "status": "design_complete_runtime_and_exposure_pending",
+  "status": "design_complete_L06_L07_accepted_with_evidence_limits",
   "ready_for_final_run": false,
   "protocol_references": [
     "https://github.com/2026neuraldata/2026-BTS-Research/blob/main/docs/EVALUATION_PROTOCOL.md",
@@ -253,7 +253,7 @@
       "실험/문헌 각각 /20",
       "호출·형식 실패율",
       "응답시간",
-      "주/교차 심사위원 및 사람 점수 차이",
+      "단독 심사위원과 사람 점수 차이 (타 제공사 교차 심사는 초기 설계·미실행)",
       "pairwise win/tie/loss 및 순서 불일치"
     ],
     "limitations": [
@@ -328,12 +328,11 @@
     {
       "owner": "이건희·허재영 / C05",
       "items": [
-        "C05는 12/5 연구책임자 승인으로 완료. 내부 동결본의 독립 확인 범위와 교차 심사위원 미실행을 L07/G04 한계로 기록",
-        "추가 Pointwise 호출 전 C05 v1.0 모델 ID·프롬프트·루브릭·설정·승인 Gold·실패 정책·비용 및 실행 권한 확인 필요. Pairwise는 중복·누락, C/A 및 C/B 양순서, 모델·설정·입출력 버전, 인증 오류 복구 로그와 당시 승인 기록을 확인한 뒤 채택함. 동일 기록이면 재실행하지 않고 차이가 있으면 영향 범위만 검토함."
+        "사후 증빙 검토 범위: 내부 동결본·해시·반환 모델·당시 승인. 교차 심사 미실행."
       ]
     }
   ],
-  "freeze_rule": "추가 Pointwise 호출 전 C05 v1.0 모델 ID·프롬프트·루브릭·설정·승인 Gold·실패 정책·비용 및 실행 권한 확인 필요. Pairwise는 중복·누락, C/A 및 C/B 양순서, 모델·설정·입출력 버전, 인증 오류 복구 로그와 당시 승인 기록을 확인한 뒤 채택함. 동일 기록이면 재실행하지 않고 차이가 있으면 영향 범위만 검토함.",
+  "freeze_rule": "L06·L07 업무 완료 승인. 추가 실행 시 동결 설정·접근통제·노출·승인 Gold·실행 권한 및 비용을 다시 확인함.",
   "revision_date": "2026-11-28",
   "integration_revision": "2026-11-28_team_sharing",
   "team_sharing": {
@@ -343,5 +342,6 @@
     "actual_development_use_review_required": true,
     "public_release_requires_approval": true
   },
-  "dspy_enabled": false
+  "dspy_enabled": false,
+  "pending_confirmation_scope": "과거 실행의 독립 검증 한계 및 추가 실행 시 확인 항목"
 }

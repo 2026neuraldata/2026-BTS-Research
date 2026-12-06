@@ -51,8 +51,10 @@
 
 ## 후속 통합 기준 (11/28 보완)
 
-- 최신 운영 기준: commit `a780d88d30e07d7c6d7444aef95d89464dfdeb3d`, `deliverables/C/C02`. 파일별 SHA-256은 [제출 기록](submission_manifest.json) 참조.
+- C02 제출 당시 운영 기준: commit `a780d88d30e07d7c6d7444aef95d89464dfdeb3d`, `deliverables/C/C02`. 파일별 SHA-256은 [제출 기록](submission_manifest.json) 참조.
 - C03·C04·C08은 이 버전을 기준으로 기능을 통합하며 C01 초기 코드는 보존. 지역·실제 dose 정밀도·5/30분 다중 목표·공통조건·Pareto·단위 계산·미확보 처리 회귀 검증; 최종 통합 버전 commit 및 파일 SHA-256 기록; C01은 초기 기준본으로 보존하고 C02 개선 기능을 덮어쓰지 않음.
 - 실제 후속 통합 commit/hash는 아직 미확보. 각 업무의 기존 제출 기록에 구현 후 기록하며 기준 commit을 최종 통합 버전으로 간주하지 않음.
 - C03 전문 기능은 평가용 네 허용 원자료 경계에서 검증. 추가 운영 문헌·시설 자료는 평가 후보에 제공하지 않음.
 - C02 완료는 제출물 인계 완료. 문헌 dosage·pH의 실제 API·원문 대응 검증은 C03/L04 후속 업무이며 아직 완료로 표시하지 않음.
+
+후속 구현 기록: [C03 실행기](../C03/REVIEW.md), [C04 계산](../C04/README.md), [C06 출력](../C06/README.md), [C08 지도](../C08/README.md).

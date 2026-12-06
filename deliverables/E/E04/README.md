@@ -13,3 +13,5 @@
 |---|---|
 | `energy_validation.xlsx` | 독립 검산표와 이슈·재검산 기록 |
 | `submission_note.txt` | 제출 설명 |
+
+12/2 E04 검산 이후 이관한 통합 검증의 제출 보고는 449건·FAIL 0임. [C06 검증 범위](../../C/C06/README.md) 참조.
