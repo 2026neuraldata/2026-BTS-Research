@@ -55,7 +55,7 @@
 - **12/7–12/18:** 기말고사.
 - **12/23–12/27:** 크리스마스 휴식.
 
-- 날짜별 manifest는 해당 배포 시점의 변경 증빙임. 현재 반영 검증은 [최신 배포 manifest](docs/C03_PATCH_MANIFEST_20261130.json)를 사용하며, 이전 배포를 검증할 경우 해당 커밋과 manifest를 명시함.
+- [11/30 C03 배포](docs/C03_PATCH_MANIFEST_20261130.json)는 해당 배포 커밋에서 `check_release.py --release`로 검사함. [12/6 정비](docs/REVISION_MANIFEST_20261206.json)와 [후속 정비](docs/REVISION_MANIFEST_20261206_FOLLOWUP.json)는 각각 기록된 버전의 파일을 대상으로 `verify_revision_manifest.py --manifest`로 검사함. [실행 위치와 명령](docs/DOCUMENT_CONTROL.md) 참조.
 
 ## 11/28 회의 반영
 

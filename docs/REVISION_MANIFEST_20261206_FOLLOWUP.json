@@ -1,0 +1,12 @@
+{
+  "base_commit": "6b32a6657d0319b13a2b7c6f63e138bf31b5d8ee",
+  "files": {
+    "README.md": "619448509a20e4b5d40895ff08f8460ad4a02ef0e69c716b89671b54c29aa931",
+    "deliverables/C/C04/README.md": "77e883b56fd6ee88e283cc1d4328227ae408d62a762aed0ef8db12908bc7b970",
+    "docs/D04_PUBLIC_SNAPSHOT_20261206.json": "4b3887f88b07e23cac7f79c77bcf81ba421cdeab3c30e4743f668941088949db",
+    "docs/DOCUMENT_CONTROL.md": "dc4ad0add01d35efc6b08cbab3be3d4237b1b2a4ec65c212fc8f4aaa84c05658",
+    "docs/HISTORY_INDEX.md": "636d9fc82540a64dea83cebd7dbc412a917676150bb68d726aa475bedbfda802",
+    "scripts/verify_d04_public.py": "051f85d9c22a0b62b63f8436b0394f15c5de7b6336647b3b9dd0063a3d1732cc",
+    "scripts/verify_revision_manifest.py": "fcf2fd8d5326b7c25e196e48a970a2846554cf7510656318079f80fba315a342"
+  }
+}

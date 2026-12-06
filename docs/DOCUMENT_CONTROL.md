@@ -21,7 +21,7 @@ F01–F11 정비 이후 팀 내부 공유 정책을 반영한 현행 기준임. 
 - 비공개 평가자료는 별도 공개 승인 전까지 평가 종료 후에도 보호. 팀 내부 단체방 및 회의는 열람 허용; 외부 공개 화면·회의록에는 집계 및 오류 유형만 제공. [팀 공유 정책](TEAM_SHARING_POLICY.md) 참조.
 - **당시 계획(11월 말)** 원본 수치나 평가문항은 이번 수정 범위 아님. 실제 API·접근 통제·독립 채점·계산 기능은 기존 후속 업무에서 검증.
 
-- 현재 회의 결정: [11/28 회의록](../deliverables/G/G02/meeting_1128.md). `--release` 기본값은 [11/30 C03 보완 manifest](C03_PATCH_MANIFEST_20261130.json)이며 check_release.py·README 안내와 함께 갱신함. 과거 배포는 해당 시점 커밋에서 `--manifest`로 당시 manifest를 명시하여 검증. 최신 커밋에서 과거 manifest의 해시가 다른 것은 후속 수정에 따른 정상 이력일 수 있음. 담당자 내부 ZIP·scoring_rubric/split 원본은 이번 첨부에 없어 수정하지 않았으며 향후 내부 원본 확인 시 현행 지침과의 일치 여부를 대조함. L06은 후보 API 응답 수집 및 사람 수동 확정, L07은 승인된 별도 심사 API 운영을 기준으로 함.
+- 현재 회의 결정: [11/28 회의록](../deliverables/G/G02/meeting_1128.md). `--release` 기본값은 [11/30 C03 보완 manifest](C03_PATCH_MANIFEST_20261130.json)이며 기존 replace_files 형식의 C03 배포 전용임. 과거 배포는 해당 시점 커밋에서 `--manifest`로 당시 manifest를 명시하여 검증. 최신 커밋에서 과거 manifest의 해시가 다른 것은 후속 수정에 따른 정상 이력일 수 있음. 담당자 내부 ZIP·scoring_rubric/split 원본은 이번 첨부에 없어 수정하지 않았으며 향후 내부 원본 확인 시 현행 지침과의 일치 여부를 대조함. L06은 후보 API 응답 수집 및 사람 수동 확정, L07은 승인된 별도 심사 API 운영을 기준으로 함.
 
 ## 11/29 변경 예외
 
@@ -35,3 +35,9 @@ F01–F11 정비 이후 팀 내부 공유 정책을 반영한 현행 기준임. 
 - **당시 계획(11월 말)** 제출 기록 검토와 독립 API·원문 재검증 구분. 최신 코드 실행 승인 및 L06 허용 상태는 변경하지 않음.
 
 12/5 C05·L06 완료 승인, 12/6 L07 완료 승인. [L07 결과와 검증 한계](../deliverables/L/L07/RESULTS.md) 참조.
+
+## 날짜별 무결성 검증
+
+저장소 루트에서 실행함. [12/6 정비 manifest](REVISION_MANIFEST_20261206.json)는 `6b32a66` 별도 작업 트리에서 후속 검증기의 절대 경로로 호출함. 예: `python /path/to/followup/scripts/verify_revision_manifest.py --manifest docs/REVISION_MANIFEST_20261206.json`. [후속 정비 manifest](REVISION_MANIFEST_20261206_FOLLOWUP.json)는 해당 후속 커밋에서 `python scripts/verify_revision_manifest.py --manifest docs/REVISION_MANIFEST_20261206_FOLLOWUP.json`으로 검사함. 각 files 목록을 base_commit부터 해당 커밋까지의 Git 변경 목록과 대조하며 manifest 자체만 제외함.
+
+D04 공개본은 `python scripts/verify_d04_public.py`로 [공개 snapshot](D04_PUBLIC_SNAPSHOT_20261206.json)의 파일 집합과 해시, 원본 대비 문서 3개 차이를 확인함. 원본 제출 기준 검사는 `1685d7e` 별도 작업 트리에서 `python deliverables/D/D04/verify_D04.py`로 실행함.

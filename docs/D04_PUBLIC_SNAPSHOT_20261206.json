@@ -1,0 +1,37 @@
+{
+  "base_commit": "6b32a6657d0319b13a2b7c6f63e138bf31b5d8ee",
+  "original_manifest_sha256": "3745a23699f5d271891697191ac53e5d97f0a8c4d6a4bb9f8360471700b8f0d1",
+  "changed_public_documents": [
+    "C08_runtime_geocoding.md",
+    "README.md",
+    "regional_prediction_notes.md"
+  ],
+  "files": {
+    "C08_runtime_geocoding.md": "10ef28eea7a9acea1bc2d7f412920f3be71431a8506cc2000229dcdd9713da28",
+    "D03_compatibility_review.md": "b1b21d69b26c654189520ee4354d19448fb797c0e9e8f6870f156425a7713f85",
+    "README.md": "838ae1dc3f6702cce07d120a62f9e75d49824f83f4db3ccf4b182e6f574e4e4d",
+    "c08_acceptance_tests.csv": "bc3548b010434628fd2ad938070a357890e8862fffd6d003989450a691f0f2fe",
+    "coverage_by_region.csv": "92b9d6cbb49e03333865c513bb64535385162f4877fe1fb3a7182e709a52b6bc",
+    "coverage_summary.json": "068f770f6cf8e7c0ff8173f894daa615c7cf63c7becc0343130c724a1f7d8bbf",
+    "data_dictionary.csv": "ecce7cc7ad80e06c7e2c9df9855c53b9fbc78d6099405fb58c097cc35899fa2b",
+    "facility_inventory.csv": "b4d06582776f7e5d29df6615e17b15ec6d847af8b52cfd4563200403298723b9",
+    "facility_sources.csv": "83d4d016e43ee96daa8364e862993a75f5e4a93487fc0b2d2798a0b6b8081700",
+    "geocoding_lab_address_alternatives.csv": "c156b16444cd0f4b144b16a0906bfd4be5f164059da20ed50c9969140a760cd3",
+    "geocoding_registry.csv": "27e72386a639d5a1a203715a50928d26cc1a3b073323e4c9e2c86ad6dbb10998",
+    "lab_site_links.csv": "126e9339b5d8c47b89033aedb1f4df04c10380d4d498e66ed854f2cf67735868",
+    "manifest.json": "3745a23699f5d271891697191ac53e5d97f0a8c4d6a4bb9f8360471700b8f0d1",
+    "quality_issues.csv": "276d8cdd6299b5812ece757c41a78c0f7a67c8bf0c05e476b88af8f1f498de01",
+    "regional_facility_comparison.csv": "d88689731246a1eac41fd5e661ad6e0cb6657c17c8a32d548fa48bd0c467375d",
+    "regional_prediction_notes.md": "675655d966735b2e9b1473d27dc5d46d99564ff585e2cffb6862d2b46f90721e",
+    "runtime_geocoding_policy.py": "b2504dfd1542e768c70b06755920425f80d9a9c479752e8dcfc8c393a666e1c1",
+    "source/D03_facility_context.csv": "59ad41f79ef14b18f51abc5a8dedaa37abd70b436849983d0e2118cf507947e9",
+    "source/D03_regional_comparison.csv": "36ace229251a34630132d6ff7d6f470efd58219bb420bcef086f345ab66717ed",
+    "source/D03_regional_summary.csv": "c8304a50f8ffc6dba96cf70a06913c9c9a0266c71c0da9da2ee5855126f58093",
+    "source/D03_settling_sensitivity.csv": "c5d9f560a7a212d0296b128a49dcdc71a89118bcf1242e03211bcddcc26965d9",
+    "source/national_original.csv": "51d324ce8d7fdc73881ae59cc84fcde76cb582d6a09a7ebec3dc59c6e8601513",
+    "source_column_profile.csv": "567de8c6ca2cc4bac378342f4eff8793879c33ed684f9d27e56d75689d02396d",
+    "source_mapping.json": "c7a46394d25f2500945f9b3a09b871668a4e755693ff918a9653aa493452978f",
+    "test_runtime_geocoding_policy.py": "1e24a7de2e0bce84ebf3c733191677876855fd0afa95c1dead08d5243e9a8fb6",
+    "verify_D04.py": "280b0f15043619428a9cfe44dc7557a8763479acc5cf0569b9572610fee3536c"
+  }
+}

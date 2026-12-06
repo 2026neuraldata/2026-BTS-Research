@@ -8,7 +8,7 @@
 - 입력: E01 `energy_factors.csv`(SHA-256 `5eb71ee7…`, 저장소 `ac93bcd`), E02 `condition_energy_mapping.csv`·`energy_scenarios.csv`, `docs/ENERGY_SPEC.md`
 - 제출물: 수정 소스(`app/`), `energy_test.csv` (64건 중 FAIL 0건), `regression_test.csv` (C02·C03 회귀 138건 중 FAIL 0건)
 - 공개 반영 코드 커밋: `a8026c5825365f227eeabbe852760a3231eab2ea`.
-- E04 독립 모듈·D02 연계 검산에서 확인 범위 내 수치 오류 0건. 통합 UI와 C06 출력 대조는 별도 미실행 항목으로 유지함.
+- E04 독립 모듈·D02 연계 검산에서 확인 범위 내 수치 오류 0건. E04 독립 검산 당시 통합 UI와 C06 출력 대조는 미실행 상태로 C06에 이관함. 이후 [C06](../C06/README.md)에서 449건 검증·FAIL 0으로 완료 보고함. 제출 보고 기준이며 내부 원시 기록의 독립 재현은 미실시함.
 - E04 권고에 따라 화면 경계를 `약품 제조만 계산한 부분합 · E01 전체 경계는 미산정`으로 수정함.
 
 ## 무엇이 바뀌었나
