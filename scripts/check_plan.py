@@ -17,8 +17,10 @@ for t in tasks:
     try: start,end=map(parse_date,[t['start'],t['due']])
     except ValueError: errors.append(f"{t['id']}: invalid date");continue
     if start>end:errors.append(f"{t['id']}: reversed dates")
+    exception=cfg['dates'].get('non_working_period_exceptions',{}).get(t['id'])
+    within_exception=exception and parse_date(exception['start'])<=start<=end<=parse_date(exception['end'])
     for pause0,pause1,reason in pauses:
-        if start<=pause1 and end>=pause0:errors.append(f"{t['id']}: overlaps non-working period ({reason})")
+        if start<=pause1 and end>=pause0 and not within_exception:errors.append(f"{t['id']}: overlaps non-working period ({reason})")
     if t['status'] not in statuses:errors.append(f"{t['id']}: unknown status")
     for k in ['owner','deliverables','acceptance','basis']:
         if not t[k].strip():errors.append(f"{t['id']}: missing {k}")

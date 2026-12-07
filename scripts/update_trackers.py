@@ -6,6 +6,9 @@ with (R/'management/tasks.csv').open(encoding='utf-8-sig') as f:tasks=list(csv.D
 cfg=json.loads((R/'config.yaml').read_text(encoding='utf-8'))
 year=cfg['project']['year']; as_of=cfg['project']['as_of']; dates=cfg['dates']
 pauses=', '.join(x['start']+'–'+x['end']+' '+x['reason'] for x in dates['non_working_periods'])
+exceptions=dates.get('non_working_period_exceptions',{})
+if exceptions:
+ pauses += ' (' + ', '.join(f"{task_id} {window['start']}–{window['end']}" for task_id,window in sorted(exceptions.items())) + ' 예외)'
 def write_view(path, content):
  if '--check' in sys.argv:
   if not path.exists() or path.read_bytes()!=content.encode('utf-8'): raise SystemExit('OUTDATED: '+str(path))

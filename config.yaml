@@ -19,6 +19,9 @@
     "pause_start": "12/7",
     "pause_end": "12/18",
     "presentation": "12/29",
+    "non_working_period_exceptions": {
+      "C09": {"start": "12/7", "end": "12/9"}
+    },
     "non_working_periods": [
       {
         "start": "12/7",
