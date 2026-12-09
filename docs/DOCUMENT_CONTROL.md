@@ -40,4 +40,4 @@ F01–F11 정비 이후 팀 내부 공유 정책을 반영한 현행 기준임. 
 
 저장소 루트에서 실행함. [12/6 정비 manifest](REVISION_MANIFEST_20261206.json)는 `6b32a66` 별도 작업 트리에서 후속 검증기의 절대 경로로 호출함. 예: `python /path/to/followup/scripts/verify_revision_manifest.py --manifest docs/REVISION_MANIFEST_20261206.json`. [후속 정비 manifest](REVISION_MANIFEST_20261206_FOLLOWUP.json)는 해당 후속 커밋에서 `python scripts/verify_revision_manifest.py --manifest docs/REVISION_MANIFEST_20261206_FOLLOWUP.json`으로 검사함. 각 files 목록을 base_commit부터 해당 커밋까지의 Git 변경 목록과 대조하며 manifest 자체만 제외함.
 
-D04 공개본은 `python scripts/verify_d04_public.py`로 [공개 snapshot](D04_PUBLIC_SNAPSHOT_20261206.json)의 파일 집합과 해시, 원본 대비 문서 3개 차이를 확인함. 원본 제출 기준 검사는 `1685d7e` 별도 작업 트리에서 `python deliverables/D/D04/verify_D04.py`로 실행함.
+D04 공개본은 `python scripts/verify_d04_public.py`로 [공개 snapshot](D04_PUBLIC_SNAPSHOT_20261206.json)의 파일 집합과 해시, 원본 대비 문서 3개 차이를 확인함. 원본 제출 기준 검사는 `1685d7e` 별도 작업 트리에서 `python deliverables/D/D04/verify_D04.py`로 실행함. Windows에서는 `git -c core.autocrlf=false clone`으로 받아야 해시가 맞으며, 이때 공개본 검사는 통과하나 원본 제출 기준 `verify_D04.py`는 경로 구분자 문제로 실패하므로(`PYTHONUTF8=1`로도 해결 안 됨, 12/9 확인) Linux·macOS 또는 WSL에서 실행함. D04 파일은 수정하지 않음.
