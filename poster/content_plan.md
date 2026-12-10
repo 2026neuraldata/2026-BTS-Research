@@ -1,6 +1,6 @@
 # Poster content plan (draft Dec 11)
 
-2026 BTS 최종성과 발표회용 포스터의 읽는 순서, 그림, 수치 및 배치 계획임. [UG5 원안](https://github.com/jimmytrn154/AI-based-Neural-Data-Science/blob/main/poster/content_plan.md)의 구성 순서를 따름. 실제 지면은 BTS 원본 PPTX의 한 문장 요약과 세 개의 고정 섹션을 유지함. 아래 번호는 편집용임.
+2026 BTS 최종성과 발표회용 포스터의 읽는 순서, 그림, 수치 및 배치 계획임. 실제 지면은 BTS 원본 PPTX의 한 문장 요약과 세 개의 고정 섹션을 유지함. 아래 번호는 편집용임.
 
 ## Why this selection
 
@@ -9,7 +9,7 @@
 3. **자료 연결의 효과는 무엇인가?** 동일 질문에서 자료 접근과 전문 도구의 기여를 나누어 비교함.
 4. **현장 규모로 환산하면?** 관측한 수질과 가정에 따른 약품비·제조 배출량을 분리함.
 
-UG5 완성본의 짧은 질문, 가로 흐름도, 그림 바로 아래의 결론, 하단 한계 표기를 적용함. BTS의 색상·배경·제목·사진 두 칸은 유지함.
+짧은 질문, 가로 흐름도, 그림 바로 아래의 결론, 하단 한계 표기를 적용함. BTS의 색상·배경·제목·사진 두 칸은 유지함.
 
 ## Layout (BTS portrait: 95.003 cm wide × 140.018 cm tall artwork, long edge vertical), with height budget
 
