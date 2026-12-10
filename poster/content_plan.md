@@ -67,18 +67,18 @@ Sketch drawn to rough scale (1 line ≈ 5 cm of height; 57 characters ≈ 95 cm 
 
 원본 섹션 제목의 y는 각각 56.90, 57.01, 105.13 cm임. 오른쪽 두 본문 사이의 공백은 유지함. 별도 제출용 두 이미지는 각 292 × 160 mm, 권장 300 ppi 기준 약 3449 × 1890 px임. 화면을 늘려 맞추지 않고 필요한 부분을 잘라 여백으로 비율을 맞춤.
 
-## Owners (proposed Dec 11; to confirm with the team)
+## Owners
 
-[업무표](../docs/TEAM_TASKS.md) 기준의 제작 제안임. Reviewer는 근거 확인이 필요할 때의 문의 대상임. 기존 일정과 담당 변경 없음.
+포스터 전 섹션의 작성과 검토를 김선우가 담당함.
 
 | Section | Owner | Reviewer | Why this owner |
 |---|---|---|---|
-| Title + one-line message / 1 | 김선우 | 전원 | P02·P03 통합 |
-| 2 Pipeline / F3 | 허재영 | 김선우 | C06·C09 화면과 보고서 |
-| 3–4 Jar test | 김선우 | 허재영 | D02·D03 원자료와 앱 비교 |
-| 5 LLM | 이건희 | 김선우 | L06 채점 기준 |
-| 6 Scenario | 임수현 | 김선우 | E04 단위·계수 검산 |
-| 7 Conclusion / references | 김선우 | 전원 | 포스터와 발표 결론 일치 |
+| Title + one-line message / 1 | 김선우 | 김선우 | P02·P03 통합 |
+| 2 Pipeline / F3 | 김선우 | 김선우 | C06·C09 화면과 보고서 |
+| 3–4 Jar test | 김선우 | 김선우 | D02·D03 원자료와 앱 비교 |
+| 5 LLM | 김선우 | 김선우 | L06 채점 기준 |
+| 6 Scenario | 김선우 | 김선우 | E04 단위·계수 검산 |
+| 7 Conclusion / references | 김선우 | 김선우 | 포스터와 발표 결론 일치 |
 
 ## Section contents
 
