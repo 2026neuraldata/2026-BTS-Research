@@ -9,7 +9,7 @@ FACTORS = Path(__file__).parent / "data" / "energy_factors.csv"  # E01 인계본
 FACTORS_SHA256 = "5eb71ee7e5043cc64babb23a928abfe443cda3e240bbf5e3aeb77fc6f76c562c"
 GRID = "GRID_KR_2023"  # recommended_default. 전력 환산량(kWh-eq)에만 쓴다
 # 제조 경로를 모르니 두 경로를 따로 보이고 평균내지 않는다 (E01 F05)
-FE_ROUTES = {"FE_PICKLING_ACTIVE_FECL3": "산세 폐액 경로", "FE_OXIDE_ACTIVE_FECL3": "산화철 경로"}
+LEGACY_ROUTES = {"FE_PICKLING_ACTIVE_FECL3": "산세 폐액 경로", "FE_OXIDE_ACTIVE_FECL3": "산화철 경로"}
 USABLE = {"recommended_default", "scenario_only"}  # legacy_only·deprecated·missing은 신규 산정 금지
 
 # E02 missing_inputs.csv 기준. 미확보는 0이 아니라 missing
@@ -37,7 +37,7 @@ def factors_ok(path=FACTORS):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest() == FACTORS_SHA256
 
 
-def compare(cur, rec, flow, coag, table=None):
+def compare(cur, rec, flow, coag, table=None, *, historical=False):
     """기준(현재 운전) → 추천 주입량(mg/L), 하루 기준. 같은 유량·경계·계수로만 계산한다.
     변화량 = 기준 − 추천 (음수는 증가). FeCl3 제조만 계산되므로 결과는 부분합이고 전체 합계는 None(missing)."""
     for name, v in (("현재 주입량", cur), ("추천 주입량", rec), ("처리유량", flow)):
@@ -54,7 +54,11 @@ def compare(cur, rec, flow, coag, table=None):
         return out
     out["missing"].insert(0, ("FeCl3 질량 기준", "M10·M11 수화물·순도 미확인 → 주입량을 active FeCl3로 가정"))
     grid, _ = factor(GRID, table)
-    for fid, name in FE_ROUTES.items():
+    routes = LEGACY_ROUTES if historical else POSTER_ROUTES
+    if not historical:
+        table = {**table, **poster_factors()}
+        out["annual_cost_delta_krw"] = out["d_kg"] / 0.38 * 300 * 365
+    for fid, name in routes.items():
         ef, r = factor(fid, table)
         c_b, c_r = kg_b * ef, kg_r * ef
         d = c_b - c_r
@@ -64,7 +68,25 @@ def compare(cur, rec, flow, coag, table=None):
             "pct": 100 * d / c_b if c_b > 0 else None,
             "kwh_eq": d / grid if d > 0 else None})  # F07: 탄소 감소의 전력 등가값, 실제 절감 전력 아님
     out["grid"] = grid
+    if not historical:
+        for row in out["routes"]:
+            row["annual_t"] = row["d_c"] * 365 / 1000
+            row["households"] = row["d_c"] * 365 / (grid * 280 * 12)
     return out
+
+
+POSTER_ROUTES = {"P03_LOW": "하한", "P03_HIGH": "상한"}
+
+
+def poster_factors():
+    """Scale rounded P03 daily estimates only. Never label these as published LCA factors."""
+    reference_mass = (60 - 40.2) * 39734 / 1000
+    return {
+        key: {"factor_value": daily / reference_mass, "unit": "kgCO2e/kg_active_FeCl3",
+              "status": "scenario_only", "source_id": "P03 v2 (INCOPA 2023 인용)",
+              "page/table": "그림 I 일일 추정치 비례 환산"}
+        for key, daily in zip(POSTER_ROUTES, (227, 277))
+    }
 
 
 def change(v, unit):

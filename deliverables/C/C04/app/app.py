@@ -144,10 +144,17 @@ with rec_tab:
                 way = lambda v: "감소" if v > 0 else "증가" if v < 0 else "변화"  # noqa: E731
                 m1.metric(f"{r['coag']} {way(s['d_kg']) if s else '변화'} (kg)", f"{abs(s['d_kg']):,.1f}" if s else "—")
                 routes = s["routes"] if s else []
-                for m, name in ((m2, "산세 폐액"), (m3, "산화철")):  # 경로를 모르니 둘 다, 평균 없이
-                    x = next((x for x in routes if x["name"] == f"{name} 경로"), None)
-                    m.metric(f"탄소 {way(x['d_c']) if x else '변화'} · {name} (kgCO₂e)",
-                             f"{abs(x['d_c']):,.1f}" if x else "—")
+                for i, m in enumerate((m2, m3)):
+                    x = sorted(routes, key=lambda item: item["d_c"])[i] if routes else None
+                    m.metric(f"제조 배출량 차이 · {('하한', '상한')[i]} (kgCO₂e/일)",
+                             f"{x['d_c']:,.1f}" if x else "—")
+                if routes:
+                    low, high = sorted(routes, key=lambda item: item["d_c"])
+                    st.markdown(f"**연간 기준 − 추천** · 약품비 {s['annual_cost_delta_krw']/1e8:,.2f}억 원 · "
+                                f"제조 배출량 {low['annual_t']:,.0f}–{high['annual_t']:,.0f} t CO₂e · "
+                                f"전력 배출량 환산 {low['households']:,.0f}–{high['households']:,.0f}가구")
+                    st.caption("INCOPA 2023 인용 포스터 그림 I의 227–277 kg CO₂e/일을 질량 차이에 비례해 환산한 가정임. "
+                               "원문 정밀 계수 미검증 · 365일 · 38% 제품 300원/kg · 가구당 280 kWh/월 · 음수는 증가")
                 m4.metric("공정 전력", "미확보" if s else "—")
                 st.caption("약품 탄소는 FeCl₃ 제조만 센 부분합이며 전체 합계는 미산정 (교반·펌프 전력, 산·염기 미확보) · "
                            "주입량을 active FeCl₃로 가정한 문헌 시나리오 · 0.5 L Jar 결과를 유량으로 확대한 가정이며 "
@@ -249,9 +256,8 @@ with rec_tab:
                     lines += [f"- 제외: {s['excluded']}",
                               "- 전체 합계: **미산정** (포함 항목에 미확보가 있어 위 약품 탄소는 부분합)"]
                     st.markdown("\n".join(lines))
-                    st.caption("계수: E01 energy_factors.csv (INCOPA 2014 Table D-1 경로별 값을 무수 FeCl₃로 환산한 "
-                               "scenario_only, 국내 공급품 계수 아님). 기존 0.6535(응집제 평균, deprecated)는 쓰지 않습니다."
-                               + ("" if energy.factors_ok() else " ⚠ 계수 파일 해시가 E01 인계본과 다릅니다."))
+                    st.caption("전력 환산은 E01 GRID_KR_2023 기준임. 이전 INCOPA 2014 계수는 과거 검산 전용임."
+                               + ("" if energy.factors_ok() else " ⚠ E01 파일 해시 불일치"))
 
 with ask_tab:
     chat = st.session_state.setdefault("chat", [])
