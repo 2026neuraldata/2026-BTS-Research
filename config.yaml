@@ -3,9 +3,9 @@
     "title": "2026 BTS Research",
     "repository": "2026neuraldata/2026-BTS-Research",
     "visibility": "public",
-    "as_of": "12/11",
+    "as_of": "12/18",
     "timezone": "Asia/Seoul",
-    "plan_status": "research_tasks_closed_poster_integration",
+    "plan_status": "final_report_and_presentation",
     "year": 2026,
     "base_commit": "0503f91c686f56ecb0dcd8fa2818a934ff9bd93a",
     "document_control_path": "docs/DOCUMENT_CONTROL.md"
@@ -16,6 +16,9 @@
       "12/6"
     ],
     "poster_final": "12/10",
+    "poster_submission": "12/13",
+    "poster_display": "12/17",
+    "written_review": {"start": "12/21", "end": "12/23"},
     "pause_start": "12/7",
     "pause_end": "12/18",
     "presentation": "12/29",
@@ -36,6 +39,20 @@
         "reason": "크리스마스 휴식"
       }
     ]
+  },
+  "final_event": {
+    "team": "카본로직",
+    "venue": "울산대학교 체육관",
+    "registration": {"start": "09:40", "end": "10:20"},
+    "judging_group": 5,
+    "booth": 67,
+    "judging_time": "10:30",
+    "presentation_minutes": 5,
+    "qa_minutes": 3,
+    "written_points": 70,
+    "onsite_points": 30,
+    "report_deadline_time": "24:00",
+    "guide_path": "docs/FINAL_EVENT.md"
   },
   "data": {
     "source_sha256": "3e7680f10157ff622bb2df0aab2c1cf7acb0ec9f5f9bd030d730dca578c4763a",

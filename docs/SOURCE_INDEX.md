@@ -1,6 +1,7 @@
 # 파일별 목록
 
-- 파일 누락 확인과 원본 열람을 위한 목록임. 세부 검토 방법·hash·한계는 source_manifest.csv에 포함함.
+- 12/12·12/17 [포스터 자료 및 검산 기록](../deliverables/P/P03/)과 12/18 [제출 양식·현장 심사일정·월별 활동 근거](FINAL_EVENT.md)를 별도로 정리함.
+- 아래 목록과 [source_manifest.csv](../management/source_manifest.csv)는 11/24 [검토 당시](SOURCE_AUDIT.md)의 파일과 해시를 보존함.
 
 ## 10/29
 
