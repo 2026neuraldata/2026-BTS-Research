@@ -32,13 +32,39 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def select(rows, site, raw, target):
+def select(rows, site, raw, target, width=D("0.30")):
     # Compare decimal strings. In binary floating point 75.4 - 58 can exceed 58 * 0.3.
     matches = [r for r in rows if r["site"] == site and r["coagulant"] == "FeCl3"
-               and r["ntu_30min"] and abs(D(r["initial_ntu"]) - raw) <= raw * D("0.3")]
+               and r["ntu_30min"] and abs(D(r["initial_ntu"]) - raw) <= raw * width]
     passing = sorted((r for r in matches if D(r["ntu_30min"]) <= target),
                      key=lambda r: (D(r["dose_actual_mg_L"]), D(r["ntu_30min"]), r["condition_id"]))
     return matches, passing
+
+
+def check_sensitivity(rows):
+    """Descriptive checks only. Do not change the stored data or the app's window."""
+    for site, raw, target, expected in [
+        ("Eonyang", 33, "3", [(9, 12, "Eonyang_pH7_D40")] * 3),
+        ("Eonyang", 33, "1.5", [(6, 12, "Eonyang_pH5_D60")] * 3),
+        ("Gulhwa", 60, "3", [(0, 5, None), (1, 7, "Gulhwa_pH7_D80"), (3, 12, "Gulhwa_pH7_D80")]),
+    ]:
+        for pct, reference in zip((10, 20, 30), expected):
+            eligible, passed = select(rows, site, D(raw), D(target), D(pct) / 100)
+            result = len(passed), len(eligible), passed[0]["condition_id"] if passed else None
+            require(result == reference, f"Window check: {site} {raw} {target} {pct}%")
+            print(f"{site} raw={raw} target={target} +/-{pct}%: {result[0]}/{result[1]} {result[2] or 'HOLD'}")
+
+    # Remove just the flagged beaker in this sensitivity check, not in the main result.
+    flagged = "Eonyang_pH7_D40"
+    require(any(r["condition_id"] == flagged and r["observation_note"] for r in rows), "Check disturbance note")
+    subset = [r for r in rows if r["condition_id"] != flagged]
+    eligible, passed = select(subset, "Eonyang", D(33), D(3))
+    require((len(eligible), len(passed)) == (11, 8), "Unexpected counts after excluding flagged beaker")
+    best = min((D(r["dose_actual_mg_L"]), D(r["ntu_30min"])) for r in passed)
+    tied = {r["condition_id"] for r in passed if (D(r["dose_actual_mg_L"]), D(r["ntu_30min"])) == best}
+    require(best == (D("40.2"), D("1.9")) and tied == {"Eonyang_pH5_D40", "Eonyang_pH9_D40"},
+            "Report all tied pH levels when excluding the flagged beaker")
+    print(f"Without {flagged}: 8/11, 40.2 mg/L, 1.9 NTU, tied target pH 5 and 9")
 
 
 def scenario(routes, current, proposed, flow):
@@ -77,6 +103,16 @@ def check_carbon():
             require(changes[key] == tuple(v * direction for v in triple), key + " sign error")
     for args in [(None, rec, flow), (base, None, flow), (base, rec, None)]:
         require(scenario(routes, *args) is None, "Missing input treated as zero")
+
+    # Keep the 60 mg/L comparator fixed as the visitor switches targets.
+    strict = scenario(routes, base, D("60.3"), flow)
+    delta, price, impacts = strict
+    require((delta, round(price)) == (D("-11.9202"), -3434900), "1.5 NTU cost direction")
+    for route, (_, annual, _) in impacts.items():
+        require(round(annual, 4) == D("-1.5290" if route == "INC23_M" else "-1.2607"),
+                "1.5 NTU manufacturing emissions direction")
+    require(scenario(routes, base, rec, flow) == (mass, cost, values), "Baseline reproducibility")
+    print(f"60 -> 60.3 mg/L: additional {-delta} kg/d, {-price:.0f} KRW/y, 1.26-1.53 t CO2e/y")
 
 
 def offline_card(site, raw, target, matches, passing):
@@ -166,6 +202,7 @@ def main():
         print(f"{site} raw={raw} target={target}  {hits}/{total}  {chosen or 'HOLD'}")
         if len(cards) < 5:
             cards.append(offline_card(site, raw, target, matches, passing))
+    check_sensitivity(rows)
     check_carbon()
     template = config["demo"]["display"]["template"]
     display = monitor_page(rows, template, args.monitor_qr)

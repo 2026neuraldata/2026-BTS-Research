@@ -22,8 +22,8 @@
     "pause_start": "12/7",
     "pause_end": "12/18",
     "presentation": "12/29",
-    "materials_freeze": "12/27",
-    "verification_only": "12/28",
+    "materials_freeze": "12/26",
+    "verification_window": {"start": "12/26", "end": "12/27"},
     "completion_report_dates": {"C09": "12/23"},
     "non_working_period_exceptions": {
       "P02": {"start": "12/8", "end": "12/8"},
@@ -40,6 +40,11 @@
         "start": "12/24",
         "end": "12/25",
         "reason": "크리스마스 휴식"
+      },
+      {
+        "start": "12/28",
+        "end": "12/28",
+        "reason": "팀 일정으로 업무·점검 없음"
       }
     ]
   },
@@ -57,15 +62,7 @@
     "report_deadline_time": "24:00",
     "guide_path": "docs/FINAL_EVENT.md",
     "g05_confirmed_on": "12/23",
-    "onsite_rubric": {"purpose": 5, "field_relevance": 10, "completion_and_use": 15},
-    "p06_team_start": "17:30",
-    "task_hours": {
-      "C10": ["08:30", "12:30"],
-      "P04": ["13:30", "15:00"],
-      "P05": ["15:00", "16:30"],
-      "G06": ["09:30", "17:00"],
-      "P06": ["14:30", "18:30"]
-    }
+    "onsite_rubric": {"purpose": 5, "field_relevance": 10, "completion_and_use": 15}
   },
   "data": {
     "source_sha256": "3e7680f10157ff622bb2df0aab2c1cf7acb0ec9f5f9bd030d730dca578c4763a",
@@ -189,6 +186,8 @@
       "docs/TEAM_TASKS.md"
     ],
     "task_detail_dir": "docs/tasks",
+    "study_guide": "docs/RESEARCH_BRIEF.md",
+    "study_check": "templates/research_check.csv",
     "no_tasks_during_exam_pause": true,
     "no_tasks_during_non_working_periods": true
   },
@@ -229,7 +228,8 @@
     "public_url_verified": false,
     "pc_verified": false,
     "simultaneous_access_verified": false,
-    "backup_verified": false
+    "backup_verified": false,
+    "reviewed_routes": []
   },
   "report": {
     "use": "supporting_evidence_only",

@@ -1,6 +1,6 @@
 """Validate the research plan's dates, dependency graph, and source coverage."""
 from pathlib import Path
-from datetime import datetime,timedelta
+from datetime import datetime
 import csv,json,sys,re
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -53,57 +53,56 @@ if len({x['drive_file_id'] for x in drive})!=289:errors.append('Duplicate Drive 
 if len({x['sha256'] for x in drive})!=253:errors.append('Distinct-byte count differs from 253')
 for x in manifest:
     if not re.fullmatch(r'[a-f0-9]{64}',x['sha256']):errors.append('Invalid source hash: '+x['audit_id'])
-# The ledger supplies work dates. Event settings define the cutoff and timed handoffs.
+# Dates govern the workload. Only the organizer's timetable has fixed hours.
 event=cfg['final_event']
 if sum(event['onsite_rubric'].values())!=event['onsite_points']:
     errors.append('Onsite points do not sum to the published total')
-hours=event['task_hours']
-slots={}
-# E05 has a calendar deadline only. The remaining event tasks have timed handoffs.
-for task in ('C10','P04','P05','G06','P06'):
-    try:
-        row=by_id[task]
-        start,end=(datetime.strptime(t,'%H:%M').time() for t in hours[task])
-        if row['start']!=row['due'] or start>=end:errors.append(f'{task}: invalid time slot')
-        slots[task]=(parse_date(row['due']),start,end)
-    except (KeyError,ValueError):
-        errors.append(f'{task}: missing task or invalid hours')
-# Lock the schedule to the event. Final checks must never become a production day.
-freeze=parse_date(cfg['dates']['materials_freeze'])
-audit=parse_date(cfg['dates']['verification_only'])
-event_day=parse_date(cfg['dates']['presentation'])
-if audit!=freeze+timedelta(days=1) or event_day!=audit+timedelta(days=1):
-    errors.append('Freeze, review and event must be consecutive')
-for t in tasks:
-    if t['status']=='cancelled':continue
-    if t['id'] in ('P06','P07'):
-        expected=audit if t['id']=='P06' else event_day
-        if parse_date(t['start'])!=expected or parse_date(t['due'])!=expected:
-            errors.append(f"{t['id']}: wrong review/event date")
-    elif parse_date(t['due'])>freeze:
-        errors.append(f"{t['id']}: work after freeze")
-if 'G06' in slots and slots['G06'][0]!=freeze:
-    errors.append('G06 must close preparation on the freeze date')
-if 'C10' in slots and slots['C10'][0]>=freeze:
-    errors.append('C10 must finish before the final preparation day')
-for row in read_csv('management/milestones.csv'):
-    if parse_date(row['date'])==audit and set(re.findall(r'\b[A-Z]\d{2}\b',row['title']))!={'P06'}:
-        errors.append('Only P06 milestones allowed on review day')
-if 'P06' in slots:
-    _,begin,end=slots['P06']
-    if not begin<datetime.strptime(event['p06_team_start'],'%H:%M').time()<end:
-        errors.append('P06: invalid team start time')
-for task,(day,start,end) in slots.items():
-    for dep in by_id[task]['dependencies'].split(';'):
-        if dep in slots and day==slots[dep][0] and start<slots[dep][2]:
-            errors.append(f'{task}: starts before handoff from {dep}')
-    for other,(day2,start2,end2) in slots.items():
-        if task>=other or day!=day2 or max(start,start2)>=min(end,end2):continue
-        owners=set(by_id[task]['owner'].split(';'))
-        others=set(by_id[other]['owner'].split(';'))
-        if owners & others or '전원' in (owners | others):errors.append(f'{task}/{other}: overlapping owners')
-for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P04'),('G06','P05'),('P06','G06'),('P07','P06')]:
+if 'task_hours' in event or 'p06_team_start' in event or 'verification_only' in cfg['dates']:
+    errors.append('Remove obsolete time slots and single-day review settings')
+freeze=cfg['dates']['materials_freeze']
+window=cfg['dates']['verification_window']
+event_day=cfg['dates']['presentation']
+if (freeze,window['start'],window['end'],event_day)!=('12/26','12/26','12/27','12/29'):
+    errors.append('Check preparation, asynchronous checks and event dates')
+if not any(a<=parse_date('12/28')<=b for a,b,_ in pauses):
+    errors.append('12/28 must be a non-working day')
+expected_windows={'E05':('12/23','12/23'),'C09':('12/23','12/23'),'P07':(event_day,event_day)}
+expected_windows.update({k:(freeze,freeze) for k in ('C10','P04','P05','G06')})
+expected_windows.update({k:(window['start'],window['end']) for k in ('P06','G07')})
+for task,(first,last) in expected_windows.items():
+    row=by_id.get(task,{})
+    if (row.get('start'),row.get('due'))!=(first,last):
+        errors.append(f'{task}: wrong date range')
+    if re.search(r'\b[0-2]?\d:[0-5]\d', ' '.join(row.values())):
+        errors.append(f'{task}: personal time slot in task ledger')
+for row in tasks:
+    if row['id'] not in ('P06','G07','P07') and row['status']!='cancelled' and parse_date(row['due'])>parse_date(freeze):
+        errors.append(row['id']+': preparation after materials freeze')
+milestones=read_csv('management/milestones.csv')
+for row in milestones:
+    if row['date']=='12/28':
+        errors.append('No 12/28 work or review milestone')
+    if row['date'] in ('12/26','12/27') and re.search(r'\d+:\d+',row['title']):
+        errors.append('Personal time slot in milestones')
+    for task in set(re.findall(r'(?:^|· )([A-Z][0-9]{2})\b',row['title'])) & set(expected_windows):
+        if row['date'] in ('12/26','12/27','12/29'):
+            first,last=expected_windows[task]
+            if not parse_date(first)<=parse_date(row['date'])<=parse_date(last):
+                errors.append(task+': milestone outside task window')
+people={'김선우','임수현','이건희','허재영'}
+for task in ('G07','P05'):
+    owners=by_id.get(task,{}).get('owner','').split(';')
+    if set(owners)!=people or len(owners)!=4:
+        errors.append(task+': all four named owners required')
+for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P04'),('G06','P05'),('P06','G06'),('G07','P05'),('G07','G06'),('P07','P06'),('P07','G07')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
+study=read_csv(cfg['tracking']['study_check'])
+if len(study)!=4 or {r['이름'] for r in study}!=people or len({r['타분야_질문'] for r in study})!=4:
+    errors.append('G07 needs four distinct cross-topic questions')
+if any(r['상태']!='미확인' or r['공통7문항_대조']!='미확인' or any(r[k] for k in ('연구흐름_한문장','답변','근거_문서와위치','교정사항_또는_남은의문')) for r in study):
+    errors.append('Keep G07 answers and completion records private')
+if (ROOT/cfg['tracking']['study_guide']).read_text(encoding='utf-8').count('<details>')!=7:
+    errors.append('G07 must cover all seven shared questions')
 development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
 if len(development)<10 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
     errors.append('Development tasks must appear in C01–C10 order')
@@ -133,18 +132,24 @@ if (demo.get('preparation_task'),demo.get('verification_task'))!=('G06','P06'):
 expected_checks={f'CHK-{i:02}':task for task,first,last in
                  [('C10',1,10),('G06',11,18),('P06',19,20),('P07',21,23)]
                  for i in range(first,last+1)}
-expected_checks.update({'CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'P06','CHK-21A':'P07'})
+expected_checks.update({'CHK-09A':'C10','CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'P06','CHK-21A':'P07'})
 if {r['check_id']:r['task'] for r in checks}!=expected_checks:
     errors.append('Demo check assigned to the wrong stage')
 if by_id.get('C09',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():
     errors.append('C09: missing preparation record')
 if by_id.get('P06',{}).get('status')=='done':
     if by_id.get('G06',{}).get('status')!='done':errors.append('P06: missing frozen materials')
-    for flag in ('public_url_verified','pc_verified','simultaneous_access_verified','backup_verified'):
-        if demo.get(flag) is not True:errors.append(f'P06: missing {flag}')
-    if by_id.get('C10',{}).get('status')!='done':errors.append('P06: missing approved C10 build')
+    # A verified fallback does not certify an unavailable live channel.
+    routes=set(demo.get('reviewed_routes',[]))
+    required={'laptop':['pc_verified'],'qr':['public_url_verified'],'concurrent':['pc_verified','public_url_verified','simultaneous_access_verified'],'video':['backup_verified'],'offline':[],'print':[]}
+    if not routes or routes-set(required):errors.append('P06: identify the reviewed routes')
+    if routes & {'laptop','qr','concurrent','video'} and by_id.get('C10',{}).get('status')!='done':
+        errors.append('P06: missing approved C10 build for app or recording')
+    for route in routes & set(required):
+        for flag in required[route]:
+            if demo.get(flag) is not True:errors.append(f'P06: missing {flag}')
 if by_id.get('C10',{}).get('status')=='done' and by_id.get('E05',{}).get('status')!='done':
     errors.append('C10: missing E05 sign-off')
 if errors:
     print('\n'.join(errors));sys.exit(1)
-print(f'PASS: {len(tasks)} tasks; acyclic dependencies; handoffs, pauses, freeze and review day checked; 289 Drive + 4 ZIP-only source records.')
+print(f'PASS: {len(tasks)} tasks; acyclic dependencies; handoffs, pauses, freeze and asynchronous checks validated; 289 Drive + 4 ZIP-only source records.')
