@@ -50,7 +50,7 @@ def detail_links(value):
   return ']('+url._replace(path=path).geturl()+')'
  return re.sub(r'\]\(([^\s)]+)\)',rebase,value)
 # A shared date specifies order of handoff, never a meeting or an hour slot.
-order={task:i for i,task in enumerate(('C10','G06'))}
+order={task:i for i,task in enumerate(('C10','G07'))}
 def key(t):return tuple(map(int,t['due'].split('/')))+(order.get(t['id'],0),t['id'])
 def table(items):
  rows=['| 작업 ID | 해야 할 일 | 담당 | 기간 | 상태 |','|---|---|---|---|---|']
@@ -106,8 +106,9 @@ def event_summary(directory):
   f"- **{energy['due']} 마감** · {ref('E05','INCOPA 2023 산정 기준 개정·검산·인계',revision)} · {energy['owner']} · {labels[energy['status']]}.",
   f"- {ref('C09','시연 서버·웹 기능·QR 준비',preparation)} · {prep['due']} {prep['owner']} {labels[prep['status']]}. 최종 주소 {url_status}, QR 원본 {qr_status}. 실기기 검증은 별도임.",
   f"- {entry('P04')} · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안]({display})을 구성함.",
+  f"- {entry('G06')} · 김선우가 [관람용 30초 무음 반복 화면과 심사용 고정 비교표]({display})를 구성함.",
   f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.",
-  f"- **{app['due']}** {ref('C10','허재영 앱 반영·김선우 검수·승인본 배포',app_notes+'/')} → {ref('G06','노트북 시연·인쇄 QR·백업 시험과 모니터 전시 자료 확정',demo)}. 이후 변경 없음.",
+  f"- **{app['due']}** {ref('C10','허재영 앱 반영·김선우 검수·승인본 배포',app_notes+'/')} → {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 이후 변경 없음.",
   f"- {entry('P06')} · 각자 AI에 [GitHub 링크](https://github.com/2026neuraldata/2026-BTS-Research)를 입력해 학습함. 제출·공유 없음.",
   f"- {entry('P07')} · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.",
   f"- {review['start']}–{review['end']} 서면평가 {event['written_points']}점 · {dates['presentation']} 현장평가 {event['onsite_points']}점.",

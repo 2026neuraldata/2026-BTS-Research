@@ -1,6 +1,5 @@
 """Independent public D02 and INCOPA 2023 reference, without an API or app imports."""
 import argparse
-import base64
 import re
 import csv
 import hashlib
@@ -157,8 +156,8 @@ style="font:inherit;padding:.5rem 1rem">모두 접기</button></main></html>
 """
 
 
-def monitor_page(rows, template, with_qr):
-    """Check the standalone exhibit against the D02 table, then optionally embed a private PNG."""
+def monitor_page(rows, template):
+    """Check the standalone exhibit against the D02 table."""
     page = (ROOT / template).read_text(encoding="utf-8")
     block = re.search(r'<script type="application/json" id="observations">(.*?)</script>', page, re.S)
     require(block is not None, "Missing monitor observation table")
@@ -169,25 +168,13 @@ def monitor_page(rows, template, with_qr):
     reference = [[dose, *(cells[dose, ph] for ph in (5, 7, 9))]
                  for dose in sorted({key[0] for key in cells})]
     require(len(cells) == 12 and values == reference, "Monitor numbers differ from D02")
-    tag = '<img id="qr"'
-    require(page.count(tag) == 1 and 'src=' not in page, "Public template must have no QR image source")
-    if with_qr:
-        png = (ROOT / "private/monitor_qr.png").read_bytes()
-        require(png.startswith(bytes.fromhex("89504e470d0a1a0a0000000d49484452")) and
-                png[16:20] == png[20:24] and len(png) >= 45, "Use a square QR PNG")
-        uri = "data:image/png;base64," + base64.b64encode(png).decode("ascii")
-        page = page.replace(tag, tag + ' src="' + uri + '"')
     return page
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--html", action="store_true", help="Build private/booth.html for offline use")
-    parser.add_argument("--monitor-qr", action="store_true",
-                        help="With --html, embed the approved private/monitor_qr.png for the monitor")
+    parser.add_argument("--html", action="store_true", help="Build private/booth.html and private/monitor.html for offline use")
     args = parser.parse_args()
-    if args.monitor_qr and not args.html:
-        parser.error("--monitor-qr requires --html")
     config = json.loads((ROOT / "config.yaml").read_text(encoding="utf-8"))
     cfg = config["data"]
     path = ROOT / cfg["jar_path"]
@@ -205,7 +192,7 @@ def main():
     check_sensitivity(rows)
     check_carbon()
     template = config["demo"]["display"]["template"]
-    display = monitor_page(rows, template, args.monitor_qr)
+    display = monitor_page(rows, template)
     print("PASS: all 12 display observations match D02")
     if args.html:
         page = ROOT / "private/booth.html"
@@ -214,7 +201,7 @@ def main():
         print(page)
         screen = ROOT / "private/monitor.html"
         screen.write_text(display, encoding="utf-8")
-        print(screen, "(embedded PNG, verify destination before use)" if args.monitor_qr else "(no QR)")
+        print(screen)
     print("PASS: independent D02 and INCOPA references only. No app, live URL, API or QR tested.")
 
 

@@ -64,14 +64,14 @@ event_day=cfg['dates']['presentation']
 if (freeze,event_day)!=('12/26','12/29'):
     errors.append('Check materials freeze and event dates')
 expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17','12/20'),
-                  'P05':('12/24','12/25'),'P06':('12/26','12/28'),
+                  'G06':('12/24','12/25'),'P05':('12/24','12/25'),'P06':('12/26','12/28'),
                   'P07':('12/28','12/28'),'P08':(event_day,event_day)}
 expected_windows.update({k:('12/23','12/23') for k in ('E05','C09','P04')})
-expected_windows.update({k:(freeze,freeze) for k in ('C10','G06')})
-for task in ('P02','P03','G05'):
+expected_windows.update({k:(freeze,freeze) for k in ('C10','G07')})
+for task in ('P02','P03','G05','G06','P05'):
     window=cfg['dates']['non_working_period_exceptions'].get(task,{})
     if (window.get('start'),window.get('end'))!=expected_windows[task]:
-        errors.append(task+': inconsistent exam exception')
+        errors.append(task+': inconsistent non-working period exception')
 if cfg['dates']['poster_final']!=by_id['P03']['due'] or cfg['dates']['poster_display']!=by_id['P03']['due']:
     errors.append('P03: exhibition version and task end must agree')
 if cfg['dates']['poster_submission']!='12/13' or event['g05_confirmed_on']!='12/23':
@@ -86,7 +86,7 @@ for row in tasks:
     if row['status']=='cancelled':continue
     if row['id'] not in ('P06','P07','P08') and parse_date(row['due'])>parse_date(freeze):
         errors.append(row['id']+': preparation after materials freeze')
-    if row['id']!='P05' and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
+    if row['id'] not in ('G06','P05') and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
         errors.append(row['id']+': unexpected holiday work')
 milestones=read_csv('management/milestones.csv')
 for row in milestones:
@@ -110,14 +110,16 @@ for task in ('P06','P07'):
         errors.append(task+': milestone owner must be 전원')
     if not row.get('deliverables','').startswith('없음'):
         errors.append(task+': individual task requires no submission')
-for task in ('P02','P03','G05','P05','P06','P07','P08'):
+for task in ('P02','P03','G05','G06','P05','G07','P06','P07','P08'):
     dates_logged={m['date'] for m in milestones if m['title'].startswith(task+' ')}
     if not set(expected_windows[task]).issubset(dates_logged):errors.append(task+': missing task milestone')
 if by_id.get('P06',{}).get('deliverables')!='없음' or any('P06' in t['dependencies'].split(';') for t in tasks):
     errors.append('P06 must remain independent, with no handoff or deliverable')
-for task in ('P02','P03','G05','P04','P05'):
+if by_id.get('G06',{}).get('title')!='모니터 전시 자료 구성' or by_id.get('G07',{}).get('owner')!='전원':
+    errors.append('Check G06 display preparation and G07 team review')
+for task in ('P02','P03','G05','G06','P04','P05'):
     if by_id.get(task,{}).get('owner')!='김선우':errors.append(task+': sole owner must be 김선우')
-for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G06')]:
+for task,dep in [('C10','E05'),('C10','C09'),('G06','D02'),('G06','P03'),('G06','P04'),('G07','G06'),('G07','C10'),('G07','C09'),('G07','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G07')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
 development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
 if len(development)<10 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
@@ -131,8 +133,11 @@ demo=cfg['demo']
 if (demo.get('computer_type'), demo.get('computer_count'), demo.get('computer_required'))!=('laptop', 1, True):
     errors.append('Use one laptop for the booth demo')
 display=demo['display']
-if (display.get('materials_task'),display.get('onsite_setup_task'))!=('G06','P08'):
-    errors.append('Finalize display materials in G06 and connect the monitor on site in P08')
+if (display.get('materials_task'),display.get('approval_task'),display.get('onsite_setup_task'))!=('G06','G07','P08'):
+    errors.append('Prepare in G06, finalize in G07 and connect on site in P08')
+qr=demo.get('qr_distribution',{})
+if (qr.get('medium'),qr.get('placement'),qr.get('verification_task'))!=('photo_print','booth_table','G07'):
+    errors.append('G07 must check the photo print used on the booth table')
 for key in ('guide','template'):
     if not (ROOT/display[key]).is_file():
         errors.append(f'Missing display {key}')
@@ -145,26 +150,26 @@ for row in checks:
         errors.append('Use a private copy for real demo results')
 if demo['preparation_record']!='deliverables/C/C09/README.md':
     errors.append('Wrong C09 preparation record')
-if (demo.get('preparation_task'),demo.get('verification_task'))!=('G06','G06'):
+if (demo.get('preparation_task'),demo.get('verification_task'))!=('G07','G07'):
     errors.append('Incorrect preparation or review task')
 expected_checks={f'CHK-{i:02}':task for task,first,last in
-                 [('C10',1,10),('G06',11,20),('P08',21,23)]
+                 [('C10',1,10),('G07',11,20),('P08',21,23)]
                  for i in range(first,last+1)}
-expected_checks.update({'CHK-09A':'C10','CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'G06','CHK-21A':'P08'})
+expected_checks.update({'CHK-09A':'C10','CHK-12A':'G07','CHK-18A':'G07','CHK-18B':'G07','CHK-18C':'G07','CHK-19A':'G07','CHK-21A':'P08'})
 if {r['check_id']:r['task'] for r in checks}!=expected_checks:
     errors.append('Demo check assigned to the wrong stage')
 if by_id.get('C09',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():
     errors.append('C09: missing preparation record')
-if by_id.get('G06',{}).get('status')=='done':
+if by_id.get('G07',{}).get('status')=='done':
     # A verified fallback does not certify an unavailable live channel.
     routes=set(demo.get('reviewed_routes',[]))
-    required={'laptop':['pc_verified'],'qr':['public_url_verified'],'concurrent':['pc_verified','public_url_verified','simultaneous_access_verified'],'video':['backup_verified'],'offline':[],'print':[]}
-    if not routes or routes-set(required):errors.append('G06: identify the reviewed routes')
+    required={'laptop':['pc_verified'],'qr':['public_url_verified','printed_qr_verified'],'concurrent':['pc_verified','public_url_verified','printed_qr_verified','simultaneous_access_verified'],'video':['backup_verified'],'offline':[],'print':[]}
+    if not routes or routes-set(required):errors.append('G07: identify the reviewed routes')
     if routes & {'laptop','qr','concurrent','video'} and by_id.get('C10',{}).get('status')!='done':
-        errors.append('G06: missing approved C10 build for app or recording')
+        errors.append('G07: missing approved C10 build for app or recording')
     for route in routes & set(required):
         for flag in required[route]:
-            if demo.get(flag) is not True:errors.append(f'G06: missing {flag}')
+            if demo.get(flag) is not True:errors.append(f'G07: missing {flag}')
 if by_id.get('C10',{}).get('status')=='done' and by_id.get('E05',{}).get('status')!='done':
     errors.append('C10: missing E05 sign-off')
 if errors:

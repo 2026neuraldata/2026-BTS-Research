@@ -29,6 +29,7 @@
       "P03": {"start": "12/12", "end": "12/17"},
       "G05": {"start": "12/17", "end": "12/20"},
       "C08": {"start": "12/7", "end": "12/9"},
+      "G06": {"start": "12/24", "end": "12/25"},
       "P05": {"start": "12/24", "end": "12/25"}
     },
     "non_working_periods": [
@@ -196,6 +197,8 @@
   },
   "demo": {
     "qr_required": true,
+    "qr_distribution": {"medium": "photo_print", "placement": "booth_table", "verification_task": "G07"},
+    "printed_qr_verified": false,
     "computer_required": true,
     "computer_count": 1,
     "computer_type": "laptop",
@@ -204,10 +207,10 @@
       "template": "templates/monitor.html",
       "connection": "HDMI",
       "materials_task": "G06",
+      "approval_task": "G07",
       "onsite_setup_task": "P08",
       "cable_included": true,
       "outlets_expected": [2, 3],
-      "qr_allowed": ["screen", "print"],
       "booth_monitor_allocation_confirmed": null,
       "early_setup_permitted": null
     },
@@ -219,8 +222,8 @@
       "website_url": {"planned_date": "12/24", "received": false},
       "qr_original": {"expected_date": "12/24", "received": false}
     },
-    "preparation_task": "G06",
-    "verification_task": "G06",
+    "preparation_task": "G07",
+    "verification_task": "G07",
     "public_url_verified": false,
     "pc_verified": false,
     "simultaneous_access_verified": false,

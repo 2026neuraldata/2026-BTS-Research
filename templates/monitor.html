@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>카본로직 · 67번 부스 | 목표 탁도와 응집제 주입량</title>
 <style>
 *{box-sizing:border-box}
@@ -20,10 +20,8 @@ footer{color:var(--steel);border-top:.11rem solid var(--rule);padding-top:1.15re
 aside{padding:2.8rem 2.6rem;color:#fff;background:var(--ink);justify-content:space-between}
 .booth{font-weight:700;font-size:1.75rem;letter-spacing:.01em}
 .booth span{color:var(--mint)}
-.tip{font-size:1.5rem;color:#d0e9e7;line-height:1.65}
 aside h2{font-size:2.45rem;color:var(--mint);line-height:1.37;margin:0 0 1rem}
 .side{display:flex;flex-direction:column;gap:1.1rem}
-#qr{width:21rem;height:21rem;background:white;padding:1.25rem;object-fit:contain;border-radius:.5rem}
 .side .steps{font-size:1.9rem;font-weight:600;border-top:.1rem solid #5a8589;padding-top:1.25rem}
 .side .steps span{color:var(--mint);font-size:1.3rem;display:block;margin-bottom:.2rem}
 caption,.tag{font-size:1.65rem;font-weight:700;color:var(--teal);letter-spacing:-.03em}
@@ -98,11 +96,6 @@ td{font-weight:700;font-size:1.92rem}
     <div class="steps"><span>02</span>목표 탁도 바꾸기</div>
     <div class="steps"><span>03</span>추천 근거·보고서 확인</div>
   </div>
-  <div class="side" id="scan" hidden>
-    <h2>휴대폰으로<br>직접 체험해 보세요</h2>
-    <img id="qr" alt="부스 체험 QR 코드">
-    <p class="tip">스캔 후 언양 예시 선택<br>목표 3 → 1.5 NTU로 변경</p>
-  </div>
   <div class="side" id="notes" hidden>
     <h2>추천 근거를<br>확인하는 순서</h2>
     <div class="steps"><span>01</span>목표 충족 여부</div>
@@ -155,11 +148,9 @@ for (const r of results) {
 get("delta").textContent = "두 목표의 최소 주입량 차이는 " + (results[1].dose - results[0].dose).toFixed(1) + " mg/L";
 get("reason").textContent = "처음 선택한 조건의 관측값 " + results[0].ntu + " NTU는 두 번째 목표 " + results[1].goal + " NTU를 초과합니다. 이 실험에서는 주입량과 목표 pH가 함께 바뀌었습니다.";
 let start = performance.now(), current = -1, fixed = false;
-let qrReady = false, showQr = true;
 function panel() {
   get("notes").hidden = !fixed;
-  get("scan").hidden = fixed || !qrReady || !showQr;
-  get("invite").hidden = fixed || (qrReady && showQr);
+  get("invite").hidden = fixed;
   get("meter").hidden = fixed;
   get("still").hidden = !fixed;
 }
@@ -174,14 +165,10 @@ function render() {
   if (n === 1 || n === 2) experiment(results[n-1]);
   document.querySelectorAll("#meter i").forEach((e,i) => e.classList.toggle("on",i === n));
 }
-if (get("qr").hasAttribute("src")) {
-  get("qr").decode().then(() => {qrReady = true;panel();}).catch(() => {qrReady = false;panel();});
-}
 document.addEventListener("keydown",e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === "KeyS") fixed = true;
   if (e.code === "KeyR") {fixed = false; start = performance.now();}
-  if (e.code === "KeyQ") showQr = !showQr;
   panel(); render();
 });
 panel(); render(); setInterval(render,200);

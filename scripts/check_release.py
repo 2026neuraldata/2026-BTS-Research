@@ -144,10 +144,10 @@ schedule_paths+=['docs/DEMO.md','docs/MONITOR.md','docs/FINAL_EVENT.md','deliver
 for path in schedule_paths+detail_paths:
  text=read(path)
  # Check for superseded assignments, allowing individual study and packing.
- for phrase in ['12/23 보고','12/27 G06','12/27 확정본','12/28 점검 전용','12/28 최종 점검','12/26 오전','12/27 17:00','12/26 08:30','12/28 14:30','12/28 17:30']:
+ for phrase in ['12/23 보고','12/27 G06','12/27 G07','12/27 확정본','12/28 점검 전용','12/28 최종 점검','12/26 오전','12/27 17:00','12/26 08:30','12/28 14:30','12/28 17:30']:
   if phrase in text:fail('obsolete preparation instruction: '+path+' '+phrase)
  for notice in re.findall(r'12/28[^.\n|]*',text):
-  if re.search(r'업무·점검 없음|전원 업무 없음|기기 시험 진행|리허설 실시|^12/28\s*P05\b',notice):
+  if re.search(r'업무·점검 없음|전원 업무 없음|기기 시험 진행|리허설 실시|^12/28\s*(?:P05|G06|G07)\b',notice):
    fail('obsolete 12/28 instruction: '+path)
  for phrase in ['meeting_1129.md','G03/C07','G03/C09','G02/G03','G03 확인 결과','G03 실행 범위 확인','11/29 제출할 실제 PDF','11/28–11/29']:
   if phrase in text:fail('obsolete schedule instruction: '+path+' : '+phrase)
