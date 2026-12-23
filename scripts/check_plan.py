@@ -63,10 +63,19 @@ freeze=cfg['dates']['materials_freeze']
 event_day=cfg['dates']['presentation']
 if (freeze,event_day)!=('12/26','12/29'):
     errors.append('Check materials freeze and event dates')
-expected_windows={'P06':('12/24','12/25'),'P05':('12/26','12/27'),
+expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17','12/20'),
+                  'P06':('12/24','12/25'),'P05':('12/26','12/27'),
                   'P06-1':('12/28','12/28'),'P07':(event_day,event_day)}
 expected_windows.update({k:('12/23','12/23') for k in ('E05','C09','P04')})
 expected_windows.update({k:(freeze,freeze) for k in ('C10','G06')})
+for task in ('P02','P03','G05'):
+    window=cfg['dates']['non_working_period_exceptions'].get(task,{})
+    if (window.get('start'),window.get('end'))!=expected_windows[task]:
+        errors.append(task+': inconsistent exam exception')
+if cfg['dates']['poster_final']!=by_id['P03']['due'] or cfg['dates']['poster_display']!=by_id['P03']['due']:
+    errors.append('P03: exhibition version and task end must agree')
+if cfg['dates']['poster_submission']!='12/13' or event['g05_confirmed_on']!='12/23':
+    errors.append('Keep the organizer deadline and the report confirmation separate')
 for task,(first,last) in expected_windows.items():
     row=by_id.get(task,{})
     if (row.get('start'),row.get('due'))!=(first,last):
@@ -98,7 +107,12 @@ for task in ('P05','P06-1'):
         errors.append(task+': all four named owners required')
     if not row.get('deliverables','').startswith('없음'):
         errors.append(task+': individual task requires no submission')
-for task in ('P04','P06'):
+for task in ('P02','P03','G05'):
+    dates_logged={m['date'] for m in milestones if m['title'].startswith(task+' ')}
+    if not set(expected_windows[task]).issubset(dates_logged):errors.append(task+': missing task milestone')
+if by_id.get('P05',{}).get('deliverables')!='없음' or any('P05' in t['dependencies'].split(';') for t in tasks):
+    errors.append('P05 must remain independent, with no handoff or deliverable')
+for task in ('P02','P03','G05','P04','P06'):
     if by_id.get(task,{}).get('owner')!='김선우':errors.append(task+': sole owner must be 김선우')
 for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P06'),('P06','P04'),('P06-1','P06'),('P07','P06'),('P07','P06-1'),('P07','G06')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')

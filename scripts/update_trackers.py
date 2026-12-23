@@ -17,7 +17,9 @@ def period(t):
 exceptions=dates.get('non_working_period_exceptions',{})
 pauses=', '.join(period(x)+' '+x['reason'] for x in dates['non_working_periods'])
 if exceptions:
- pauses += '. 예외 업무는 ' + ', '.join(f"{task_id} {period(window)}" for task_id,window in sorted(exceptions.items())) + '임'
+ pauses += '. 휴식 기간과 겹치는 업무는 ' + ', '.join(
+  f"{task_id} {period(window)}" for task_id,window in sorted(
+   exceptions.items(),key=lambda item:tuple(map(int,item[1]['start'].split('/'))))) + '임'
 def write_view(path, content):
  if '--check' in sys.argv:
   if not path.exists() or path.read_bytes()!=content.encode('utf-8'): raise SystemExit('OUTDATED: '+str(path))
@@ -99,7 +101,8 @@ def event_summary(directory):
  qr_status = '수령' if qr['received'] else qr['expected_date']+' 수령 예상(미확정)'
  confirmation = ' · '+event['g05_confirmed_on']+' 완료 확인' if report['status']=='done' else ' · '+labels[report['status']]
  return [
-  f"- {ref('G05','최종결과보고서',guide)} · {report['owner']}{confirmation} · 공식 마감 {report['due']} · 기업 활용확인서 별도.",
+  f"- {entry('P02')} → {entry('P03')} · 공식 PPT 제출 기한 {dates['poster_submission']} · [{dates['poster_display']} 전시본]({poster}/).",
+  f"- **{period(report)}** {ref('G05','최종결과보고서',guide)} · {report['owner']} · 공식 마감 {report['due']}{confirmation} · 기업 활용확인서 별도.",
   f"- **{energy['due']} 마감** · {ref('E05','INCOPA 2023 산정 기준 개정·검산·인계',revision)} · {energy['owner']} · {labels[energy['status']]}.",
   f"- {ref('C09','시연 서버·웹 기능·QR 준비',preparation)} · {prep['due']} {prep['owner']} {labels[prep['status']]}. 최종 주소 {url_status}, QR 원본 {qr_status}. 실기기 검증은 별도임.",
   f"- {entry('P04')} · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안]({display})을 구성함.",
@@ -109,7 +112,6 @@ def event_summary(directory):
   f"- {entry('P06-1')} · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.",
   f"- {review['start']}–{review['end']} 서면평가 {event['written_points']}점 · {dates['presentation']} 현장평가 {event['onsite_points']}점.",
   f"- {entry('P07')} · {event['venue']} {event['booth']}번 부스 · 심사 {event['judging_group']}조 · 발표 {event['presentation_minutes']}분 · 질의응답 {event['qa_minutes']}분 · [공식 등록·심사 시각]({guide}).",
-  f"- 포스터 제작 기한 {dates['poster_final']} · 공식 제출 기한 {dates['poster_submission']} · [{dates['poster_display']} 전시본]({poster}/).",
  ]
 text=[
  '# 연구 진행 현황','',
@@ -129,7 +131,7 @@ owners=[name for name in dict.fromkeys(['김선우','임수현','이건희','허
 def anchor(name):return name.replace(' ','-')
 navigation=[' · '.join(f'[{name}](#{anchor(name)})' for name in owners),'',
            '표에서 **작업 ID**를 누르면 해당 작업의 실행 순서, 제출물, 완료 기준을 확인할 수 있음.','']
-team=['# 담당별 작업과 제출물','',*navigation,*event_summary('docs'),'',f'- {year}년 월/일 기준임. 개인별 작업 시각을 지정하지 않음.','- 휴식 기간 · '+link_mentions(pauses,'docs')+'.',"- **공통 제출 규칙:** 제출물이 있는 경우 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함. [P05](tasks/P05.md) 개인 학습과 [P06-1](tasks/P06-1.md) 지참물 점검은 제출·공유·완료 보고가 없음.","- **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.","- **진행 관리 규칙:** 김선우가 제출물의 형식 준수 여부와 연구 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.","- **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.","- **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.",f"- **{as_of} 상태 기준:** {summary}. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 회의 및 독립 업무는 예정대로 진행하고 미완료는 기록함.","- **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.","","**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.","",legend,'']
+team=['# 담당별 작업과 제출물','',*navigation,*event_summary('docs'),'',f'- {year}년 월/일 기준임. 개인별 작업 시각을 지정하지 않음.','- 휴식 기간 · '+link_mentions(pauses,'docs')+'.',"- **공통 제출 규칙:** 제출물이 있는 경우 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함. [P05](tasks/P05.md) 개인 학습과 [P06-1](tasks/P06-1.md) 지참물 점검은 제출·공유·완료 보고가 없음.","- **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.","- **진행 관리 규칙:** 김선우가 제출 대상 업무의 산출물과 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.","- **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.","- **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.",f"- **{as_of} 상태 기준:** {summary}. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 개인 학습에 대한 확인 기록은 수집하지 않음.","- **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.","","**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.","",legend,'']
 for name in owners:
  team += ['## '+name,'',team_table(by_owner[name]),'']
 write_view(R/team_path,'\n'.join(team))

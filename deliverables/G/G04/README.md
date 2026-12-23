@@ -20,4 +20,4 @@
 
 [Drive 회의 원본 폴더](https://drive.google.com/drive/folders/1_MKO4Ji-_ENduVkXU7OTBHRJTwe8KGAn)
 
-회의 폴더에서 별도 results_v1.zip 또는 최종 표·그림의 개별 채택을 확정한 목록은 확인되지 않음. P02 초안과 P03 최종본은 각 업무에서 별도로 관리함.
+회의 폴더에서 별도 results_v1.zip 또는 최종 표·그림의 개별 채택을 확정한 목록은 확인되지 않음. [P02 전체 초안](../../../docs/tasks/P02.md)은 12/11, [P03 제작·원본 보존](../../../docs/tasks/P03.md)은 12/12–12/17로 구분함.

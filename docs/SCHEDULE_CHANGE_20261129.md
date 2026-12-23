@@ -1,12 +1,14 @@
 # 11/29 일정 변경 기록
 
 > **이전 일정 기록**　아래 C07은 현재 C09(시연 준비), C08은 현재 C07(시설 지도)임. 최종 접속 확인은 [12/26 G06](DEMO.md)을 따름. [현재 번호](../deliverables/C/) · [최신 일정](ROADMAP.md)
+>
+> 12/23 정정한 기간은 [P02](tasks/P02.md) 12/11, [P03](tasks/P03.md) 12/12–12/17, [G05](tasks/G05.md) 12/17–12/20임.
 
 - 기준 commit: `f89e3bb5962a850eb08c36350e0a8dc05f45f24e`. 사용자 최종 수정지침서 적용.
 - 취소 사유: 개별 일정 및 시험 준비 부담. G03 실제 회의·검증 완료 아님.
 - D03 11/27–11/30, E03·L04 11/28–11/30, C04 11/27–11/30. D04·L05 11/30 유지, C03 11/28 마감·예정 상태 유지. 새로운 제출 증빙 없음.
 - G03 dependencies: G02; C05: L05;L04;C03; C06: C04;E03; E04: C04; L06: C03;L04;L05;C05. G04·P03의 기존 결과 취합 연결 유지.
-- 현행 [일정](ROADMAP.md) · [업무표](TEAM_TASKS.md) · [최종 지침서](SCHEDULE_CHANGE_GUIDE_20261129.pdf).
+- 현행 [일정](ROADMAP.md) · [업무표](TEAM_TASKS.md) · [일정 정정본](SCHEDULE_CHANGE_GUIDE_20261129.pdf) · [변경 전 지침서](https://github.com/2026neuraldata/2026-BTS-Research/blob/0e452f505e3de9cca9382e6742c5502840675a11/docs/SCHEDULE_CHANGE_GUIDE_20261129.pdf).
 
 ## G04 이관 안건
 

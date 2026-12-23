@@ -1,15 +1,17 @@
 # 카본로직 · 전시 포스터 및 검산 기록
 
-**발표 준비 기준은 12/17 수정 후 PNG임.** 연구주제는 ‘하수처리 응집 공정 최적화를 위한 LLM 프레임워크’임. [최종보고서 및 현장 심사 안내](../../../docs/FINAL_EVENT.md)에서 심사표의 연구주제 표기와 제출 일정을 확인함.
+**발표 기준은 12/17 수정 후 PNG임.** 연구주제는 ‘하수처리 응집 공정 최적화를 위한 LLM 프레임워크’임. [최종보고서 및 현장 심사 안내](../../../docs/FINAL_EVENT.md)에서 심사표의 연구주제 표기와 제출 일정을 확인함.
+
+김선우가 [P02 전체 초안](../../../docs/tasks/P02.md)을 12/11에 완성하고 [P03 제작 및 원본 보존](../../../docs/tasks/P03.md)을 12/12–12/17에 진행함.
 
 | 버전 | 자료 | 용도 |
 |---|---|---|
 | 12/17 전시본 | [수정 후 PNG](https://drive.google.com/file/d/1Th_X7jcbe8Hl5F8BIXbONs9zXRe9tvcB/view?usp=drivesdk) · [수정 전 PNG](https://drive.google.com/file/d/1hadmfGLvpZQbdL2a_Div0d30MfFlrCVp/view?usp=drivesdk) | 수정 후 이미지를 발표 대본·질의응답·전시 대조에 사용함. 2,693 × 7,059 px |
 | 12/12 폴더 | [semi final](https://drive.google.com/drive/folders/1_uTTA2-hFX_3v9uv0H_Pyk5w2wRg5kpm) | PPTX·PDF와 이미지 묶음. A–J 각각에 배치용과 원본 이미지가 있고 로고 2종을 포함함 |
-| 12/11 v2 | [편집본](poster_final.pptx) · [PDF](poster_final.pdf) | P02·P03 제작 완료 당시 자료. C04의 그림 I 산정 근거를 재현할 때 사용함 |
+| 12/11 v2 | [편집본](poster_final.pptx) · [PDF](poster_final.pdf) | P02 통합본으로 P03의 입력 자료임. C04의 그림 I 산정 근거를 재현할 때 사용함 |
 
 - [수정 요청 5건](https://drive.google.com/drive/folders/1yamsMwZnYksZ1LiFZnG7ak-pjkLVuaiL)은 A·B 제목 크기, A–J 제목 색상(`#B3001B` 요청), 번호와 제목 간격, 흐름도 상자 높이, 논의 구역 신설과 결론 정렬에 관한 내용임. 수정본에서 A·B 제목이 도식 밖으로 이동하고 ‘논의 (Discussions)’ 구역이 추가됨. 편집 파일의 정확한 글자 크기와 간격은 PNG만으로 확정할 수 없음.
-- 12/10은 제작 내부 마감, 12/13 24:00은 주최 측 PPT 제출 기한임. 제출 양식은 도표·그래프 등 이미지의 별도 제출을 안내함. 292 mm × 160 mm는 사진 영역임. 전체 인쇄 규격·접수·실물 출력은 미확인임.
+- 주최 측 PPT 제출 기한은 12/13 24:00임. 12/17은 전시본 확인을 포함한 P03 종료일임. 제출 양식은 도표·그래프 등 이미지의 별도 제출을 안내함. 292 mm × 160 mm는 사진 영역임. 전체 인쇄 규격·접수·실물 출력은 미확인임.
 - 12/17 폴더에는 해당 전시 디자인의 편집 원본이나 PDF가 없음. 12/11과 12/12 자료는 제작 이력으로 보존함. Drive 파일은 기존 권한으로 열람함.
 - 전시본 SHA-256은 `584af8173268948e6f6349d60f99460e994b7af52e0b47f3ad8cfe6aac322324`임.
 
