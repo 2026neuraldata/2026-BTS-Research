@@ -23,11 +23,18 @@ def write_view(path, content):
   path.write_bytes(content.encode('utf-8'))
 colors={'H':'⚪','D':'🔵','E':'🟢','L':'🟣','C':'🟠','G':'🔴','P':'🟡'}
 labels={'cancelled':'취소','planned':'미착수','in_progress':'진행 중','done':'완료','blocked':'진행 불가','conditional':'조건부','deferred':'보류','artifact_present':'산출물 확인','reported':'구현 보고','review':'검토 중'}
-def badge(id):return colors[id[0]]+' **'+id+'**'
+def detail_path(task_id,directory='.'):
+ return relpath(f'{detail_dir}/{task_id}.md',directory)
+task_ids={t['id'] for t in tasks}
+def link_mentions(plain_text,directory='.'):
+ def link(match):
+  task_id=match[0]
+  return f'[{task_id}]({detail_path(task_id,directory)})' if task_id in task_ids else task_id
+ return re.sub(r'(?<![A-Za-z0-9_])[A-Z][0-9]+(?![A-Za-z0-9_])',link,plain_text)
+def badge(task_id,directory='.'):
+ return f"{colors[task_id[0]]} [**{task_id}**]({detail_path(task_id,directory)})"
 def deps(t):
- def link(x):
-  return badge(x) if x.startswith('H') else f"{colors[x[0]]} [**{x}**]({x}.md)"
- return ', '.join(link(x) for x in t['dependencies'].split(';') if x) or '없음'
+ return ', '.join(badge(x,detail_dir) for x in t['dependencies'].split(';') if x) or '없음'
 def detail_links(value):
  # The source ledger's relative Markdown links are based in docs/.
  def rebase(match):
@@ -50,7 +57,7 @@ def period(t):
 def key(t):return tuple(map(int,t['due'].split('/')))+(hours.get(t['id'],[''])[0],t['id'])
 def table(items):
  rows=['| 작업 ID | 해야 할 일 | 담당 | 기간 | 상태 |','|---|---|---|---|---|']
- for t in sorted(items,key=key):rows.append('| '+' | '.join([badge(t['id']),t['title'],t['owner'].replace(';','·'),period(t),labels[t['status']]])+' |')
+ for t in sorted(items,key=key):rows.append('| '+' | '.join([badge(t['id']),link_mentions(t['title']),t['owner'].replace(';','·'),period(t),labels[t['status']]])+' |')
  return '\n'.join(rows)
 def team_table(items):
  from html import escape
@@ -59,7 +66,7 @@ def team_table(items):
  rows=['<table width="880">','<thead><tr>'+''.join(f'<th width="{w}">{h}</th>' for w,h in zip(widths,headers))+'</tr></thead>','<tbody>']
  for t in sorted(items,key=key):
   task_id=t['id']
-  href=escape(relpath(f'{detail_dir}/{task_id}.md','docs'))
+  href=escape(detail_path(task_id,'docs'))
   link=f'{colors[task_id[0]]} <a href="{href}"><strong>{task_id}</strong></a>'
   cells=[link,escape(t['title']),escape(t['owner'].replace(';','·')),escape(period(t)),escape(labels[t['status']])]
   rows.append('<tr>'+''.join(f'<td width="{w}">{v}</td>' for w,v in zip(widths,cells))+'</tr>')
@@ -67,6 +74,7 @@ def team_table(items):
  return '\n'.join(rows)
 legend='🔵 D 데이터 · 🟢 E 에너지·탄소 · 🟣 L LLM 평가 · 🟠 C 앱 개발 · 🔴 G 전체 조율 · 🟡 P 포스터·발표 · ⚪ H 기존 성과'
 active=[t for t in tasks if not t['id'].startswith('H')]
+history=[t for t in tasks if t['id'].startswith('H')]
 counts=collections.Counter(t['status'] for t in active)
 summary=' · '.join(labels[k]+' '+str(v)+'개' for k,v in sorted(counts.items()) if v)
 statusline='- 현재: '+summary+' (기존 성과 제외). 실행 승인 조건은 평가 규격 및 업무별 완료 기준 참조.'
@@ -74,6 +82,12 @@ event = cfg['final_event']
 report = next(t for t in active if t['id'] == 'G05')
 review = dates['written_review']
 def event_summary(directory):
+ # In the progress summary, let the ID open the task and the title open the resource.
+ def ref(task_id,title=None,resource=None):
+  if directory=='.':
+   link=link_mentions(task_id)
+   return f'{link} [{title}]({resource})' if title else link
+  return f'[{task_id} {title}]({resource})' if title else task_id
  guide = relpath(event['guide_path'], directory)
  poster = relpath('deliverables/P/P03', directory)
  demo = relpath(cfg['demo']['guide_path'],directory)
@@ -92,19 +106,28 @@ def event_summary(directory):
  qr_status = '수령' if qr['received'] else qr['expected_date']+' 수령 예상(미확정)'
  confirmation = ' · '+event['g05_confirmed_on']+' 완료 확인' if report['status']=='done' else ' · '+labels[report['status']]
  return [
-  f"- [G05 최종결과보고서]({guide}) · {report['owner']}{confirmation} · 공식 마감 {report['due']} {event['report_deadline_time']} · 기업 활용확인서 별도.",
-  f"- **{energy['due']} 마감** · [E05 INCOPA 2023 산정 기준 개정·검산·인계]({revision}) · {energy['owner']} · {labels[energy['status']]}.",
-  f"- [C09 시연 서버·웹 기능·QR 준비]({preparation}) · {prep['due']} {prep['owner']} {labels[prep['status']]} 보고. 최종 웹사이트 주소 {url_status}, QR 원본 {qr_status}.",
-  f"- **{app['due']} {hours['C10'][0]}–{hours['C10'][1]}** [C10 허재영 앱 반영·김선우 검수·배포]({app_notes}/). 오후 P04 대본·P05 문답 작성.",
+  f"- {ref('G05','최종결과보고서',guide)} · {report['owner']}{confirmation} · 공식 마감 {report['due']} {event['report_deadline_time']} · 기업 활용확인서 별도.",
+  f"- **{energy['due']} 마감** · {ref('E05','INCOPA 2023 산정 기준 개정·검산·인계',revision)} · {energy['owner']} · {labels[energy['status']]}.",
+  f"- {ref('C09','시연 서버·웹 기능·QR 준비',preparation)} · {prep['due']} {prep['owner']} {labels[prep['status']]} 보고. 최종 웹사이트 주소 {url_status}, QR 원본 {qr_status}.",
+  f"- **{app['due']} {hours['C10'][0]}–{hours['C10'][1]}** {ref('C10','허재영 앱 반영·김선우 검수·배포',app_notes+'/')}. 오후 {ref('P04')} 대본·{ref('P05')} 문답 작성.",
   f"- [67번 부스 전시]({display}) · 노트북 1대에서 LLM 시연. HDMI 연결 모니터는 관람 중 30초 반복, 심사 중 결과 비교표 고정. QR은 검증한 경로만 사용함.",
-  f"- **{freeze} {hours['G06'][1]}까지** [G06 사전 시험·오류 조치 및 자료 확정]({demo}). 모니터 화면·백업 영상·인쇄 QR·보고서·대본·문답 확정 기한.",
-  f"- **{audit} P06 점검 전용** · {hours['P06'][0]}부터 허재영 기기 확인, {event['p06_team_start']}부터 전원 발표 시간 확인. 수정·재배포·자료 제작 금지.",
+  f"- **{freeze} {hours['G06'][1]}까지** {ref('G06','사전 시험·오류 조치 및 자료 확정',demo)}. 모니터 화면·백업 영상·인쇄 QR·보고서·대본·문답 확정 기한.",
+  f"- **{audit} {ref('P06')} 점검 전용** · {hours['P06'][0]}부터 허재영 기기 확인, {event['p06_team_start']}부터 전원 발표 시간 확인. 수정·재배포·자료 제작 금지.",
   f"- {review['start']}–{review['end']} 서면평가 {event['written_points']}점 · {dates['presentation']} 현장평가 {event['onsite_points']}점.",
   f"- **{dates['presentation']} {event['judging_time']}** {event['venue']} · 심사 {event['judging_group']}조 · {event['booth']}번 부스 · 발표 {event['presentation_minutes']}분 · 질의응답 {event['qa_minutes']}분.",
   f"- {event['team']} 참석자 등록 {event['registration']['start']}–{event['registration']['end']} · 팀장 참석 필수, 팀원 전원 참석 권장.",
   f"- 포스터 제작 기한 {dates['poster_final']} · 공식 제출 기한 {dates['poster_submission']} · [{dates['poster_display']} 전시본]({poster}/).",
  ]
-text=['# 연구 진행 현황','',f'- 기준일: {as_of}. 연도: {year}.',statusline,*event_summary('.'),'- 업무 배정 제외: '+pauses+'.','',legend,'','## 전체 실행 업무','','완료는 해당 업무의 완료 기준 충족을 뜻하며 후속 실행 승인과 별개임. 조건부 업무의 상세 조건은 업무 원장 참조.','',table(active),'','## 기존 성과','',table([t for t in tasks if t['id'].startswith('H')]),'','[담당별 상세 작업](docs/TEAM_TASKS.md) · [전체 일정](docs/ROADMAP.md) · [LLM 평가 설계](docs/EVALUATION_PROTOCOL.md)']
+text=[
+ '# 연구 진행 현황','',
+ '[전체 실행 업무](#전체-실행-업무) · [기존 성과](#기존-성과) · [담당별 작업과 제출물](docs/TEAM_TASKS.md)','',
+ '표에서 **작업 ID**를 누르면 해당 작업의 상세 페이지가 열림.','',
+ f'- 기준일: {as_of}. 연도: {year}.',statusline,*event_summary('.'),'- 업무 배정 제외: '+link_mentions(pauses)+'.','',legend,'',
+ '## 전체 실행 업무','',
+ '완료는 해당 업무의 완료 기준 충족을 뜻하며 후속 실행 승인과 별개임. 조건부 업무의 상세 조건은 업무 원장 참조.','',
+ table(active),'','## 기존 성과','',table(history),'',
+ '[담당별 상세 작업](docs/TEAM_TASKS.md) · [전체 일정](docs/ROADMAP.md) · [LLM 평가 설계](docs/EVALUATION_PROTOCOL.md)'
+]
 write_view(R/'PROGRESS.md','\n'.join(text)+'\n')
 by_owner=collections.defaultdict(list)
 for t in active:
@@ -119,22 +142,37 @@ for name in owners:
 write_view(R/team_path,'\n'.join(team))
 
 index=relpath(team_path,detail_dir)
-for t in sorted(active,key=key):
+progress=relpath('PROGRESS.md',detail_dir)
+for t in sorted(tasks,key=key):
  task_id=t['id']
- back=[f'[{name} 작업표]({index}#{anchor(name)})' for name in t['owner'].split(';')]
+ historical=task_id.startswith('H')
+ if historical:
+  back=[f'[연구 진행 현황 · 기존 성과]({progress}#기존-성과)',f'[전체 실행 업무]({progress}#전체-실행-업무)']
+ else:
+  back=[f'[{name} 작업표]({index}#{anchor(name)})' for name in t['owner'].split(';')]
+  back.extend([f'[담당별 작업과 제출물]({index})',f'[연구 진행 현황]({progress}#전체-실행-업무)'])
  detail=[
   f"# {colors[task_id[0]]} {task_id} · {t['title']}",'',
-  '← '+' · '.join(back+[f'[담당별 작업과 제출물]({index})']),'',
-  '| 담당 | 기간 | 상태 |','|---|---|---|',
+  '← '+' · '.join(back),'',
+  '| 담당 | 기록 기간 | 당시 상태 |' if historical else '| 담당 | 기간 | 상태 |','|---|---|---|',
   f"| {t['owner'].replace(';','·')} | {period(t)} | {labels[t['status']]} |",'',
-  f"- **목적** {detail_links(t['purpose'])}",
-  f"- **먼저 필요한 작업** {deps(t)}",
-  f"- **준비 자료** {detail_links(t['inputs'] or '관련 원문과 현황 보고서')}.",'',
-  '## 실행 순서','',
-  *[f'{i}. {detail_links(step)}.' for i,step in enumerate(t['steps'].split('|'),1)],'',
-  '## 제출물','',detail_links(t['deliverables'])+'.','',
-  '## 완료 기준','',detail_links(t['acceptance']).rstrip('.')+'.',''
  ]
+ if historical:
+  detail += [
+   f"> 기록 당시의 성과임. 이후 업무와 일정은 [현재 작업표]({index})에서 확인할 수 있음.",'',
+   '## 산출물','',detail_links(t['deliverables']),'',
+   '## 당시 확인 내용','',link_mentions(t['acceptance'],detail_dir).rstrip('.')+'.',''
+  ]
+ else:
+  detail += [
+   f"- **목적** {detail_links(t['purpose'])}",
+   f"- **먼저 필요한 작업** {deps(t)}",
+   f"- **준비 자료** {detail_links(t['inputs'] or '관련 원문과 현황 보고서')}.",'',
+   '## 실행 순서','',
+   *[f'{i}. {detail_links(step)}.' for i,step in enumerate(t['steps'].split('|'),1)],'',
+   '## 제출물','',detail_links(t['deliverables'])+'.','',
+   '## 완료 기준','',detail_links(t['acceptance']).rstrip('.')+'.',''
+  ]
  write_view(R/detail_dir/f'{task_id}.md','\n'.join(detail))
-print(f'Task rows: {len(tasks)}; detail pages: {len(active)}')
+print(f'Task detail pages: {len(active)} active, {len(history)} historical')
 

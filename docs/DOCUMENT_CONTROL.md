@@ -16,8 +16,9 @@
 | 변경 이력 | [과거 기록 목록](HISTORY_INDEX.md); 날짜별 manifest는 해당 배포 당시 증빙 |
 
 - 설정의 `completion_report_dates`는 실제 착수일을 알 수 없는 완료 보고의 확인일임. 해당 행은 원장의 시작일과 종료일에 같은 확인일을 넣고 업무표에 보고일로 표시함. 신규 업무는 휴식 기간에 배정하지 않음.
-- [담당별 작업표](TEAM_TASKS.md)에서 작업 ID를 누르면 해당 작업의 상세 페이지가 열림. 공동 담당자는 같은 페이지를 사용하며 상단에서 각 담당자의 표로 돌아갈 수 있음.
-- 업무 변경 시 원장과 `config.yaml`의 기준일을 갱신한 뒤 `python scripts/update_trackers.py`로 두 업무표와 `docs/tasks/<작업 ID>.md`를 함께 생성함. 기존 성과(H)는 진행 현황에만 표시함. `python scripts/update_trackers.py --check`로 누락과 불일치를 점검함.
+- [연구 진행 현황](../PROGRESS.md)과 [담당별 작업표](TEAM_TASKS.md)에서 같은 작업 ID를 누르면 동일한 상세 페이지가 열림. 상단 링크로 진행 현황과 담당자별 표에 돌아갈 수 있음.
+- [기존 성과](../PROGRESS.md#기존-성과)의 H 작업은 당시 산출물과 확인 내용을 별도 페이지에 표시함. 실행 업무 집계에서는 제외함.
+- 업무 변경 시 원장과 `config.yaml`의 기준일을 갱신한 뒤 `python scripts/update_trackers.py`로 두 업무표와 `docs/tasks/<작업 ID>.md`를 함께 생성함. `python scripts/update_trackers.py --check`로 누락과 불일치를 점검함.
 - `python scripts/check_plan.py` 및 `python scripts/check_release.py`를 저장소 루트에서 실행. 후자는 저장소 내부 링크/생성 문서/비공개 파일명·알려진 충돌 패턴·기준 데이터 해시를 점검함. 외부 접속 및 실제 API는 별도 검증함. `--release`는 이번 배포 변경 해시 검증에만 사용하며 이후 정상 변경에는 사용하지 않음. 자동 검사로 모든 의미상 모순이나 실제 접근통제를 보증하지 않음.
 - 기존 P03 그림 묶음 두 개는 커밋 `d3bf137`의 경로와 SHA-256이 모두 일치할 때만 정적 검사를 통과함. 각 32개 PDF·CSV 항목으로 구성된 기존 공개본임. 내용 변경·경로 변경·새 ZIP은 차단함.
 - 12/27 G06에서 `python scripts/check_demo.py --html`로 D02와 E05 참고값을 확인하고 오프라인 예시와 모니터 화면을 생성함. 승인 QR을 포함할 때만 `--monitor-qr`을 추가함. 원본 통화·전사본과 QR 포함 파일은 팀 내부에만 보관함. [C09](../deliverables/C/C09/)은 담당자 완료 보고로 관리함. G06에서 실기기 시험 근거와 배포 버전을 확정함. 12/28 P06은 확정본을 그대로 점검하고 팀 내부 점검표에 결과만 기록함. [운영안](DEMO.md) 참조.

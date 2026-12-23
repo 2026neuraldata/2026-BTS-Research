@@ -59,8 +59,16 @@ expected=Counter((t['id'],f"{detail_dir}/{t['id']}.md") for t in tasks
 links=re.findall(r'<a href="([^"]+)"><strong>([^<]+)</strong></a>',read('docs/TEAM_TASKS.md'))
 actual=Counter((label,posixpath.normpath(posixpath.join('docs',href))) for href,label in links)
 if actual!=expected:fail('task ID links do not match the assignment ledger')
+# The two progress tables cover every ID once, including the historical records.
+progress_expected=Counter((t['id'],f"{detail_dir}/{t['id']}.md") for t in tasks)
+progress_links=re.findall(r'^\| [^|]*?\[\*\*([A-Z][0-9]+)\*\*\]\(([^)]+)\) \|',read('PROGRESS.md'),re.M)
+if Counter(progress_links)!=progress_expected:fail('progress ID links do not match the task ledger')
 detail_paths=sorted(path for path in files if posixpath.dirname(path)==detail_dir and path.endswith('.md'))
-if set(detail_paths)!={path for _,path in expected}:fail('missing, untracked or obsolete task detail page')
+if set(detail_paths)!={path for _,path in progress_expected}:fail('missing, untracked or obsolete task detail page')
+for task_id,path in progress_expected:
+ section='기존-성과' if task_id.startswith('H') else '전체-실행-업무'
+ backlink=posixpath.relpath('PROGRESS.md',detail_dir)+'#'+section
+ if path in files and f']({backlink})' not in read(path):fail('missing progress link: '+path)
 # Current instructions: targeted regressions, not an exhaustive semantic proof.
 checks={
  'management/tasks.csv':['단체방에는 완료 안내만','팀장 통제 경로로 제출','팀장 전용'],
