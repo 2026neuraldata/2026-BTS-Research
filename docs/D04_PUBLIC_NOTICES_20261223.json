@@ -1,0 +1,9 @@
+{
+  "base_commit": "09604547689a4df5138f5813f1640f4dc60af72c",
+  "change": "C08 → C07 지도 업무 링크와 번호 안내만 변경함.",
+  "files": {
+    "C08_runtime_geocoding.md": "d0908ac7e40352669cdcec36b3f9271840a2d1e1f7a1c72636ce1560ea2841db",
+    "README.md": "b63d6e7e5ee564247cccc2c3792ad707a494d7e284f79533f35fba25d8c74d05",
+    "regional_prediction_notes.md": "98a313b87487ade19825400fb293c16943ea23ee70e55a514bb637c26d4789f3"
+  }
+}

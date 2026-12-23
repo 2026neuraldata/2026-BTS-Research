@@ -102,7 +102,7 @@ elif g04_m[0]['date']!=g04.get('due') or not g04_m[0]['title'].startswith(g04.ge
 schedule_paths=['README.md','PROGRESS.md','docs/TEAM_TASKS.md','docs/ROADMAP.md','docs/DECISIONS.md','docs/EVALUATION_PROTOCOL.md','docs/EVALUATION_ACCESS_CONTROL.md','docs/PDF_EVIDENCE_SPEC.md','docs/DOCUMENT_CONTROL.md','docs/POSTER_PLAN.md','deliverables/C/C01/README.md']
 for path in schedule_paths:
  text=read(path)
- for phrase in ['meeting_1129.md','G03/C07','G02/G03','G03 확인 결과','G03 실행 범위 확인','11/29 제출할 실제 PDF','11/28–11/29']:
+ for phrase in ['meeting_1129.md','G03/C07','G03/C09','G02/G03','G03 확인 결과','G03 실행 범위 확인','11/29 제출할 실제 PDF','11/28–11/29']:
   if phrase in text:fail('obsolete schedule instruction: '+path+' : '+phrase)
  for line in text.splitlines():
   # Explicit cancellation/transfer notices are allowed; affirmative meeting instructions are not.

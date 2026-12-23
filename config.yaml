@@ -22,11 +22,11 @@
     "pause_start": "12/7",
     "pause_end": "12/18",
     "presentation": "12/29",
-    "completion_report_dates": {"C07": "12/23"},
+    "completion_report_dates": {"C09": "12/23"},
     "non_working_period_exceptions": {
       "P02": {"start": "12/8", "end": "12/8"},
       "P03": {"start": "12/10", "end": "12/10"},
-      "C09": {"start": "12/7", "end": "12/9"}
+      "C08": {"start": "12/7", "end": "12/9"}
     },
     "non_working_periods": [
       {
@@ -35,8 +35,8 @@
         "reason": "기말고사"
       },
       {
-        "start": "12/23",
-        "end": "12/27",
+        "start": "12/24",
+        "end": "12/25",
         "reason": "크리스마스 휴식"
       }
     ]
@@ -58,7 +58,6 @@
     "onsite_rubric": {"purpose": 5, "field_relevance": 10, "completion_and_use": 15},
     "p06_team_start": "17:30",
     "task_hours": {
-      "E05": ["08:30", "10:30"],
       "C10": ["10:30", "14:30"],
       "P04": ["10:30", "12:00"],
       "P05": ["12:30", "14:00"],
@@ -205,7 +204,11 @@
     "audience_self_service": true,
     "guide_path": "docs/DEMO.md",
     "checklist": "templates/demo_check.csv",
-    "preparation_record": "deliverables/C/C07/README.md",
+    "preparation_record": "deliverables/C/C09/README.md",
+    "handoff": {
+      "website_url": {"planned_date": "12/24", "received": false},
+      "qr_original": {"expected_date": "12/24", "received": false}
+    },
     "verification_task": "P06",
     "public_url_verified": false,
     "pc_verified": false,

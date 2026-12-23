@@ -12,7 +12,12 @@ def verify():
     repo = Path(__file__).resolve().parents[1]
     root = repo / "deliverables/D/D04"
     snapshot = load_manifest(repo / "docs/D04_PUBLIC_SNAPSHOT_20261206.json")
-    files = snapshot["files"]
+    # The original inventory and all data digests stay fixed. Only the three
+    # existing public notices received the updated map link on 12/23.
+    links = load_manifest(repo / "docs/D04_PUBLIC_NOTICES_20261223.json")["files"]
+    if set(links) != PUBLIC_NOTICES or not PUBLIC_NOTICES <= set(snapshot["files"]):
+        raise ValueError("unexpected D04 notice changes")
+    files = {**snapshot["files"], **links}
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*")
               if p.is_symlink() or not p.is_dir()}
     if actual != set(files):

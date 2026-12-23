@@ -81,7 +81,7 @@ Sketch drawn to rough scale (1 line ≈ 5 cm of height; 57 characters ≈ 95 cm 
 | Section | Owner | Reviewer | Why this owner |
 |---|---|---|---|
 | Title + one-line message / 1 | 김선우 | 김선우 | P02·P03 통합 |
-| 2 Pipeline / F3 | 김선우 | 김선우 | C06·C09 화면과 보고서 |
+| 2 Pipeline / F3 | 김선우 | 김선우 | C06·C08 화면과 보고서 |
 | 3–4 Jar test | 김선우 | 김선우 | D02·D03 원자료와 앱 비교 |
 | 5 LLM | 김선우 | 김선우 | L06 채점 기준 |
 | 6 Scenario | 김선우 | 김선우 | E04 단위·계수 검산 |
@@ -106,7 +106,7 @@ One-line message: **두 처리장의 실험 자료를 LLM에 연결해 약품 �
 
 **F1 · 신규 제작안.** 원수·목표 입력 → 실험표·문헌 조회 → pH·주입량 후보 비교 → 약품비·배출량 계산 → PDF 저장. 가로 5칸, 각 칸 2줄 이내로 구성함.
 
-- **F3a · 이미지 ①.** 12/06 포스터용 캡처 1-2의 추천 결과 카드 사용함. [C09](../deliverables/C/C09/README.md) 이전 화면임.
+- **F3a · 이미지 ①.** 12/06 포스터용 캡처 1-2의 추천 결과 카드 사용함. [C08](../deliverables/C/C08/README.md) 이전 화면임.
 - **F3b · 이미지 ②.** 동일 묶음의 [C06](../deliverables/C/C06/README.md) PDF 1쪽 추천 결과 발췌임. 언양 원수 입력 33 NTU, 30분 목표 ≤ 3 NTU, 시연 유량 10,000 m³/일 기준임. 60 → 40.2 mg/L 적용 가정 시 약품량 차이는 198 kg/일임. 12/09 연간 시나리오와 구분함.
 - Caption: *입력한 원수 조건에서 후보를 비교하고, 계산 근거를 보고서에 남김.*
 

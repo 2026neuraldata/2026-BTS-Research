@@ -59,7 +59,8 @@ if sum(event['onsite_rubric'].values())!=event['onsite_points']:
     errors.append('Onsite points do not sum to the published total')
 hours=event['task_hours']
 slots={}
-for task in ('E05','C10','P04','P05','P06'):
+# E05 has a calendar deadline only. The remaining event tasks have timed handoffs.
+for task in ('C10','P04','P05','P06'):
     try:
         row=by_id[task]
         start,end=(datetime.strptime(t,'%H:%M').time() for t in hours[task])
@@ -80,8 +81,16 @@ for task,(day,start,end) in slots.items():
         owners=set(by_id[task]['owner'].split(';'))
         others=set(by_id[other]['owner'].split(';'))
         if owners & others or '전원' in (owners | others):errors.append(f'{task}/{other}: overlapping owners')
-for task,dep in [('C10','E05'),('C10','C07'),('P06','C10'),('P06','C07'),('P06','P04'),('P06','P05'),('P07','P06')]:
+for task,dep in [('C10','E05'),('C10','C09'),('P06','C10'),('P06','C09'),('P06','P04'),('P06','P05'),('P07','P06')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
+development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
+if len(development)<10 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
+    errors.append('Development tasks must appear in C01–C10 order')
+for task,dep in [('C07','D04'),('C08','C07'),('C09','C08')]:
+    if dep not in by_id.get(task,{}).get('dependencies','').split(';'):
+        errors.append(f'{task}: missing dependency {dep}')
+if cfg['dates']['completion_report_dates'].get('C09')!=by_id.get('C09',{}).get('due'):
+    errors.append('The demo preparation report belongs to C09')
 demo=cfg['demo']
 checks=read_csv(demo['checklist'])
 if not checks or len({x['check_id'] for x in checks})!=len(checks):errors.append('Missing or duplicate demo check IDs')
@@ -90,10 +99,12 @@ for row in checks:
         errors.append('Incomplete demo test case: '+str(row.get('check_id')))
     if row['status']!='NOT_RUN' or any(row[k] for k in ('actual','evidence_ref','device_network')):
         errors.append('Use a private copy for real demo results')
-if demo.get('verification_task')!='P06' or any(row['task']=='C07' for row in checks):
+if demo['preparation_record']!='deliverables/C/C09/README.md':
+    errors.append('Wrong C09 preparation record')
+if demo.get('verification_task')!='P06' or any(row['task']=='C09' for row in checks):
     errors.append('Final device checks belong to P06')
-if by_id.get('C07',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():
-    errors.append('C07: missing preparation record')
+if by_id.get('C09',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():
+    errors.append('C09: missing preparation record')
 if by_id.get('P06',{}).get('status')=='done':
     for flag in ('public_url_verified','pc_verified','simultaneous_access_verified','backup_verified'):
         if demo.get(flag) is not True:errors.append(f'P06: missing {flag}')
