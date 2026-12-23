@@ -9,16 +9,16 @@
 - **12/23 마감** · [E05](tasks/E05.md) [INCOPA 2023 산정 기준 개정·검산·인계](../deliverables/E/E05/README.md) · 김선우 · 미착수.
 - [C09](tasks/C09.md) [시연 서버·웹 기능·QR 준비](../deliverables/C/C09/README.md) · 12/23 허재영 완료. 최종 주소 12/24 전달 예정, QR 원본 12/24 수령 예상(미확정). 실기기 검증은 별도임.
 - **12/23** [P04](tasks/P04.md) 발표구성·장비 점검 · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안](MONITOR.md)을 구성함.
-- **12/24–12/25** [P06](tasks/P06.md) 발표대본·장비 확정 · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.
-- **12/26** [C10](tasks/C10.md) [허재영 앱 반영·김선우 검수·승인본 배포](../deliverables/C/C10/) → [G06](tasks/G06.md) [노트북·모니터·QR·백업 시험과 자료 확정](DEMO.md). 이후 변경 없음.
-- **12/26–12/27** [P05](tasks/P05.md) 전원 연구 흐름 숙지 · 각자 AI에 [GitHub 링크](https://github.com/2026neuraldata/2026-BTS-Research)를 입력해 학습함. 제출·공유 없음.
-- **12/28** [P06-1](tasks/P06-1.md) 개인별 지참물 점검 · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.
+- **12/24–12/25** [P05](tasks/P05.md) 발표대본·장비 확정 · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.
+- **12/26** [C10](tasks/C10.md) [허재영 앱 반영·김선우 검수·승인본 배포](../deliverables/C/C10/) → [G06](tasks/G06.md) [노트북 시연·인쇄 QR·백업 시험과 모니터 전시 자료 확정](DEMO.md). 이후 변경 없음.
+- **12/26–12/28** [P06](tasks/P06.md) 전원 연구 흐름 숙지 · 각자 AI에 [GitHub 링크](https://github.com/2026neuraldata/2026-BTS-Research)를 입력해 학습함. 제출·공유 없음.
+- **12/28** [P07](tasks/P07.md) 개인별 지참물 점검 · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.
 - 12/21–12/23 서면평가 70점 · 12/29 현장평가 30점.
-- **12/29** [P07](tasks/P07.md) 최종 성과 발표회 · 울산대학교 체육관 67번 부스 · 심사 5조 · 발표 5분 · 질의응답 3분 · [공식 등록·심사 시각](FINAL_EVENT.md).
+- **12/29** [P08](tasks/P08.md) 최종 성과 발표회 · 울산대학교 체육관 67번 부스 · 심사 5조 · 발표 5분 · 질의응답 3분 · [공식 등록·심사 시각](FINAL_EVENT.md).
 
 - 2026년 월/일 기준임. 개인별 작업 시각을 지정하지 않음.
-- 휴식 기간 · 12/7–12/18 기말고사, 12/24–12/25 크리스마스 휴식. 휴식 기간과 겹치는 업무는 [C08](tasks/C08.md) 12/7–12/9, [P02](tasks/P02.md) 12/11, [P03](tasks/P03.md) 12/12–12/17, [G05](tasks/G05.md) 12/17–12/20, [P06](tasks/P06.md) 12/24–12/25임.
-- **공통 제출 규칙:** 제출물이 있는 경우 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함. [P05](tasks/P05.md) 개인 학습과 [P06-1](tasks/P06-1.md) 지참물 점검은 제출·공유·완료 보고가 없음.
+- 휴식 기간 · 12/7–12/18 기말고사, 12/24–12/25 크리스마스 휴식. 휴식 기간과 겹치는 업무는 [C08](tasks/C08.md) 12/7–12/9, [P02](tasks/P02.md) 12/11, [P03](tasks/P03.md) 12/12–12/17, [G05](tasks/G05.md) 12/17–12/20, [P05](tasks/P05.md) 12/24–12/25임.
+- **공통 제출 규칙:** 제출물이 있는 경우 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함. [전원](#전원) 업무인 [P06](tasks/P06.md) 개인 학습과 [P07](tasks/P07.md) 지참물 점검은 김선우·임수현·이건희·허재영이 각자 진행함. 두 업무 모두 제출·공유·완료 보고가 없음.
 - **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.
 - **진행 관리 규칙:** 김선우가 제출 대상 업무의 산출물과 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.
 - **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.
@@ -50,9 +50,7 @@
 <tr><td width="90">🔴 <a href="tasks/G05.md"><strong>G05</strong></a></td><td width="390">최종결과보고서 제출 마감 및 접수 확인</td><td width="180">김선우</td><td width="140">12/17–12/20</td><td width="80">완료</td></tr>
 <tr><td width="90">🟢 <a href="tasks/E05.md"><strong>E05</strong></a></td><td width="390">INCOPA 2023 LLM 업데이트 총괄 및 E 산정 기준 인계</td><td width="180">김선우</td><td width="140">12/23</td><td width="80">미착수</td></tr>
 <tr><td width="90">🟡 <a href="tasks/P04.md"><strong>P04</strong></a></td><td width="390">발표구성·장비 점검</td><td width="180">김선우</td><td width="140">12/23</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P06.md"><strong>P06</strong></a></td><td width="390">발표대본·장비 확정</td><td width="180">김선우</td><td width="140">12/24–12/25</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P05.md"><strong>P05</strong></a></td><td width="390">전원 연구 흐름 숙지</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/26–12/27</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P06-1.md"><strong>P06-1</strong></a></td><td width="390">개인별 지참물 점검</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/28</td><td width="80">미착수</td></tr>
+<tr><td width="90">🟡 <a href="tasks/P05.md"><strong>P05</strong></a></td><td width="390">발표대본·장비 확정</td><td width="180">김선우</td><td width="140">12/24–12/25</td><td width="80">미착수</td></tr>
 </tbody>
 </table>
 
@@ -65,8 +63,6 @@
 <tr><td width="90">🟢 <a href="tasks/E02.md"><strong>E02</strong></a></td><td width="390">에너지 계산에 넣을 값과 가정 정리</td><td width="180">임수현</td><td width="140">11/25–11/27</td><td width="80">완료</td></tr>
 <tr><td width="90">🟢 <a href="tasks/E03.md"><strong>E03</strong></a></td><td width="390">탄소 증빙용 PDF 양식 조사·예시 제작</td><td width="180">김선우·임수현</td><td width="140">11/28–11/30</td><td width="80">완료</td></tr>
 <tr><td width="90">🟢 <a href="tasks/E04.md"><strong>E04</strong></a></td><td width="390">앱의 에너지·탄소 계산 결과 검산</td><td width="180">임수현</td><td width="140">11/30–12/2</td><td width="80">완료</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P05.md"><strong>P05</strong></a></td><td width="390">전원 연구 흐름 숙지</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/26–12/27</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P06-1.md"><strong>P06-1</strong></a></td><td width="390">개인별 지참물 점검</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/28</td><td width="80">미착수</td></tr>
 </tbody>
 </table>
 
@@ -82,8 +78,6 @@
 <tr><td width="90">🟣 <a href="tasks/L05.md"><strong>L05</strong></a></td><td width="390">심사위원 추가 비교 및 평가 기준 검토</td><td width="180">이건희</td><td width="140">11/29–11/30</td><td width="80">완료</td></tr>
 <tr><td width="90">🟣 <a href="tasks/L06.md"><strong>L06</strong></a></td><td width="390">최종 일반·응집 전문 LLM 답변 수집 및 사람 채점</td><td width="180">이건희</td><td width="140">12/1–12/2</td><td width="80">완료</td></tr>
 <tr><td width="90">🟣 <a href="tasks/L07.md"><strong>L07</strong></a></td><td width="390">심사위원 LLM 최종 채점과 사람 점수 비교</td><td width="180">이건희</td><td width="140">12/1–12/2</td><td width="80">완료</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P05.md"><strong>P05</strong></a></td><td width="390">전원 연구 흐름 숙지</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/26–12/27</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P06-1.md"><strong>P06-1</strong></a></td><td width="390">개인별 지참물 점검</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/28</td><td width="80">미착수</td></tr>
 </tbody>
 </table>
 
@@ -102,8 +96,6 @@
 <tr><td width="90">🟠 <a href="tasks/C08.md"><strong>C08</strong></a></td><td width="390">발표용 앱 UI/UX 수정 및 결과 그림 추가</td><td width="180">허재영</td><td width="140">12/7–12/9</td><td width="80">완료</td></tr>
 <tr><td width="90">🟠 <a href="tasks/C09.md"><strong>C09</strong></a></td><td width="390">시연용 서버·웹 기능·QR 준비</td><td width="180">허재영</td><td width="140">12/23</td><td width="80">완료</td></tr>
 <tr><td width="90">🟠 <a href="tasks/C10.md"><strong>C10</strong></a></td><td width="390">E05 인계본을 시연 앱·LLM 응답·보고서에 반영</td><td width="180">허재영</td><td width="140">12/26</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P05.md"><strong>P05</strong></a></td><td width="390">전원 연구 흐름 숙지</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/26–12/27</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P06-1.md"><strong>P06-1</strong></a></td><td width="390">개인별 지참물 점검</td><td width="180">김선우·임수현·이건희·허재영</td><td width="140">12/28</td><td width="80">미착수</td></tr>
 </tbody>
 </table>
 
@@ -112,7 +104,9 @@
 <table width="880">
 <thead><tr><th width="90">작업 ID</th><th width="390">해야 할 일</th><th width="180">담당</th><th width="140">기간</th><th width="80">상태</th></tr></thead>
 <tbody>
-<tr><td width="90">🔴 <a href="tasks/G06.md"><strong>G06</strong></a></td><td width="390">노트북 시연·모니터 전시 사전 시험 및 발표 자료 확정</td><td width="180">전원</td><td width="140">12/26</td><td width="80">미착수</td></tr>
-<tr><td width="90">🟡 <a href="tasks/P07.md"><strong>P07</strong></a></td><td width="390">최종 성과 발표회</td><td width="180">전원</td><td width="140">12/29</td><td width="80">미착수</td></tr>
+<tr><td width="90">🔴 <a href="tasks/G06.md"><strong>G06</strong></a></td><td width="390">노트북 시연 사전 시험 및 모니터 전시 자료 확정</td><td width="180">전원</td><td width="140">12/26</td><td width="80">미착수</td></tr>
+<tr><td width="90">🟡 <a href="tasks/P06.md"><strong>P06</strong></a></td><td width="390">전원 연구 흐름 숙지</td><td width="180">전원</td><td width="140">12/26–12/28</td><td width="80">미착수</td></tr>
+<tr><td width="90">🟡 <a href="tasks/P07.md"><strong>P07</strong></a></td><td width="390">개인별 지참물 점검</td><td width="180">전원</td><td width="140">12/28</td><td width="80">미착수</td></tr>
+<tr><td width="90">🟡 <a href="tasks/P08.md"><strong>P08</strong></a></td><td width="390">최종 성과 발표회</td><td width="180">전원</td><td width="140">12/29</td><td width="80">미착수</td></tr>
 </tbody>
 </table>

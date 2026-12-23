@@ -64,8 +64,8 @@ event_day=cfg['dates']['presentation']
 if (freeze,event_day)!=('12/26','12/29'):
     errors.append('Check materials freeze and event dates')
 expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17','12/20'),
-                  'P06':('12/24','12/25'),'P05':('12/26','12/27'),
-                  'P06-1':('12/28','12/28'),'P07':(event_day,event_day)}
+                  'P05':('12/24','12/25'),'P06':('12/26','12/28'),
+                  'P07':('12/28','12/28'),'P08':(event_day,event_day)}
 expected_windows.update({k:('12/23','12/23') for k in ('E05','C09','P04')})
 expected_windows.update({k:(freeze,freeze) for k in ('C10','G06')})
 for task in ('P02','P03','G05'):
@@ -84,14 +84,14 @@ for task,(first,last) in expected_windows.items():
         errors.append(f'{task}: personal time slot in task ledger')
 for row in tasks:
     if row['status']=='cancelled':continue
-    if row['id'] not in ('P05','P06-1','P07') and parse_date(row['due'])>parse_date(freeze):
+    if row['id'] not in ('P06','P07','P08') and parse_date(row['due'])>parse_date(freeze):
         errors.append(row['id']+': preparation after materials freeze')
-    if row['id']!='P06' and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
+    if row['id']!='P05' and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
         errors.append(row['id']+': unexpected holiday work')
 milestones=read_csv('management/milestones.csv')
 for row in milestones:
-    if row['date']=='12/28' and not row['title'].startswith('P06-1 '):
-        errors.append('Only personal packing on 12/28')
+    if row['date']=='12/28' and not row['title'].startswith(('P06 ','P07 ')):
+        errors.append('Only individual study and packing on 12/28')
     if row['date'] in ('12/23','12/24','12/25','12/26','12/27','12/28') and re.search(r'\d+:\d+',row['title']):
         errors.append('Personal time slot in milestones')
     task=row['title'].split()[0]
@@ -99,22 +99,25 @@ for row in milestones:
         first,last=expected_windows[task]
         if not parse_date(first)<=parse_date(row['date'])<=parse_date(last):
             errors.append(task+': milestone outside task window')
-people={'김선우','임수현','이건희','허재영'}
-for task in ('P05','P06-1'):
+presentation={'P05':'발표대본·장비 확정','P06':'전원 연구 흐름 숙지',
+              'P07':'개인별 지참물 점검','P08':'최종 성과 발표회'}
+for key,title in presentation.items():
+    if by_id.get(key,{}).get('title')!=title:errors.append(key+': presentation task title mismatch')
+    if key!='P05' and by_id.get(key,{}).get('owner')!='전원':errors.append(key+': owner must be 전원')
+for task in ('P06','P07'):
     row=by_id.get(task,{})
-    owners=row.get('owner','').split(';')
-    if set(owners)!=people or len(owners)!=4:
-        errors.append(task+': all four named owners required')
+    if any(m['owner']!='전원' for m in milestones if m['title'].startswith(task+' ')):
+        errors.append(task+': milestone owner must be 전원')
     if not row.get('deliverables','').startswith('없음'):
         errors.append(task+': individual task requires no submission')
-for task in ('P02','P03','G05'):
+for task in ('P02','P03','G05','P05','P06','P07','P08'):
     dates_logged={m['date'] for m in milestones if m['title'].startswith(task+' ')}
     if not set(expected_windows[task]).issubset(dates_logged):errors.append(task+': missing task milestone')
-if by_id.get('P05',{}).get('deliverables')!='없음' or any('P05' in t['dependencies'].split(';') for t in tasks):
-    errors.append('P05 must remain independent, with no handoff or deliverable')
-for task in ('P02','P03','G05','P04','P06'):
+if by_id.get('P06',{}).get('deliverables')!='없음' or any('P06' in t['dependencies'].split(';') for t in tasks):
+    errors.append('P06 must remain independent, with no handoff or deliverable')
+for task in ('P02','P03','G05','P04','P05'):
     if by_id.get(task,{}).get('owner')!='김선우':errors.append(task+': sole owner must be 김선우')
-for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P06'),('P06','P04'),('P06-1','P06'),('P07','P06'),('P07','P06-1'),('P07','G06')]:
+for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G06')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
 development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
 if len(development)<10 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
@@ -128,6 +131,8 @@ demo=cfg['demo']
 if (demo.get('computer_type'), demo.get('computer_count'), demo.get('computer_required'))!=('laptop', 1, True):
     errors.append('Use one laptop for the booth demo')
 display=demo['display']
+if (display.get('materials_task'),display.get('onsite_setup_task'))!=('G06','P08'):
+    errors.append('Finalize display materials in G06 and connect the monitor on site in P08')
 for key in ('guide','template'):
     if not (ROOT/display[key]).is_file():
         errors.append(f'Missing display {key}')
@@ -143,9 +148,9 @@ if demo['preparation_record']!='deliverables/C/C09/README.md':
 if (demo.get('preparation_task'),demo.get('verification_task'))!=('G06','G06'):
     errors.append('Incorrect preparation or review task')
 expected_checks={f'CHK-{i:02}':task for task,first,last in
-                 [('C10',1,10),('G06',11,20),('P07',21,23)]
+                 [('C10',1,10),('G06',11,20),('P08',21,23)]
                  for i in range(first,last+1)}
-expected_checks.update({'CHK-09A':'C10','CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'G06','CHK-21A':'P07'})
+expected_checks.update({'CHK-09A':'C10','CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'G06','CHK-21A':'P08'})
 if {r['check_id']:r['task'] for r in checks}!=expected_checks:
     errors.append('Demo check assigned to the wrong stage')
 if by_id.get('C09',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():

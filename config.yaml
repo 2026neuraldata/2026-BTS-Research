@@ -29,7 +29,7 @@
       "P03": {"start": "12/12", "end": "12/17"},
       "G05": {"start": "12/17", "end": "12/20"},
       "C08": {"start": "12/7", "end": "12/9"},
-      "P06": {"start": "12/24", "end": "12/25"}
+      "P05": {"start": "12/24", "end": "12/25"}
     },
     "non_working_periods": [
       {
@@ -203,6 +203,8 @@
       "guide": "docs/MONITOR.md",
       "template": "templates/monitor.html",
       "connection": "HDMI",
+      "materials_task": "G06",
+      "onsite_setup_task": "P08",
       "cable_included": true,
       "outlets_expected": [2, 3],
       "qr_allowed": ["screen", "print"],
