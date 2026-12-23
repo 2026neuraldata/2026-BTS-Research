@@ -3,9 +3,9 @@
     "title": "2026 BTS Research",
     "repository": "2026neuraldata/2026-BTS-Research",
     "visibility": "public",
-    "as_of": "12/18",
+    "as_of": "12/23",
     "timezone": "Asia/Seoul",
-    "plan_status": "final_report_and_presentation",
+    "plan_status": "presentation_and_demo_preparation",
     "year": 2026,
     "base_commit": "0503f91c686f56ecb0dcd8fa2818a934ff9bd93a",
     "document_control_path": "docs/DOCUMENT_CONTROL.md"
@@ -52,7 +52,17 @@
     "written_points": 70,
     "onsite_points": 30,
     "report_deadline_time": "24:00",
-    "guide_path": "docs/FINAL_EVENT.md"
+    "guide_path": "docs/FINAL_EVENT.md",
+    "g05_confirmed_on": "12/23",
+    "onsite_rubric": {"purpose": 5, "field_relevance": 10, "completion_and_use": 15},
+    "task_hours": {
+      "E05": ["08:30", "10:30"],
+      "C10": ["10:30", "14:30"],
+      "P04": ["10:30", "12:00"],
+      "P05": ["12:30", "14:00"],
+      "C07": ["14:30", "17:00"],
+      "P06": ["17:30", "18:30"]
+    }
   },
   "data": {
     "source_sha256": "3e7680f10157ff622bb2df0aab2c1cf7acb0ec9f5f9bd030d730dca578c4763a",
@@ -160,7 +170,14 @@
     "condition_mapping_path": "deliverables/E/E02/condition_energy_mapping.csv",
     "scenario_only_until_inputs_verified": true,
     "grid_factor_id": "GRID_KR_2023",
-    "deprecated_fe_factor_id": "FE_LEGACY"
+    "deprecated_fe_factor_id": "FE_LEGACY",
+    "presentation_revision": {
+      "source": "INCOPA 2023 Figure 1",
+      "handoff": "E05",
+      "implementation": "C10",
+      "reference": "deliverables/E/E05/README.md",
+      "status": "planned"
+    }
   },
   "tracking": {
     "source": "management/tasks.csv",
@@ -183,7 +200,14 @@
   "demo": {
     "qr_required": true,
     "computer_required": true,
-    "public_url_verified": false
+    "computer_count": 1,
+    "audience_self_service": true,
+    "guide_path": "docs/DEMO.md",
+    "checklist": "templates/demo_check.csv",
+    "public_url_verified": false,
+    "pc_verified": false,
+    "simultaneous_access_verified": false,
+    "backup_verified": false
   },
   "report": {
     "use": "supporting_evidence_only",

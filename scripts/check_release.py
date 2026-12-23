@@ -17,10 +17,21 @@ if (ROOT/'.git').exists():
  files=set(subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z']).decode().strip('\0').split('\0'))
  if a.inventory:ap.error('--inventory is only for a partial review copy')
 inventory=files|set(json.loads(a.inventory.read_text())) if a.inventory else files
+# Two unchanged public figure bundles already in P03 at d3bf137.
+# Only their exact paths AND bytes qualify. New or modified archives still fail.
+poster_archives = {
+ 'deliverables/P/P03/materials/figures_EN.zip': 'e817b28df620bc7fee82b4fa4b0daafd3f980708735ac04d22de17ff020e00cb',
+ 'deliverables/P/P03/materials/figures_KR.zip': '97238181ed4be90edc9045700f31edff0e437752ed0c61393f4a3773eebdfb4f',
+}
 for path in sorted(files):
+ if path in poster_archives:
+  archive=ROOT/path
+  if archive.is_symlink() or not archive.is_file() or hashlib.sha256(archive.read_bytes()).hexdigest()!=poster_archives[path]:
+   fail('changed or missing P03 archive: '+path)
+  continue
  name=posixpath.basename(path)
- bad=['questions.jsonl','gold.jsonl','source_page_mapping.csv','scoring_rubric.md','split_manifest.csv','calibration_data.jsonl','calibration_split.csv','*responses.jsonl','*judge_scores.csv','human_scores.csv','human_judge_comparison.csv','pairwise_results.csv','judge_selection_data.jsonl','judge_selection_questions.jsonl','candidate_judge_outputs.jsonl','approved_reference_scores.csv','judge_blind.jsonl','judge_run_log.csv','response_score_differences.csv','run_logs.jsonl','access_control_check.csv','pilot_errors.csv','error_analysis.csv','judge_prompt*.md','judge_comparison.csv','L03_judge_packet_*.md','L03_judge_prompt.md','selection_gold*.md','selection_questions*.md','search_eval.json','eval_search.py','test_logic.py','literature_pages.json.gz','pages.json.gz','*.zip','*.pem','*.key']
- if any(fnmatch.fnmatchcase(name,x) for x in bad) or (name.startswith('.env') and name!='.env.example') or {'private','raw_sources'}&set(path.split('/')):fail('private/secret candidate path: '+path)
+ bad=['questions.jsonl','gold.jsonl','source_page_mapping.csv','scoring_rubric.md','split_manifest.csv','calibration_data.jsonl','calibration_split.csv','*responses.jsonl','*judge_scores.csv','human_scores.csv','human_judge_comparison.csv','pairwise_results.csv','judge_selection_data.jsonl','judge_selection_questions.jsonl','candidate_judge_outputs.jsonl','approved_reference_scores.csv','judge_blind.jsonl','judge_run_log.csv','response_score_differences.csv','run_logs.jsonl','access_control_check.csv','pilot_errors.csv','error_analysis.csv','judge_prompt*.md','judge_comparison.csv','L03_judge_packet_*.md','L03_judge_prompt.md','selection_gold*.md','selection_questions*.md','search_eval.json','eval_search.py','test_logic.py','literature_pages.json.gz','pages.json.gz','*.pem','*.key']
+ if name.lower().endswith('.zip') or any(fnmatch.fnmatchcase(name,x) for x in bad) or (name.startswith('.env') and name!='.env.example') or {'private','raw_sources'}&set(path.split('/')):fail('private/secret candidate path: '+path)
  if path.endswith(('.md','.csv','.json','.yaml','.py','.txt','.toml','.bat')):
   try:s=read(path)
   except (UnicodeError,OSError):fail('unreadable text: '+path);continue

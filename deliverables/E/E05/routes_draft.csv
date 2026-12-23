@@ -1,0 +1,4 @@
+route_id,manufacturing_route,g_co2e_per_mol_fe,g_active_fecl3_per_mol,source,inventory_year,geography,boundary,status
+INC23_MSP,magnetite + scrap + pickling acids,47,162.2,INCOPA 2023 Figure 1,2022,Europe,cradle-to-gate,draft
+INC23_SP,scrap + pickling acids,47,162.2,INCOPA 2023 Figure 1,2022,Europe,cradle-to-gate,draft
+INC23_M,magnetite,57,162.2,INCOPA 2023 Figure 1,2022,Europe,cradle-to-gate,draft

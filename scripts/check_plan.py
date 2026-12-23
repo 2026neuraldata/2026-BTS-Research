@@ -49,6 +49,45 @@ if len({x['drive_file_id'] for x in drive})!=289:errors.append('Duplicate Drive 
 if len({x['sha256'] for x in drive})!=253:errors.append('Distinct-byte count differs from 253')
 for x in manifest:
     if not re.fullmatch(r'[a-f0-9]{64}',x['sha256']):errors.append('Invalid source hash: '+x['audit_id'])
+# The ledger supplies dates. Time slots apply only to the final working day.
+event=cfg['final_event']
+if sum(event['onsite_rubric'].values())!=event['onsite_points']:
+    errors.append('Onsite points do not sum to the published total')
+hours=event['task_hours']
+slots={}
+for task in ('E05','C10','P04','P05','C07','P06'):
+    try:
+        row=by_id[task]
+        start,end=(datetime.strptime(t,'%H:%M').time() for t in hours[task])
+        if row['start']!=row['due'] or start>=end:errors.append(f'{task}: invalid time slot')
+        slots[task]=(parse_date(row['due']),start,end)
+    except (KeyError,ValueError):
+        errors.append(f'{task}: missing task or invalid hours')
+for task,(day,start,end) in slots.items():
+    for dep in by_id[task]['dependencies'].split(';'):
+        if dep in slots and day==slots[dep][0] and start<slots[dep][2]:
+            errors.append(f'{task}: starts before handoff from {dep}')
+    for other,(day2,start2,end2) in slots.items():
+        if task>=other or day!=day2 or max(start,start2)>=min(end,end2):continue
+        owners=set(by_id[task]['owner'].split(';'))
+        others=set(by_id[other]['owner'].split(';'))
+        if owners & others or '전원' in (owners | others):errors.append(f'{task}/{other}: overlapping owners')
+for task,dep in [('C10','E05'),('C07','C10'),('P06','C07'),('P06','P04'),('P06','P05'),('P07','P06')]:
+    if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
+demo=cfg['demo']
+checks=read_csv(demo['checklist'])
+if not checks or len({x['check_id'] for x in checks})!=len(checks):errors.append('Missing or duplicate demo check IDs')
+for row in checks:
+    if row['task'] not in by_id or not all(row.get(k) for k in ('check_id','owner','action','expected')):
+        errors.append('Incomplete demo test case: '+str(row.get('check_id')))
+    if row['status']!='NOT_RUN' or any(row[k] for k in ('actual','evidence_ref','device_network')):
+        errors.append('Use a private copy for real demo results')
+if by_id.get('C07',{}).get('status')=='done':
+    for flag in ('public_url_verified','pc_verified','simultaneous_access_verified','backup_verified'):
+        if demo.get(flag) is not True:errors.append(f'C07: missing {flag}')
+    if by_id.get('C10',{}).get('status')!='done':errors.append('C07: missing approved C10 build')
+if by_id.get('C10',{}).get('status')=='done' and by_id.get('E05',{}).get('status')!='done':
+    errors.append('C10: missing E05 sign-off')
 if errors:
     print('\n'.join(errors));sys.exit(1)
-print(f'PASS: {len(tasks)} tasks; acyclic dependencies; no exam/Christmas-period work; 289 Drive + 4 ZIP-only source records.')
+print(f'PASS: {len(tasks)} tasks; acyclic dependencies; preparation hours and pause exceptions checked; 289 Drive + 4 ZIP-only source records.')
