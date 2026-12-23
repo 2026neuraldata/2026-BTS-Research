@@ -188,6 +188,7 @@
       "PROGRESS.md",
       "docs/TEAM_TASKS.md"
     ],
+    "task_detail_dir": "docs/tasks",
     "no_tasks_during_exam_pause": true,
     "no_tasks_during_non_working_periods": true
   },

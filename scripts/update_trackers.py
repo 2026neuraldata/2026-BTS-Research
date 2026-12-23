@@ -1,10 +1,15 @@
 """Build research task views from management/tasks.csv (stdlib only)."""
 from pathlib import Path
-import csv,json,collections,sys
+import csv,json,collections,re,sys
 from posixpath import relpath
+from urllib.parse import urlsplit
 R=Path(__file__).resolve().parents[1]
 with (R/'management/tasks.csv').open(encoding='utf-8-sig') as f:tasks=list(csv.DictReader(f))
 cfg=json.loads((R/'config.yaml').read_text(encoding='utf-8'))
+detail_dir=cfg['tracking']['task_detail_dir']
+team_path='docs/TEAM_TASKS.md'
+if any(not re.fullmatch(r'[A-Z][0-9]+',t['id']) for t in tasks) or len({t['id'] for t in tasks})!=len(tasks):
+ raise SystemExit('Invalid or duplicate task ID')
 year=cfg['project']['year']; as_of=cfg['project']['as_of']; dates=cfg['dates']
 pauses=', '.join(x['start']+'–'+x['end']+' '+x['reason'] for x in dates['non_working_periods'])
 exceptions=dates.get('non_working_period_exceptions',{})
@@ -13,11 +18,25 @@ if exceptions:
 def write_view(path, content):
  if '--check' in sys.argv:
   if not path.exists() or path.read_bytes()!=content.encode('utf-8'): raise SystemExit('OUTDATED: '+str(path))
- else: path.write_text(content,encoding='utf-8')
+ else:
+  path.parent.mkdir(parents=True,exist_ok=True)
+  path.write_bytes(content.encode('utf-8'))
 colors={'H':'⚪','D':'🔵','E':'🟢','L':'🟣','C':'🟠','G':'🔴','P':'🟡'}
 labels={'cancelled':'취소','planned':'미착수','in_progress':'진행 중','done':'완료','blocked':'진행 불가','conditional':'조건부','deferred':'보류','artifact_present':'산출물 확인','reported':'구현 보고','review':'검토 중'}
 def badge(id):return colors[id[0]]+' **'+id+'**'
-def deps(t):return ', '.join(badge(x) for x in t['dependencies'].split(';') if x) or '없음'
+def deps(t):
+ def link(x):
+  return badge(x) if x.startswith('H') else f"{colors[x[0]]} [**{x}**]({x}.md)"
+ return ', '.join(link(x) for x in t['dependencies'].split(';') if x) or '없음'
+def detail_links(value):
+ # The source ledger's relative Markdown links are based in docs/.
+ def rebase(match):
+  url=urlsplit(match[1])
+  if url.scheme or url.netloc or not url.path or url.path.startswith('/'):return match[0]
+  path=relpath('docs/'+url.path,detail_dir)
+  if url.path.endswith('/'):path+='/'
+  return ']('+url._replace(path=path).geturl()+')'
+ return re.sub(r'\]\(([^\s)]+)\)',rebase,value)
 hours=cfg['final_event']['task_hours']
 def period(t):
  datestr=t['start'] if t['start']==t['due'] else t['start']+'–'+t['due']
@@ -39,7 +58,10 @@ def team_table(items):
  headers=['작업 ID','해야 할 일','담당','기간','상태']
  rows=['<table width="880">','<thead><tr>'+''.join(f'<th width="{w}">{h}</th>' for w,h in zip(widths,headers))+'</tr></thead>','<tbody>']
  for t in sorted(items,key=key):
-  cells=[colors[t['id'][0]]+' <strong>'+escape(t['id'])+'</strong>',escape(t['title']),escape(t['owner'].replace(';','·')),escape(period(t)),escape(labels[t['status']])]
+  task_id=t['id']
+  href=escape(relpath(f'{detail_dir}/{task_id}.md','docs'))
+  link=f'{colors[task_id[0]]} <a href="{href}"><strong>{task_id}</strong></a>'
+  cells=[link,escape(t['title']),escape(t['owner'].replace(';','·')),escape(period(t)),escape(labels[t['status']])]
   rows.append('<tr>'+''.join(f'<td width="{w}">{v}</td>' for w,v in zip(widths,cells))+'</tr>')
  rows.extend(['</tbody>','</table>'])
  return '\n'.join(rows)
@@ -84,16 +106,35 @@ def event_summary(directory):
  ]
 text=['# 연구 진행 현황','',f'- 기준일: {as_of}. 연도: {year}.',statusline,*event_summary('.'),'- 업무 배정 제외: '+pauses+'.','',legend,'','## 전체 실행 업무','','완료는 해당 업무의 완료 기준 충족을 뜻하며 후속 실행 승인과 별개임. 조건부 업무의 상세 조건은 업무 원장 참조.','',table(active),'','## 기존 성과','',table([t for t in tasks if t['id'].startswith('H')]),'','[담당별 상세 작업](docs/TEAM_TASKS.md) · [전체 일정](docs/ROADMAP.md) · [LLM 평가 설계](docs/EVALUATION_PROTOCOL.md)']
 write_view(R/'PROGRESS.md','\n'.join(text)+'\n')
-team=['# 담당별 작업과 제출물','',*event_summary('docs'),'',f'- {year}년 월/일 기준임. 시각은 한국 시간으로 표시함.','- 업무 배정 제외: '+pauses+'.',"- **공통 제출 규칙:** 모든 산출물(비공개 평가자료 포함)은 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함.","- **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.","- **진행 관리 규칙:** 김선우가 제출물의 형식 준수 여부와 연구 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.","- **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.","- **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.",f"- **{as_of} 상태 기준:** {summary}. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 회의 및 독립 업무는 예정대로 진행하고 미완료는 기록함.","- **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.","","**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.","",legend,'']
-for name in ['김선우','임수현','이건희','허재영','전원','팀 공통']:
- assigned = [t for t in active if name in t['owner'].split(';')]
- if assigned:
-  team += ['## '+name,'',team_table(assigned),'']
-team += ['## 작업별 상세 설명','']
+by_owner=collections.defaultdict(list)
+for t in active:
+ for name in t['owner'].split(';'):by_owner[name].append(t)
+owners=[name for name in dict.fromkeys(['김선우','임수현','이건희','허재영','전원','팀 공통',*by_owner]) if name in by_owner]
+def anchor(name):return name.replace(' ','-')
+navigation=[' · '.join(f'[{name}](#{anchor(name)})' for name in owners),'',
+           '표에서 **작업 ID**를 누르면 해당 작업의 실행 순서, 제출물, 완료 기준을 확인할 수 있음.','']
+team=['# 담당별 작업과 제출물','',*navigation,*event_summary('docs'),'',f'- {year}년 월/일 기준임. 시각은 한국 시간으로 표시함.','- 업무 배정 제외: '+pauses+'.',"- **공통 제출 규칙:** 모든 산출물(비공개 평가자료 포함)은 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함.","- **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.","- **진행 관리 규칙:** 김선우가 제출물의 형식 준수 여부와 연구 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.","- **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.","- **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.",f"- **{as_of} 상태 기준:** {summary}. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 회의 및 독립 업무는 예정대로 진행하고 미완료는 기록함.","- **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.","","**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.","",legend,'']
+for name in owners:
+ team += ['## '+name,'',team_table(by_owner[name]),'']
+write_view(R/team_path,'\n'.join(team))
+
+index=relpath(team_path,detail_dir)
 for t in sorted(active,key=key):
- team += [f"### {colors[t['id'][0]]} {t['id']} · {t['title']}",'',f"- **담당:** {t['owner'].replace(';','·')}.",f"- **기간:** {period(t)}. **상태:** {labels[t['status']]}.",f"- **목적:** {t['purpose']}",f"- **먼저 필요한 작업:** {deps(t)}.",f"- **준비 자료:** {t['inputs'] or '관련 원문과 현황 보고서'}.",'','**실행 순서**','']
- team += [f'{i}. {s}.' for i,s in enumerate(t['steps'].split('|'),1)]
- team += ['',f"- **제출물:** {t['deliverables']}.",f"- **완료 기준:** {t['acceptance'].rstrip('.')}.",'']
-write_view(R/'docs/TEAM_TASKS.md','\n'.join(team)+'\n')
-print('Generated task views:',len(tasks))
+ task_id=t['id']
+ back=[f'[{name} 작업표]({index}#{anchor(name)})' for name in t['owner'].split(';')]
+ detail=[
+  f"# {colors[task_id[0]]} {task_id} · {t['title']}",'',
+  '← '+' · '.join(back+[f'[담당별 작업과 제출물]({index})']),'',
+  '| 담당 | 기간 | 상태 |','|---|---|---|',
+  f"| {t['owner'].replace(';','·')} | {period(t)} | {labels[t['status']]} |",'',
+  f"- **목적** {detail_links(t['purpose'])}",
+  f"- **먼저 필요한 작업** {deps(t)}",
+  f"- **준비 자료** {detail_links(t['inputs'] or '관련 원문과 현황 보고서')}.",'',
+  '## 실행 순서','',
+  *[f'{i}. {detail_links(step)}.' for i,step in enumerate(t['steps'].split('|'),1)],'',
+  '## 제출물','',detail_links(t['deliverables'])+'.','',
+  '## 완료 기준','',detail_links(t['acceptance']).rstrip('.')+'.',''
+ ]
+ write_view(R/detail_dir/f'{task_id}.md','\n'.join(detail))
+print(f'Task rows: {len(tasks)}; detail pages: {len(active)}')
 

@@ -3,6 +3,7 @@ Run from the complete checkout; --inventory is for an explicitly partial review 
 --release validates the selected manifest (defaults to the 11/30 C03 submission review).
 """
 import argparse,csv,fnmatch,hashlib,json,posixpath,re,subprocess,sys
+from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1]
@@ -49,6 +50,17 @@ for path in sorted(files):
   elif u.scheme or u.netloc or not p:continue
   else:target=posixpath.normpath(posixpath.join(posixpath.dirname(path),p))
   if target not in inventory and not any(x.startswith(target+'/') for x in inventory):fail(f'broken repository link: {path} -> {target}')
+# The HTML tables link each assignment to one shared page per task.
+cfg=jsonfile('config.yaml')
+tasks=list(csv.DictReader(read('management/tasks.csv').splitlines()))
+detail_dir=cfg['tracking']['task_detail_dir']
+expected=Counter((t['id'],f"{detail_dir}/{t['id']}.md") for t in tasks
+                 if not t['id'].startswith('H') for owner in t['owner'].split(';'))
+links=re.findall(r'<a href="([^"]+)"><strong>([^<]+)</strong></a>',read('docs/TEAM_TASKS.md'))
+actual=Counter((label,posixpath.normpath(posixpath.join('docs',href))) for href,label in links)
+if actual!=expected:fail('task ID links do not match the assignment ledger')
+detail_paths=sorted(path for path in files if posixpath.dirname(path)==detail_dir and path.endswith('.md'))
+if set(detail_paths)!={path for _,path in expected}:fail('missing, untracked or obsolete task detail page')
 # Current instructions: targeted regressions, not an exhaustive semantic proof.
 checks={
  'management/tasks.csv':['단체방에는 완료 안내만','팀장 통제 경로로 제출','팀장 전용'],
@@ -59,18 +71,19 @@ checks={
  'deliverables/E/E01/formulas.md':['교반 절감 0(동일 조건 확인 시)','제조량·농도는 다음 주 확인한다.'],
  'deliverables/L/L01/submission_manifest.json':['to public GitHub before evaluation','authorized_evaluation_custodians_only'],
  'deliverables/C/C01/evaluation_handoff.json':['confirm localhost-only presentation']}
+for path in detail_paths:checks[path]=checks['docs/TEAM_TASKS.md']
 for p,phrases in checks.items():
  for phrase in phrases:
   if phrase in read(p):fail('known obsolete instruction: '+p)
 # Current meeting instructions only; dated history and immutable manifests excluded.
 current_paths=['README.md','config.yaml','management/tasks.csv','docs/TEAM_TASKS.md','docs/ROADMAP.md','docs/DECISIONS.md','docs/DOCUMENT_CONTROL.md','docs/EVALUATION_PROTOCOL.md','docs/PDF_EVIDENCE_SPEC.md','docs/POSTER_PLAN.md','deliverables/C/C01/evaluation_handoff.json','deliverables/L/L02/evaluation_config.json','deliverables/L/L03/judge_config.json']
 obsolete=['조건부 DSPy','optional DSPy','optionally optimize with DSPy','DSPy 적용 시','외부 QR 사용 결정 시','QR 사용 여부','직접/간접 활용 조건 확정']
-for path in current_paths:
+for path in current_paths+detail_paths:
  for phrase in obsolete:
   if phrase in read(path):fail('obsolete meeting instruction: '+path+' : '+phrase)
 # Date/dependency validation on current source ledger, works in review copy too.
 from datetime import datetime
-cfg=jsonfile('config.yaml');year=cfg['project']['year'];tasks=list(csv.DictReader(read('management/tasks.csv').splitlines()));by={t['id']:t for t in tasks}
+year=cfg['project']['year'];by={t['id']:t for t in tasks}
 def dt(s):return datetime.strptime(f'{year}/{s}','%Y/%m/%d').date()
 if len(by)!=len(tasks):fail('duplicate task IDs')
 allowed={'cancelled','planned','in_progress','review','done','blocked','conditional','deferred','artifact_present','reported'}
@@ -102,7 +115,7 @@ if len(g04_m)!=1:fail('milestones must contain exactly one current G04 row')
 elif g04_m[0]['date']!=g04.get('due') or not g04_m[0]['title'].startswith(g04.get('due','')+' 회의'):
  fail('milestones G04 date/title mismatch with task ledger')
 schedule_paths=['README.md','PROGRESS.md','docs/TEAM_TASKS.md','docs/ROADMAP.md','docs/DECISIONS.md','docs/EVALUATION_PROTOCOL.md','docs/EVALUATION_ACCESS_CONTROL.md','docs/PDF_EVIDENCE_SPEC.md','docs/DOCUMENT_CONTROL.md','docs/POSTER_PLAN.md','deliverables/C/C01/README.md']
-for path in schedule_paths:
+for path in schedule_paths+detail_paths:
  text=read(path)
  for phrase in ['meeting_1129.md','G03/C07','G03/C09','G02/G03','G03 확인 결과','G03 실행 범위 확인','11/29 제출할 실제 PDF','11/28–11/29']:
   if phrase in text:fail('obsolete schedule instruction: '+path+' : '+phrase)
