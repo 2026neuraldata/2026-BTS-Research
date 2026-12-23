@@ -103,7 +103,7 @@ def event_summary(directory):
  return [
   f"- {entry('P02')} → {entry('P03')} · 공식 PPT 제출 기한 {dates['poster_submission']} · [{dates['poster_display']} 전시본]({poster}/).",
   f"- **{period(report)}** {ref('G05','최종결과보고서',guide)} · {report['owner']} · 공식 마감 {report['due']}{confirmation} · 기업 활용확인서 별도.",
-  f"- **{energy['due']} 마감** · {ref('E05','INCOPA 2023 산정 기준 개정·검산·인계',revision)} · {energy['owner']} · {labels[energy['status']]}.",
+  f"- **{period(energy)}** {ref('E05','INCOPA 2023 산정 기준 개정·검산·인계',revision)} · {energy['owner']} · {labels[energy['status']]}.",
   f"- {ref('C09','시연 서버·웹 기능·QR 준비',preparation)} · {prep['due']} {prep['owner']} {labels[prep['status']]}. 최종 주소 {url_status}, QR 원본 {qr_status}. 실기기 검증은 별도임.",
   f"- {entry('P04')} · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안]({display})을 구성함.",
   f"- {entry('G06')} · 김선우가 [전시할 내용과 표시 방식]({display})을 정하고 자료를 준비함.",

@@ -1,0 +1,2133 @@
+{
+  "calc_version": "E05-20261223-v1.0.1",
+  "kind": "E05_reference_only",
+  "app_commit": null,
+  "timestamp": null,
+  "verification_status": "no_external_verification",
+  "input_data_version": {
+    "D02_sha256": "557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648",
+    "E05_factors_sha256": "2a389adea5f40fa972f1e1acd7baddfb87acd8c48200eef97a6980496de373a6",
+    "D02_E02_extract_sha256": "df1a24b5306da2edce8411b81eb4a8f37048884087e3076574306500a9c6a46a",
+    "E05_inputs_sha256": "9c6e563917b1e7511b17d919fd0f744acee7d98a500fbe5c1ae03f02faa82fb0"
+  },
+  "sources": {
+    "case_id": "e05_inputs.csv",
+    "condition_ids": "d02_e02.csv",
+    "factor_id": "../incopa_2023_factors.csv",
+    "source_links": "../manifest.json"
+  },
+  "scope": "FeCl3 manufacture and product purchase cost scenarios where enabled. Baseline performance unverified.",
+  "sign": "baseline minus recommended. Negative means increase.",
+  "included_manufacturing_items": [
+    "raw_materials",
+    "inbound_transport",
+    "manufacturing_energy",
+    "other_manufacturing_impacts"
+  ],
+  "comparison_units": {
+    "active_kg_day": "kg active FeCl3/day",
+    "active_kg_year": "kg active FeCl3/year",
+    "price_product_kg_day": "kg product/day",
+    "cost_krw_day": "KRW/day",
+    "cost_krw_year": "KRW/year",
+    "fe_kgCO2e_day": "kg CO2e/day",
+    "fe_tCO2e_year": "t CO2e/year",
+    "dose_reduction_pct": "%",
+    "household_year_equivalent": "four-person household-year emissions equivalent"
+  },
+  "missing_items": [
+    "mixing_power",
+    "pump_use_and_power",
+    "acid_base_volumes",
+    "supplier_route_purity_hydration",
+    "site_performance"
+  ],
+  "excluded_items": [
+    "product_delivery",
+    "equipment_and_buildings",
+    "sludge_and_downstream",
+    "direct_process_emissions",
+    "model_inference"
+  ],
+  "reports": [
+    {
+      "report_id": "E05-20261223-v1.0.1-EY03",
+      "case_id": "EY03",
+      "user_inputs": {
+        "source_id": "P03+E05",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "decrease",
+          "active_kg_day": 786.7332,
+          "active_kg_year": 287157.6180,
+          "dose_reduction_pct": 33.00,
+          "price_product_kg_day": 2070.35052631578947368421052631578947,
+          "cost_krw_day": 621105.157894736842105263157894736842,
+          "cost_krw_year": 226703382.631578947368421052631578947,
+          "baseline_cost_krw_year": 686979947.368421052631578947368421053,
+          "recommended_cost_krw_year": 460276564.736842105263157894736842105
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY03-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": 59.3443924632128303608073593207902990
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY03-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": 59.3443924632128303608073593207902990
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY03-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 837.794574599260172626387176325524044,
+              "fe_tCO2e_year": 305.795019728729963008631319358816276
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 276.472209617755856966707768187422935,
+              "fe_tCO2e_year": 100.912356510480887792848335388409371,
+              "household_year_equivalent": 71.9708589447474751184259464103201499
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-EY15",
+      "case_id": "EY15",
+      "user_inputs": {
+        "source_id": "CHK-09A",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 1.5,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 6,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH5_D60"
+        ],
+        "dose_actual_mg_L": 60.3,
+        "observations": [
+          {
+            "source_row": 12,
+            "dose_input_id": "DOSE_LEVEL_03",
+            "initial_ntu": 34.1,
+            "target_ph": 5,
+            "measured_ph": 5.18,
+            "ntu_30min": 1.1,
+            "observation_note": null
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "increase",
+          "active_kg_day": -11.9202,
+          "active_kg_year": -4350.8730,
+          "dose_reduction_pct": -0.50,
+          "price_product_kg_day": -31.3689473684210526315789473684210526,
+          "cost_krw_day": -9410.68421052631578947368421052631579,
+          "cost_krw_year": -3434899.73684210526315789473684210526,
+          "baseline_cost_krw_year": 686979947.368421052631578947368421053,
+          "recommended_cost_krw_year": 690414847.105263157894736842105263158
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY15-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH5_D60"
+              ],
+              "active_kg_day": 2395.9602,
+              "fe_kgCO2e_day": 694.267135635018495684340320591861899,
+              "fe_tCO2e_year": 253.407504506781750924784217016029593
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -3.45406535141800246609124537607891492,
+              "fe_tCO2e_year": -1.26073385326757090012330456226880395,
+              "household_year_equivalent": -0.899157461563830763042535747284701501
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY15-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH5_D60"
+              ],
+              "active_kg_day": 2395.9602,
+              "fe_kgCO2e_day": 694.267135635018495684340320591861899,
+              "fe_tCO2e_year": 253.407504506781750924784217016029593
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -3.45406535141800246609124537607891492,
+              "fe_tCO2e_year": -1.26073385326757090012330456226880395,
+              "household_year_equivalent": -0.899157461563830763042535747284701501
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY15-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 837.794574599260172626387176325524044,
+              "fe_tCO2e_year": 305.795019728729963008631319358816276
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH5_D60"
+              ],
+              "active_kg_day": 2395.9602,
+              "fe_kgCO2e_day": 841.983547472256473489519112207151665,
+              "fe_tCO2e_year": 307.323994827373612823674475955610358
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -4.18897287299630086313193588162762022,
+              "fe_tCO2e_year": -1.52897509864364981504315659679408138,
+              "household_year_equivalent": -1.09046755976890113815796888500485076
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-EY03R",
+      "case_id": "EY03R",
+      "user_inputs": {
+        "source_id": "CHK-09A",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "decrease",
+          "active_kg_day": 786.7332,
+          "active_kg_year": 287157.6180,
+          "dose_reduction_pct": 33.00,
+          "price_product_kg_day": 2070.35052631578947368421052631578947,
+          "cost_krw_day": 621105.157894736842105263157894736842,
+          "cost_krw_year": 226703382.631578947368421052631578947,
+          "baseline_cost_krw_year": 686979947.368421052631578947368421053,
+          "recommended_cost_krw_year": 460276564.736842105263157894736842105
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY03R-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": 59.3443924632128303608073593207902990
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY03R-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": 59.3443924632128303608073593207902990
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-EY03R-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 837.794574599260172626387176325524044,
+              "fe_tCO2e_year": 305.795019728729963008631319358816276
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 276.472209617755856966707768187422935,
+              "fe_tCO2e_year": 100.912356510480887792848335388409371,
+              "household_year_equivalent": 71.9708589447474751184259464103201499
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-LOW",
+      "case_id": "LOW",
+      "user_inputs": {
+        "source_id": "CHK-09",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 20.1,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "increase",
+          "active_kg_day": -798.6534,
+          "active_kg_year": -291508.4910,
+          "dose_reduction_pct": -100,
+          "price_product_kg_day": -2101.71947368421052631578947368421053,
+          "cost_krw_day": -630515.842105263157894736842105263158,
+          "cost_krw_year": -230138282.368421052631578947368421053,
+          "baseline_cost_krw_year": 230138282.368421052631578947368421053,
+          "recommended_cost_krw_year": 460276564.736842105263157894736842105
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-LOW-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 798.6534,
+              "fe_kgCO2e_day": 231.422378545006165228113440197287300,
+              "fe_tCO2e_year": 84.4691681689272503082614056720098644
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -231.422378545006165228113440197287300,
+              "fe_tCO2e_year": -84.4691681689272503082614056720098644,
+              "household_year_equivalent": -60.2435499247766611238498950680750005
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-LOW-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 798.6534,
+              "fe_kgCO2e_day": 231.422378545006165228113440197287300,
+              "fe_tCO2e_year": 84.4691681689272503082614056720098644
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -231.422378545006165228113440197287300,
+              "fe_tCO2e_year": -84.4691681689272503082614056720098644,
+              "household_year_equivalent": -60.2435499247766611238498950680750005
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-LOW-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 798.6534,
+              "fe_kgCO2e_day": 280.661182490752157829839704069050555,
+              "fe_tCO2e_year": 102.441331609124537607891491985203453
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -280.661182490752157829839704069050555,
+              "fe_tCO2e_year": -102.441331609124537607891491985203453,
+              "household_year_equivalent": -73.0613265045163762565839152953250007
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-SAME",
+      "case_id": "SAME",
+      "user_inputs": {
+        "source_id": "CHK-09",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 40.2,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "unchanged",
+          "active_kg_day": 0.0,
+          "active_kg_year": 0.0,
+          "dose_reduction_pct": 0,
+          "price_product_kg_day": 0,
+          "cost_krw_day": 0,
+          "cost_krw_year": 0,
+          "baseline_cost_krw_year": 460276564.736842105263157894736842105,
+          "recommended_cost_krw_year": 460276564.736842105263157894736842105
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-SAME-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 0,
+              "fe_tCO2e_year": 0,
+              "household_year_equivalent": 0
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-SAME-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 0,
+              "fe_tCO2e_year": 0,
+              "household_year_equivalent": 0
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-SAME-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 0,
+              "fe_tCO2e_year": 0,
+              "household_year_equivalent": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_BASE",
+      "case_id": "NO_BASE",
+      "user_inputs": {
+        "source_id": "CHK-09",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": null,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": null,
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "missing_baseline",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-ZERO",
+      "case_id": "ZERO",
+      "user_inputs": {
+        "source_id": "E04-07 adapted",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 0,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "increase",
+          "active_kg_day": -1597.3068,
+          "active_kg_year": -583016.9820,
+          "dose_reduction_pct": null,
+          "price_product_kg_day": -4203.43894736842105263157894736842105,
+          "cost_krw_day": -1261031.68421052631578947368421052632,
+          "cost_krw_year": -460276564.736842105263157894736842105,
+          "baseline_cost_krw_year": 0,
+          "recommended_cost_krw_year": 460276564.736842105263157894736842105
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-ZERO-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 0,
+              "fe_kgCO2e_day": 0,
+              "fe_tCO2e_year": 0
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -462.844757090012330456226880394574599,
+              "fe_tCO2e_year": -168.938336337854500616522811344019729,
+              "household_year_equivalent": -120.487099849553322247699790136150001
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-ZERO-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 0,
+              "fe_kgCO2e_day": 0,
+              "fe_tCO2e_year": 0
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -462.844757090012330456226880394574599,
+              "fe_tCO2e_year": -168.938336337854500616522811344019729,
+              "household_year_equivalent": -120.487099849553322247699790136150001
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-ZERO-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 0,
+              "fe_kgCO2e_day": 0,
+              "fe_tCO2e_year": 0
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "comparison": {
+              "fe_kgCO2e_day": -561.322364981504315659679408138101110,
+              "fe_tCO2e_year": -204.882663218249075215782983970406905,
+              "household_year_equivalent": -146.122653009032752513167830590650001
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_FLOW",
+      "case_id": "NO_FLOW",
+      "user_inputs": {
+        "source_id": "E05",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": null,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": null,
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "missing_flow",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_HIT",
+      "case_id": "NO_HIT",
+      "user_inputs": {
+        "source_id": "CHK-05",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 0.4,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": null,
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 0,
+      "status": "target_unmet",
+      "recommendation": null,
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_ROWS",
+      "case_id": "NO_ROWS",
+      "user_inputs": {
+        "source_id": "CHK-05",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 100,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": null,
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 0,
+      "passed": 0,
+      "status": "no_observations",
+      "recommendation": null,
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-GH60",
+      "case_id": "GH60",
+      "user_inputs": {
+        "source_id": "CHK-03",
+        "site": "Gulhwa",
+        "coagulant": "FeCl3",
+        "raw_ntu": 60,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": null,
+        "baseline_mg_L": null,
+        "flow_m3_day": null,
+        "days_year": null,
+        "price_product_mass_fraction": null,
+        "price_krw_kg_product": null,
+        "price_source": null,
+        "grid_kgCO2e_kWh": null,
+        "household_month_kWh": null,
+        "assumption_status": "observation_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": null,
+        "active_mass_basis": null,
+        "flow": null,
+        "days_year": null,
+        "purchase_price": null,
+        "household_month_kWh": null
+      },
+      "eligible": 12,
+      "passed": 3,
+      "status": "observation_only",
+      "recommendation": {
+        "condition_ids": [
+          "Gulhwa_pH7_D80"
+        ],
+        "dose_actual_mg_L": 80.16,
+        "observations": [
+          {
+            "source_row": 28,
+            "dose_input_id": "DOSE_LEVEL_04",
+            "initial_ntu": 48,
+            "target_ph": 7,
+            "measured_ph": 6.98,
+            "ntu_30min": 2.3,
+            "observation_note": null
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-GH58",
+      "case_id": "GH58",
+      "user_inputs": {
+        "source_id": "CHK-04",
+        "site": "Gulhwa",
+        "coagulant": "FeCl3",
+        "raw_ntu": 58,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": null,
+        "baseline_mg_L": null,
+        "flow_m3_day": null,
+        "days_year": null,
+        "price_product_mass_fraction": null,
+        "price_krw_kg_product": null,
+        "price_source": null,
+        "grid_kgCO2e_kWh": null,
+        "household_month_kWh": null,
+        "assumption_status": "observation_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": null,
+        "active_mass_basis": null,
+        "flow": null,
+        "days_year": null,
+        "purchase_price": null,
+        "household_month_kWh": null
+      },
+      "eligible": 12,
+      "passed": 3,
+      "status": "observation_only",
+      "recommendation": {
+        "condition_ids": [
+          "Gulhwa_pH7_D80"
+        ],
+        "dose_actual_mg_L": 80.16,
+        "observations": [
+          {
+            "source_row": 28,
+            "dose_input_id": "DOSE_LEVEL_04",
+            "initial_ntu": 48,
+            "target_ph": 7,
+            "measured_ph": 6.98,
+            "ntu_30min": 2.3,
+            "observation_note": null
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-GH5799",
+      "case_id": "GH5799",
+      "user_inputs": {
+        "source_id": "CHK-04",
+        "site": "Gulhwa",
+        "coagulant": "FeCl3",
+        "raw_ntu": 57.99,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": null,
+        "baseline_mg_L": null,
+        "flow_m3_day": null,
+        "days_year": null,
+        "price_product_mass_fraction": null,
+        "price_krw_kg_product": null,
+        "price_source": null,
+        "grid_kgCO2e_kWh": null,
+        "household_month_kWh": null,
+        "assumption_status": "observation_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": null,
+        "active_mass_basis": null,
+        "flow": null,
+        "days_year": null,
+        "purchase_price": null,
+        "household_month_kWh": null
+      },
+      "eligible": 11,
+      "passed": 3,
+      "status": "observation_only",
+      "recommendation": {
+        "condition_ids": [
+          "Gulhwa_pH7_D80"
+        ],
+        "dose_actual_mg_L": 80.16,
+        "observations": [
+          {
+            "source_row": 28,
+            "dose_input_id": "DOSE_LEVEL_04",
+            "initial_ntu": 48,
+            "target_ph": 7,
+            "measured_ph": 6.98,
+            "ntu_30min": 2.3,
+            "observation_note": null
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_MASS",
+      "case_id": "NO_MASS",
+      "user_inputs": {
+        "source_id": "E02 M10 M11",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": null,
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "observation_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": null,
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "observation_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": null,
+        "scenarios": []
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_PRICE",
+      "case_id": "NO_PRICE",
+      "user_inputs": {
+        "source_id": "E05",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": null,
+        "price_source": null,
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": null,
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "decrease",
+          "active_kg_day": 786.7332,
+          "active_kg_year": 287157.6180,
+          "dose_reduction_pct": 33.00,
+          "price_product_kg_day": 2070.35052631578947368421052631578947,
+          "cost_krw_day": null,
+          "cost_krw_year": null,
+          "baseline_cost_krw_year": null,
+          "recommended_cost_krw_year": null
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_PRICE-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": 59.3443924632128303608073593207902990
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_PRICE-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": 59.3443924632128303608073593207902990
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_PRICE-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 837.794574599260172626387176325524044,
+              "fe_tCO2e_year": 305.795019728729963008631319358816276
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 276.472209617755856966707768187422935,
+              "fe_tCO2e_year": 100.912356510480887792848335388409371,
+              "household_year_equivalent": 71.9708589447474751184259464103201499
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_DAYS",
+      "case_id": "NO_DAYS",
+      "user_inputs": {
+        "source_id": "E05",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": null,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": 0.4173,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": null,
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "decrease",
+          "active_kg_day": 786.7332,
+          "active_kg_year": null,
+          "dose_reduction_pct": 33.00,
+          "price_product_kg_day": 2070.35052631578947368421052631578947,
+          "cost_krw_day": 621105.157894736842105263157894736842,
+          "cost_krw_year": null,
+          "baseline_cost_krw_year": null,
+          "recommended_cost_krw_year": null
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_DAYS-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": null
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": null
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": null,
+              "household_year_equivalent": null
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_DAYS-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": null
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": null
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": null,
+              "household_year_equivalent": null
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_DAYS-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 837.794574599260172626387176325524044,
+              "fe_tCO2e_year": null
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": null
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 276.472209617755856966707768187422935,
+              "fe_tCO2e_year": null,
+              "household_year_equivalent": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "report_id": "E05-20261223-v1.0.1-NO_GRID",
+      "case_id": "NO_GRID",
+      "user_inputs": {
+        "source_id": "E05",
+        "site": "Eonyang",
+        "coagulant": "FeCl3",
+        "raw_ntu": 33,
+        "target_30min_ntu": 3,
+        "dose_unit": "mg/L",
+        "mass_basis": "active_FeCl3_assumed",
+        "baseline_mg_L": 60,
+        "flow_m3_day": 39734,
+        "days_year": 365,
+        "price_product_mass_fraction": 0.38,
+        "price_krw_kg_product": 300,
+        "price_source": "P03_H_assumed",
+        "grid_kgCO2e_kWh": null,
+        "household_month_kWh": 280,
+        "assumption_status": "scenario_only"
+      },
+      "observed_or_predicted": {
+        "selected_jar_dose_and_turbidity": "observed",
+        "baseline": "assumed",
+        "active_mass_basis": "assumed",
+        "flow": "assumed",
+        "days_year": "assumed",
+        "purchase_price": "assumed",
+        "household_month_kWh": "assumed"
+      },
+      "eligible": 12,
+      "passed": 9,
+      "status": "scenario_only",
+      "recommendation": {
+        "condition_ids": [
+          "Eonyang_pH7_D40"
+        ],
+        "dose_actual_mg_L": 40.2,
+        "observations": [
+          {
+            "source_row": 10,
+            "dose_input_id": "DOSE_LEVEL_02",
+            "initial_ntu": 31.8,
+            "target_ph": 7,
+            "measured_ph": 7.07,
+            "ntu_30min": 1.7,
+            "observation_note": "5분 탁도 측정하다가 한번 흔들려서 가라앉은 덩어리들이 좀 부유함"
+          }
+        ]
+      },
+      "energy_results": {
+        "carbon_total_kgCO2e": null,
+        "delta_carbon_kgCO2e": null,
+        "delta_energy_kWh": null,
+        "comparison": {
+          "direction": "decrease",
+          "active_kg_day": 786.7332,
+          "active_kg_year": 287157.6180,
+          "dose_reduction_pct": 33.00,
+          "price_product_kg_day": 2070.35052631578947368421052631578947,
+          "cost_krw_day": 621105.157894736842105263157894736842,
+          "cost_krw_year": 226703382.631578947368421052631578947,
+          "baseline_cost_krw_year": 686979947.368421052631578947368421053,
+          "recommended_cost_krw_year": 460276564.736842105263157894736842105
+        },
+        "scenarios": [
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_GRID-INC23_MSP",
+            "factor_id": "INC23_MSP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite + scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": null
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_GRID-INC23_SP",
+            "factor_id": "INC23_SP",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "scrap + pickling acids",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 47,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.289765721331689272503082614056720099,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 690.813070283600493218249075215782984,
+              "fe_tCO2e_year": 252.146770653514180024660912453760789
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 462.844757090012330456226880394574599,
+              "fe_tCO2e_year": 168.938336337854500616522811344019729
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 227.968313193588162762022194821208385,
+              "fe_tCO2e_year": 83.2084343156596794081381011097410604,
+              "household_year_equivalent": null
+            }
+          },
+          {
+            "comparison_id": "E05-20261223-v1.0.1-NO_GRID-INC23_M",
+            "factor_id": "INC23_M",
+            "source_id": "INCOPA_LCA_2023",
+            "manufacturing_route": "magnetite",
+            "source_url": "https://www.incopa.org/wp-content/uploads/2023/10/INCOPA-ExecutiveSummary_A4-Booklet-1.pdf#page=3",
+            "source_location": "p.3 Figure 1, p.4 Table 2",
+            "publication_year": 2023,
+            "inventory_year": 2022,
+            "mass_basis": "active_FeCl3",
+            "factor_status": "scenario_only",
+            "g_co2e_per_mol_fe": 57,
+            "g_active_fecl3_per_mol": 162.2,
+            "factor_value": 0.351418002466091245376078914919852035,
+            "unit": "kgCO2e/kg_active_FeCl3",
+            "boundary": "cradle-to-gate",
+            "baseline": {
+              "comparison_role": "baseline",
+              "condition_ids": [],
+              "active_kg_day": 2384.04,
+              "fe_kgCO2e_day": 837.794574599260172626387176325524044,
+              "fe_tCO2e_year": 305.795019728729963008631319358816276
+            },
+            "recommended": {
+              "comparison_role": "recommended",
+              "condition_ids": [
+                "Eonyang_pH7_D40"
+              ],
+              "active_kg_day": 1597.3068,
+              "fe_kgCO2e_day": 561.322364981504315659679408138101110,
+              "fe_tCO2e_year": 204.882663218249075215782983970406905
+            },
+            "comparison": {
+              "fe_kgCO2e_day": 276.472209617755856966707768187422935,
+              "fe_tCO2e_year": 100.912356510480887792848335388409371,
+              "household_year_equivalent": null
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

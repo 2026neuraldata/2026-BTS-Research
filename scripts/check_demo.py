@@ -82,11 +82,14 @@ def scenario(routes, current, proposed, flow):
 
 
 def check_carbon():
-    routes = read_csv(ROOT / "deliverables/E/E05/routes_draft.csv")
+    routes = read_csv(ROOT / "deliverables/E/E05/incopa_2023_factors.csv")
     expected = {"INC23_MSP": "47", "INC23_SP": "47", "INC23_M": "57"}
     require(len(routes) == 3 and {r["route_id"]: r["g_co2e_per_mol_fe"] for r in routes} == expected,
             "Check Figure 1 and route IDs")
     require(all(D(r["g_active_fecl3_per_mol"]) == D("162.2") for r in routes), "Check mass basis")
+    require(all(r["publication_year"] == "2023" and r["inventory_year"] == "2022"
+                and r["mass_basis"] == "active_FeCl3" and r["source_unit"] == "gCO2e/mol_Fe"
+                and r["boundary"] == "cradle-to-gate" for r in routes), "Check E05 source and units")
     base, rec, flow = D("60"), D("40.2"), D("39734")
     mass, cost, values = scenario(routes, base, rec, flow)
     require((mass, round(cost)) == (D("786.7332"), 226703383), "H mismatch")

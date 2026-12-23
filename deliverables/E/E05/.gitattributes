@@ -1,0 +1,7 @@
+# Preserve the exact E05 handoff bytes for SHA-256 verification on every OS.
+e05_handoff.md -text
+incopa_2023_factors.csv -text
+e05_checks.csv -text
+manifest.json -text
+verify_e05.py -text
+reference/* -text

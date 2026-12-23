@@ -1,0 +1,18 @@
+﻿case_id,purpose,source_id,site,raw_ntu,target_30min_ntu,coagulant,dose_unit,mass_basis,baseline_mg_L,flow_m3_day,days_year,price_product_mass_fraction,price_krw_kg_product,price_source,grid_kgCO2e_kWh,household_month_kWh,assumption_status
+EY03,"전시본 H, I, J",P03+E05,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,60,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+EY15,목표 강화,CHK-09A,Eonyang,33,1.5,FeCl3,mg/L,active_FeCl3_assumed,60,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+EY03R,목표 복귀,CHK-09A,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,60,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+LOW,기준이 추천보다 낮음,CHK-09,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,20.1,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+SAME,기준과 추천이 같음,CHK-09,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,40.2,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+NO_BASE,기준 누락,CHK-09,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+ZERO,기준 0과 누락 구분,E04-07 adapted,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,0,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+NO_FLOW,유량 누락,E05,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,60,,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+NO_HIT,목표를 충족하는 조건 없음,CHK-05,Eonyang,33,0.4,FeCl3,mg/L,active_FeCl3_assumed,60,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+NO_ROWS,원수 범위 내 관측 없음,CHK-05,Eonyang,100,3,FeCl3,mg/L,active_FeCl3_assumed,60,39734,365,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+GH60,"굴화 관측만 비교, 언양 가정 미적용",CHK-03,Gulhwa,60,3,FeCl3,mg/L,,,,,,,,,,observation_only
+GH58,"굴화 관측만 비교, 언양 가정 미적용",CHK-04,Gulhwa,58,3,FeCl3,mg/L,,,,,,,,,,observation_only
+GH5799,"굴화 관측만 비교, 언양 가정 미적용",CHK-04,Gulhwa,57.99,3,FeCl3,mg/L,,,,,,,,,,observation_only
+NO_MASS,유효성분 가정 미선택,E02 M10 M11,Eonyang,33,3,FeCl3,mg/L,,60,39734,365,0.38,300,P03_H_assumed,0.4173,280,observation_only
+NO_PRICE,"가격 자료 누락, 비용만 보류",E05,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,60,39734,365,0.38,,,0.4173,280,scenario_only
+NO_DAYS,"가동일 누락, 연간값 보류",E05,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,60,39734,,0.38,300,P03_H_assumed,0.4173,280,scenario_only
+NO_GRID,"전력계수 누락, 가구 환산만 보류",E05,Eonyang,33,3,FeCl3,mg/L,active_FeCl3_assumed,60,39734,365,0.38,300,P03_H_assumed,,280,scenario_only

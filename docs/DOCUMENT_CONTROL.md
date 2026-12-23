@@ -10,7 +10,7 @@
 | 평가 설계/실행 | [평가 규격](EVALUATION_PROTOCOL.md), [L02 설정](../deliverables/L/L02/evaluation_config.json), [허용자료](../deliverables/L/L02/corpus_manifest.json) |
 | 채점 세부 | 팀 내부 rubric/Gold 열람 허용; 실제 채점 단계 및 개발 활용 제한; 공개 설정의 형식 규칙과 일치 |
 | 시연과 현장 발표 | [참석·배점](FINAL_EVENT.md), [운영안](DEMO.md), [모니터 전시](MONITOR.md), [검증 양식](../templates/demo_check.csv) |
-| 2023 개정 | [E05 인계 기준](../deliverables/E/E05/) → C10 시연용 빌드. 승인 전까지 계획으로 관리함 |
+| 2023 개정 | 12/23 [E05 v1.0.1](../deliverables/E/E05/) 검산·팀 공유 완료. 12/26 [C10](../deliverables/C/C10/) 시연용 빌드 반영·검수 예정 |
 | 기존 에너지 | [E01 산식](../deliverables/E/E01/formulas.md), [계수](../deliverables/E/E01/energy_factors.csv), [해석 규격](ENERGY_SPEC.md) |
 | 보안 | [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) |
 | 변경 이력 | [과거 기록 목록](HISTORY_INDEX.md); 날짜별 manifest는 해당 배포 당시 증빙 |

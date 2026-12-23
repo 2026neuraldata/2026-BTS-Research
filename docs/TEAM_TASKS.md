@@ -6,7 +6,7 @@
 
 - **12/11** [P02](tasks/P02.md) 포스터 전체 초안 완성 → **12/12–12/17** [P03](tasks/P03.md) 포스터 제작 및 PDF·편집 원본 보존 · 공식 PPT 제출 기한 12/13 · [12/17 전시본](../deliverables/P/P03/).
 - **12/17–12/20** [G05](tasks/G05.md) [최종결과보고서](FINAL_EVENT.md) · 김선우 · 공식 마감 12/20 · 12/23 완료 확인 · 기업 활용확인서 별도.
-- **12/23 마감** · [E05](tasks/E05.md) [INCOPA 2023 산정 기준 개정·검산·인계](../deliverables/E/E05/README.md) · 김선우 · 미착수.
+- **12/23** [E05](tasks/E05.md) [INCOPA 2023 산정 기준 개정·검산·인계](../deliverables/E/E05/README.md) · 김선우 · 완료.
 - [C09](tasks/C09.md) [시연 서버·웹 기능·QR 준비](../deliverables/C/C09/README.md) · 12/23 허재영 완료. 최종 주소 12/24 전달 예정, QR 원본 12/24 수령 예상(미확정). 실기기 검증은 별도임.
 - **12/23** [P04](tasks/P04.md) 발표구성·장비 점검 · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안](MONITOR.md)을 구성함.
 - **12/24–12/25** [G06](tasks/G06.md) 모니터 전시 자료 구성 · 김선우가 [전시할 내용과 표시 방식](MONITOR.md)을 정하고 자료를 준비함.
@@ -24,7 +24,7 @@
 - **진행 관리 규칙:** 김선우가 제출 대상 업무의 산출물과 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.
 - **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.
 - **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.
-- **12/23 상태 기준:** 취소 1개 · 완료 31개 · 미착수 9개. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 개인 학습에 대한 확인 기록은 수집하지 않음.
+- **12/23 상태 기준:** 취소 1개 · 완료 32개 · 미착수 8개. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 개인 학습에 대한 확인 기록은 수집하지 않음.
 - **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.
 
 **공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.
@@ -49,7 +49,7 @@
 <tr><td width="90">🟡 <a href="tasks/P02.md"><strong>P02</strong></a></td><td width="390">포스터 전체 초안 완성</td><td width="180">김선우</td><td width="140">12/11</td><td width="80">완료</td></tr>
 <tr><td width="90">🟡 <a href="tasks/P03.md"><strong>P03</strong></a></td><td width="390">포스터 제작 및 PDF·편집 원본 보존</td><td width="180">김선우</td><td width="140">12/12–12/17</td><td width="80">완료</td></tr>
 <tr><td width="90">🔴 <a href="tasks/G05.md"><strong>G05</strong></a></td><td width="390">최종결과보고서 제출 마감 및 접수 확인</td><td width="180">김선우</td><td width="140">12/17–12/20</td><td width="80">완료</td></tr>
-<tr><td width="90">🟢 <a href="tasks/E05.md"><strong>E05</strong></a></td><td width="390">INCOPA 2023 LLM 업데이트 총괄 및 E 산정 기준 인계</td><td width="180">김선우</td><td width="140">12/23</td><td width="80">미착수</td></tr>
+<tr><td width="90">🟢 <a href="tasks/E05.md"><strong>E05</strong></a></td><td width="390">INCOPA 2023 LLM 업데이트 총괄 및 E 산정 기준 인계</td><td width="180">김선우</td><td width="140">12/23</td><td width="80">완료</td></tr>
 <tr><td width="90">🟡 <a href="tasks/P04.md"><strong>P04</strong></a></td><td width="390">발표구성·장비 점검</td><td width="180">김선우</td><td width="140">12/23</td><td width="80">미착수</td></tr>
 <tr><td width="90">🔴 <a href="tasks/G06.md"><strong>G06</strong></a></td><td width="390">모니터 전시 자료 구성</td><td width="180">김선우</td><td width="140">12/24–12/25</td><td width="80">미착수</td></tr>
 <tr><td width="90">🟡 <a href="tasks/P05.md"><strong>P05</strong></a></td><td width="390">발표대본·장비 확정</td><td width="180">김선우</td><td width="140">12/24–12/25</td><td width="80">미착수</td></tr>

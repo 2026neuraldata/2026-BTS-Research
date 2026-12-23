@@ -171,6 +171,13 @@
     "presentation_revision": {
       "source": "INCOPA 2023 Figure 1",
       "handoff": "E05",
+      "handoff_status": "done",
+      "handoff_date": "12/23",
+      "handoff_version": "E05-20261223-v1.0.1",
+      "handoff_path": "deliverables/E/E05/e05_handoff.md",
+      "factors_path": "deliverables/E/E05/incopa_2023_factors.csv",
+      "checks_path": "deliverables/E/E05/e05_checks.csv",
+      "manifest_path": "deliverables/E/E05/manifest.json",
       "implementation": "C10",
       "reference": "deliverables/E/E05/README.md",
       "status": "planned"
