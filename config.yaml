@@ -23,12 +23,12 @@
     "pause_end": "12/18",
     "presentation": "12/29",
     "materials_freeze": "12/26",
-    "verification_window": {"start": "12/26", "end": "12/27"},
     "completion_report_dates": {"C09": "12/23"},
     "non_working_period_exceptions": {
       "P02": {"start": "12/8", "end": "12/8"},
       "P03": {"start": "12/10", "end": "12/10"},
-      "C08": {"start": "12/7", "end": "12/9"}
+      "C08": {"start": "12/7", "end": "12/9"},
+      "P06": {"start": "12/24", "end": "12/25"}
     },
     "non_working_periods": [
       {
@@ -40,11 +40,6 @@
         "start": "12/24",
         "end": "12/25",
         "reason": "크리스마스 휴식"
-      },
-      {
-        "start": "12/28",
-        "end": "12/28",
-        "reason": "팀 일정으로 업무·점검 없음"
       }
     ]
   },
@@ -186,8 +181,6 @@
       "docs/TEAM_TASKS.md"
     ],
     "task_detail_dir": "docs/tasks",
-    "study_guide": "docs/RESEARCH_BRIEF.md",
-    "study_check": "templates/research_check.csv",
     "no_tasks_during_exam_pause": true,
     "no_tasks_during_non_working_periods": true
   },
@@ -224,7 +217,7 @@
       "qr_original": {"expected_date": "12/24", "received": false}
     },
     "preparation_task": "G06",
-    "verification_task": "P06",
+    "verification_task": "G06",
     "public_url_verified": false,
     "pc_verified": false,
     "simultaneous_access_verified": false,

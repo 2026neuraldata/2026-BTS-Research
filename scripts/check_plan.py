@@ -60,15 +60,13 @@ if sum(event['onsite_rubric'].values())!=event['onsite_points']:
 if 'task_hours' in event or 'p06_team_start' in event or 'verification_only' in cfg['dates']:
     errors.append('Remove obsolete time slots and single-day review settings')
 freeze=cfg['dates']['materials_freeze']
-window=cfg['dates']['verification_window']
 event_day=cfg['dates']['presentation']
-if (freeze,window['start'],window['end'],event_day)!=('12/26','12/26','12/27','12/29'):
-    errors.append('Check preparation, asynchronous checks and event dates')
-if not any(a<=parse_date('12/28')<=b for a,b,_ in pauses):
-    errors.append('12/28 must be a non-working day')
-expected_windows={'E05':('12/23','12/23'),'C09':('12/23','12/23'),'P07':(event_day,event_day)}
-expected_windows.update({k:(freeze,freeze) for k in ('C10','P04','P05','G06')})
-expected_windows.update({k:(window['start'],window['end']) for k in ('P06','G07')})
+if (freeze,event_day)!=('12/26','12/29'):
+    errors.append('Check materials freeze and event dates')
+expected_windows={'P06':('12/24','12/25'),'P05':('12/26','12/27'),
+                  'P06-1':('12/28','12/28'),'P07':(event_day,event_day)}
+expected_windows.update({k:('12/23','12/23') for k in ('E05','C09','P04')})
+expected_windows.update({k:(freeze,freeze) for k in ('C10','G06')})
 for task,(first,last) in expected_windows.items():
     row=by_id.get(task,{})
     if (row.get('start'),row.get('due'))!=(first,last):
@@ -76,33 +74,34 @@ for task,(first,last) in expected_windows.items():
     if re.search(r'\b[0-2]?\d:[0-5]\d', ' '.join(row.values())):
         errors.append(f'{task}: personal time slot in task ledger')
 for row in tasks:
-    if row['id'] not in ('P06','G07','P07') and row['status']!='cancelled' and parse_date(row['due'])>parse_date(freeze):
+    if row['status']=='cancelled':continue
+    if row['id'] not in ('P05','P06-1','P07') and parse_date(row['due'])>parse_date(freeze):
         errors.append(row['id']+': preparation after materials freeze')
+    if row['id']!='P06' and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
+        errors.append(row['id']+': unexpected holiday work')
 milestones=read_csv('management/milestones.csv')
 for row in milestones:
-    if row['date']=='12/28':
-        errors.append('No 12/28 work or review milestone')
-    if row['date'] in ('12/26','12/27') and re.search(r'\d+:\d+',row['title']):
+    if row['date']=='12/28' and not row['title'].startswith('P06-1 '):
+        errors.append('Only personal packing on 12/28')
+    if row['date'] in ('12/23','12/24','12/25','12/26','12/27','12/28') and re.search(r'\d+:\d+',row['title']):
         errors.append('Personal time slot in milestones')
-    for task in set(re.findall(r'(?:^|· )([A-Z][0-9]{2})\b',row['title'])) & set(expected_windows):
-        if row['date'] in ('12/26','12/27','12/29'):
-            first,last=expected_windows[task]
-            if not parse_date(first)<=parse_date(row['date'])<=parse_date(last):
-                errors.append(task+': milestone outside task window')
+    task=row['title'].split()[0]
+    if task in expected_windows and not (task=='C09' and row['title'].startswith('C09 자료 전달 안내')):
+        first,last=expected_windows[task]
+        if not parse_date(first)<=parse_date(row['date'])<=parse_date(last):
+            errors.append(task+': milestone outside task window')
 people={'김선우','임수현','이건희','허재영'}
-for task in ('G07','P05'):
-    owners=by_id.get(task,{}).get('owner','').split(';')
+for task in ('P05','P06-1'):
+    row=by_id.get(task,{})
+    owners=row.get('owner','').split(';')
     if set(owners)!=people or len(owners)!=4:
         errors.append(task+': all four named owners required')
-for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P04'),('G06','P05'),('P06','G06'),('G07','P05'),('G07','G06'),('P07','P06'),('P07','G07')]:
+    if not row.get('deliverables','').startswith('없음'):
+        errors.append(task+': individual task requires no submission')
+for task in ('P04','P06'):
+    if by_id.get(task,{}).get('owner')!='김선우':errors.append(task+': sole owner must be 김선우')
+for task,dep in [('C10','E05'),('C10','C09'),('G06','C10'),('G06','C09'),('G06','P06'),('P06','P04'),('P06-1','P06'),('P07','P06'),('P07','P06-1'),('P07','G06')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
-study=read_csv(cfg['tracking']['study_check'])
-if len(study)!=4 or {r['이름'] for r in study}!=people or len({r['타분야_질문'] for r in study})!=4:
-    errors.append('G07 needs four distinct cross-topic questions')
-if any(r['상태']!='미확인' or r['공통7문항_대조']!='미확인' or any(r[k] for k in ('연구흐름_한문장','답변','근거_문서와위치','교정사항_또는_남은의문')) for r in study):
-    errors.append('Keep G07 answers and completion records private')
-if (ROOT/cfg['tracking']['study_guide']).read_text(encoding='utf-8').count('<details>')!=7:
-    errors.append('G07 must cover all seven shared questions')
 development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
 if len(development)<10 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
     errors.append('Development tasks must appear in C01–C10 order')
@@ -127,29 +126,28 @@ for row in checks:
         errors.append('Use a private copy for real demo results')
 if demo['preparation_record']!='deliverables/C/C09/README.md':
     errors.append('Wrong C09 preparation record')
-if (demo.get('preparation_task'),demo.get('verification_task'))!=('G06','P06'):
+if (demo.get('preparation_task'),demo.get('verification_task'))!=('G06','G06'):
     errors.append('Incorrect preparation or review task')
 expected_checks={f'CHK-{i:02}':task for task,first,last in
-                 [('C10',1,10),('G06',11,18),('P06',19,20),('P07',21,23)]
+                 [('C10',1,10),('G06',11,20),('P07',21,23)]
                  for i in range(first,last+1)}
-expected_checks.update({'CHK-09A':'C10','CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'P06','CHK-21A':'P07'})
+expected_checks.update({'CHK-09A':'C10','CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'G06','CHK-21A':'P07'})
 if {r['check_id']:r['task'] for r in checks}!=expected_checks:
     errors.append('Demo check assigned to the wrong stage')
 if by_id.get('C09',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():
     errors.append('C09: missing preparation record')
-if by_id.get('P06',{}).get('status')=='done':
-    if by_id.get('G06',{}).get('status')!='done':errors.append('P06: missing frozen materials')
+if by_id.get('G06',{}).get('status')=='done':
     # A verified fallback does not certify an unavailable live channel.
     routes=set(demo.get('reviewed_routes',[]))
     required={'laptop':['pc_verified'],'qr':['public_url_verified'],'concurrent':['pc_verified','public_url_verified','simultaneous_access_verified'],'video':['backup_verified'],'offline':[],'print':[]}
-    if not routes or routes-set(required):errors.append('P06: identify the reviewed routes')
+    if not routes or routes-set(required):errors.append('G06: identify the reviewed routes')
     if routes & {'laptop','qr','concurrent','video'} and by_id.get('C10',{}).get('status')!='done':
-        errors.append('P06: missing approved C10 build for app or recording')
+        errors.append('G06: missing approved C10 build for app or recording')
     for route in routes & set(required):
         for flag in required[route]:
-            if demo.get(flag) is not True:errors.append(f'P06: missing {flag}')
+            if demo.get(flag) is not True:errors.append(f'G06: missing {flag}')
 if by_id.get('C10',{}).get('status')=='done' and by_id.get('E05',{}).get('status')!='done':
     errors.append('C10: missing E05 sign-off')
 if errors:
     print('\n'.join(errors));sys.exit(1)
-print(f'PASS: {len(tasks)} tasks; acyclic dependencies; handoffs, pauses, freeze and asynchronous checks validated; 289 Drive + 4 ZIP-only source records.')
+print(f'PASS: {len(tasks)} tasks; acyclic dependencies; handoffs, pauses, freeze and individual tasks validated; 289 Drive + 4 ZIP-only source records.')

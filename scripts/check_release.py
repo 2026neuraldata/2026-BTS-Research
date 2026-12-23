@@ -61,7 +61,7 @@ actual=Counter((label,posixpath.normpath(posixpath.join('docs',href))) for href,
 if actual!=expected:fail('task ID links do not match the assignment ledger')
 # The two progress tables cover every ID once, including the historical records.
 progress_expected=Counter((t['id'],f"{detail_dir}/{t['id']}.md") for t in tasks)
-progress_links=re.findall(r'^\| [^|]*?\[\*\*([A-Z][0-9]+)\*\*\]\(([^)]+)\) \|',read('PROGRESS.md'),re.M)
+progress_links=re.findall(r'^\| [^|]*?\[\*\*([A-Z][0-9]+(?:-[0-9]+)?)\*\*\]\(([^)]+)\) \|',read('PROGRESS.md'),re.M)
 if Counter(progress_links)!=progress_expected:fail('progress ID links do not match the task ledger')
 detail_paths=sorted(path for path in files if posixpath.dirname(path)==detail_dir and path.endswith('.md'))
 if set(detail_paths)!={path for _,path in progress_expected}:fail('missing, untracked or obsolete task detail page')
@@ -79,10 +79,10 @@ for task_id,path in progress_expected:
   data_rows=[s for s in lines if s.startswith('| ') and s.endswith(' |')]
   if len(data_rows)<2 or data_rows[1].split('|')[2].strip()!=periods[task_id]:fail('detail period: '+task_id)
 for line in read('PROGRESS.md').splitlines():
- match=re.match(r'^\| [^|]*?\[\*\*([A-Z]\d+)\*\*\]',line)
+ match=re.match(r'^\| [^|]*?\[\*\*([A-Z]\d+(?:-\d+)?)\*\*\]',line)
  if match and line.split('|')[4].strip()!=periods.get(match[1]):fail('progress period: '+match[1])
 for line in read('docs/TEAM_TASKS.md').splitlines():
- match=re.search(r'<strong>([A-Z]\d+)</strong>',line)
+ match=re.search(r'<strong>([A-Z]\d+(?:-\d+)?)</strong>',line)
  if match:
   cells=re.findall(r'<td [^>]+>(.*?)</td>',line)
   if len(cells)!=5 or cells[3]!=periods.get(match[1]):fail('team period: '+match[1])
@@ -140,15 +140,15 @@ if len(g04_m)!=1:fail('milestones must contain exactly one current G04 row')
 elif g04_m[0]['date']!=g04.get('due') or not g04_m[0]['title'].startswith(g04.get('due','')+' 회의'):
  fail('milestones G04 date/title mismatch with task ledger')
 schedule_paths=['README.md','PROGRESS.md','docs/TEAM_TASKS.md','docs/ROADMAP.md','docs/DECISIONS.md','docs/EVALUATION_PROTOCOL.md','docs/EVALUATION_ACCESS_CONTROL.md','docs/PDF_EVIDENCE_SPEC.md','docs/DOCUMENT_CONTROL.md','docs/POSTER_PLAN.md','deliverables/C/C01/README.md']
-schedule_paths+=['docs/DEMO.md','docs/MONITOR.md','docs/FINAL_EVENT.md','docs/RESEARCH_BRIEF.md','deliverables/C/C07/README.md','deliverables/C/C08/README.md','deliverables/C/C09/README.md','deliverables/C/C10/README.md','deliverables/E/E05/README.md','management/milestones.csv','templates/demo_check.csv']
+schedule_paths+=['docs/DEMO.md','docs/MONITOR.md','docs/FINAL_EVENT.md','deliverables/C/C07/README.md','deliverables/C/C08/README.md','deliverables/C/C09/README.md','deliverables/C/C10/README.md','deliverables/E/E05/README.md','management/milestones.csv','templates/demo_check.csv']
 for path in schedule_paths+detail_paths:
  text=read(path)
- # Check for superseded assignments, allowing explicit no-work notices.
- for phrase in ['12/23 보고','12/27 G06','12/27 확정본','12/28 P06','12/28 점검 전용','12/28 최종 점검','12/26 오전','12/27 17:00','12/26 08:30','12/28 14:30','12/28 17:30']:
+ # Check for superseded assignments, allowing individual packing.
+ for phrase in ['12/23 보고','12/27 G06','12/27 확정본','12/28 점검 전용','12/28 최종 점검','12/26 오전','12/27 17:00','12/26 08:30','12/28 14:30','12/28 17:30']:
   if phrase in text:fail('obsolete preparation instruction: '+path+' '+phrase)
  for notice in re.findall(r'12/28[^.\n|]*',text):
-  if re.search(r'점검|리허설|제작|재배포',notice) and not re.search(r'없|않|제외|금지|취소',notice):
-   fail('work scheduled on the unavailable day: '+path)
+  if re.search(r'업무·점검 없음|전원 업무 없음|기기 시험 진행|리허설 실시|^\s*P06(?!-1)\b',notice):
+   fail('obsolete 12/28 instruction: '+path)
  for phrase in ['meeting_1129.md','G03/C07','G03/C09','G02/G03','G03 확인 결과','G03 실행 범위 확인','11/29 제출할 실제 PDF','11/28–11/29']:
   if phrase in text:fail('obsolete schedule instruction: '+path+' : '+phrase)
  for line in text.splitlines():
