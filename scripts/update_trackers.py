@@ -106,7 +106,7 @@ def event_summary(directory):
   f"- **{energy['due']} 마감** · {ref('E05','INCOPA 2023 산정 기준 개정·검산·인계',revision)} · {energy['owner']} · {labels[energy['status']]}.",
   f"- {ref('C09','시연 서버·웹 기능·QR 준비',preparation)} · {prep['due']} {prep['owner']} {labels[prep['status']]}. 최종 주소 {url_status}, QR 원본 {qr_status}. 실기기 검증은 별도임.",
   f"- {entry('P04')} · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안]({display})을 구성함.",
-  f"- {entry('G06')} · 김선우가 [관람용 30초 무음 반복 화면과 심사용 고정 비교표]({display})를 구성함.",
+  f"- {entry('G06')} · 김선우가 [전시할 내용과 표시 방식]({display})을 정하고 자료를 준비함.",
   f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.",
   f"- **{app['due']}** {ref('C10','허재영 앱 반영·김선우 검수·승인본 배포',app_notes+'/')} → {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 이후 변경 없음.",
   f"- {entry('P06')} · 각자 AI에 [GitHub 링크](https://github.com/2026neuraldata/2026-BTS-Research)를 입력해 학습함. 제출·공유 없음.",
