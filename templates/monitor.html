@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>카본로직 · 67번 부스 | 목표 탁도와 응집제 주입량</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#082f3b;--teal:#00695f;--mint:#b3f6dd;--paper:#f1f7f5;--rule:#a8c5c0;--steel:#375b65}
+body{margin:0;background:var(--ink);color:var(--ink);font:500 1.63rem/1.35 "Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums;letter-spacing:-.035em;min-height:100vh;display:grid;place-items:center}
+html{font-size:min(1vw,1.77777778vh)}
+main{width:100rem;height:56.25rem;display:grid;grid-template-columns:73rem 27rem;background:var(--paper)}
+article,aside{display:flex;flex-direction:column;min-width:0}
+article{padding:2.7rem 3.6rem 2.3rem}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:.7rem}
+header{border-bottom:.11rem solid var(--rule);padding-bottom:1.4rem;color:var(--teal);font-size:1.52rem;font-weight:700}
+header b{font-size:1.93rem;letter-spacing:-.06em;color:var(--ink);margin-right:.9rem}
+footer{color:var(--steel);border-top:.11rem solid var(--rule);padding-top:1.15rem;font-size:1.27rem}
+aside{padding:2.8rem 2.6rem;color:#fff;background:var(--ink);justify-content:space-between}
+.booth{font-weight:700;font-size:1.75rem;letter-spacing:.01em}
+.booth span{color:var(--mint)}
+.tip{font-size:1.5rem;color:#d0e9e7;line-height:1.65}
+aside h2{font-size:2.45rem;color:var(--mint);line-height:1.37;margin:0 0 1rem}
+.side{display:flex;flex-direction:column;gap:1.1rem}
+#qr{width:21rem;height:21rem;background:white;padding:1.25rem;object-fit:contain;border-radius:.5rem}
+.side .steps{font-size:1.9rem;font-weight:600;border-top:.1rem solid #5a8589;padding-top:1.25rem}
+.side .steps span{color:var(--mint);font-size:1.3rem;display:block;margin-bottom:.2rem}
+caption,.tag{font-size:1.65rem;font-weight:700;color:var(--teal);letter-spacing:-.03em}
+h1,h2,p{margin:0}
+h1{font-size:3.25rem;line-height:1.25;letter-spacing:-.055em}
+#intro h1{font-size:4.4rem;line-height:1.32}
+section{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.45rem}
+[hidden]{display:none!important}
+.targets{display:flex;align-items:baseline;gap:1.7rem;line-height:1.12;color:var(--teal);margin:.1rem 0 .8rem}
+.targets b{font-size:8rem;letter-spacing:-.06em}
+.targets .arrow{font-size:4rem;font-weight:400;align-self:center;color:var(--steel)}
+.targets span{font-size:2rem;font-weight:700}
+.lead{color:var(--steel);font-size:1.73rem;line-height:1.55}
+table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
+td,th{padding:.65rem .3rem;border-bottom:.09rem solid var(--rule)}
+th{font-weight:600;color:var(--steel);font-size:1.44rem}
+td{font-weight:700;font-size:1.92rem}
+#compare th{font-size:1.5rem}
+#compare td{font-size:2.25rem;padding:1.5rem .1rem}
+#compare td:nth-child(2){font-size:2.7rem;background:var(--teal);color:white}
+#grid{border-collapse:separate;border-spacing:.3rem}
+#grid td,#grid th{border:0;padding:.37rem .22rem}
+#grid td{font-size:1.78rem;background:#dfebe9;color:#476369}
+#grid td.pass{background:var(--mint);color:#074b44}
+#grid td.pick{background:var(--teal);color:white}
+#grid th:first-child{width:30%;text-align:left}
+#grid td.pick::before{content:"✓ ";font-weight:bold}
+#result{display:flex;align-items:baseline;gap:1rem;font-size:1.85rem}
+#result b{font-size:3.3rem;color:var(--teal)}
+#legend{font-size:1.32rem;color:var(--steel)}
+#meter{display:flex;gap:.45rem;align-items:center}
+#meter i{height:.35rem;flex:1;background:#456772}
+#meter i.on{background:var(--mint)}
+#still{font-size:1.4rem;color:var(--mint);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header><div><b>카본로직</b> 응집 전문 LLM</div><div>언양 · 30분 침전 실험</div></header>
+<section id="intro">
+  <p class="tag">같은 실험 12조건, 서로 다른 두 목표</p>
+  <h1>목표 탁도를 절반으로 낮추면<br>응집제는 얼마나 필요할까요?</h1>
+  <div class="targets"><b>3</b><span>NTU 이하</span><span class="arrow">→</span><b>1.5</b><span>NTU 이하</span></div>
+  <p class="lead">실험표에서 목표를 충족하는 가장 낮은 주입량을 찾습니다.<br>주입량이 같으면 관측 탁도가 낮은 조건을 고릅니다.</p>
+</section>
+<section id="experiment" hidden>
+  <div class="between"><h1 id="goal"></h1><strong class="tag" id="count"></strong></div>
+  <div class="between"><strong>30분 후 관측 탁도 (NTU)</strong><span id="legend">연두색은 목표 충족 · ✓ 선택 조건</span></div>
+  <table id="grid" aria-label="염화철 주입량과 목표 pH별 30분 후 관측 탁도">
+    <thead><tr><th>FeCl₃ (mg/L)</th><th>목표 pH 5</th><th>목표 pH 7</th><th>목표 pH 9</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="result"></p>
+</section>
+<section id="compare" hidden>
+  <p class="tag">두 목표에서 선택한 실험 조건</p>
+  <h1 id="delta"></h1>
+  <table aria-label="두 탁도 목표의 선택 결과">
+    <thead><tr><th>목표 탁도<br>(NTU 이하)</th><th>FeCl₃ 주입량<br>(mg/L)</th><th>목표 pH</th><th>30분 관측<br>(NTU)</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="lead" id="reason"></p>
+</section>
+<footer><span>언양 Jar Test · 조건별 1회 관측</span><span>연구용 비교 · 현장 적용 전 재검증 필요</span></footer>
+</article>
+<aside>
+  <div class="booth">UNIST <span> / 67번 부스</span></div>
+  <div class="side" id="invite">
+    <h2>노트북에서<br>직접 비교해 보세요</h2>
+    <div class="steps"><span>01</span>언양 예시 선택</div>
+    <div class="steps"><span>02</span>목표 탁도 바꾸기</div>
+    <div class="steps"><span>03</span>추천 근거·보고서 확인</div>
+  </div>
+  <div class="side" id="scan" hidden>
+    <h2>휴대폰으로<br>직접 체험해 보세요</h2>
+    <img id="qr" alt="부스 체험 QR 코드">
+    <p class="tip">스캔 후 언양 예시 선택<br>목표 3 → 1.5 NTU로 변경</p>
+  </div>
+  <div class="side" id="notes" hidden>
+    <h2>추천 근거를<br>확인하는 순서</h2>
+    <div class="steps"><span>01</span>목표 충족 여부</div>
+    <div class="steps"><span>02</span>최소 주입량</div>
+    <div class="steps"><span>03</span>관측 탁도 비교</div>
+  </div>
+  <div><div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="still" hidden>실험 결과 요약</div></div>
+</aside>
+</main>
+<!-- D02 data in dose order. Each row is [dose mg/L, 30-min NTU at target pH 5, 7, 9]. -->
+<script type="application/json" id="observations">[[20.1,4.1,4.8,4.4],[40.2,1.9,1.7,1.9],[60.3,1.1,1.2,1.3],[80.16,0.5,1.1,0.7]]</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const rows = JSON.parse(get("observations").textContent);
+const targets = [3,1.5];
+const ph = [5,7,9];
+const readings = rows.flatMap(([dose,...values]) =>
+  values.map((ntu,i) => ({dose,ntu,ph:ph[i]})));
+function choose(goal) {
+  const passed = readings.filter(d => d.ntu <= goal);
+  const best = passed.slice().sort((a,b) => a.dose - b.dose || a.ntu - b.ntu)[0];
+  return {...best, count:passed.length, goal};
+}
+const results = targets.map(choose);
+function experiment(r) {
+  get("goal").textContent = "목표 " + r.goal + " NTU 이하";
+  get("count").textContent = "12조건 중 " + r.count + "개 충족";
+  const body = get("grid").tBodies[0];
+  body.replaceChildren();
+  for (const [dose,...values] of rows) {
+    const tr = body.insertRow();
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.textContent = dose;
+    tr.append(label);
+    values.forEach((ntu,i) => {
+      const td = tr.insertCell();
+      td.textContent = ntu;
+      if (ntu <= r.goal) td.classList.add("pass");
+      if (dose === r.dose && ph[i] === r.ph) td.classList.add("pick");
+    });
+  }
+  get("result").innerHTML = "최소 주입량 <b>" + r.dose + " mg/L</b> 목표 pH " + r.ph + " · 관측 " + r.ntu + " NTU";
+}
+for (const r of results) {
+  const tr = get("compare").querySelector("tbody").insertRow();
+  [r.goal,r.dose,r.ph,r.ntu].forEach(n => tr.insertCell().textContent = n);
+}
+get("delta").textContent = "두 목표의 최소 주입량 차이는 " + (results[1].dose - results[0].dose).toFixed(1) + " mg/L";
+get("reason").textContent = "처음 선택한 조건의 관측값 " + results[0].ntu + " NTU는 두 번째 목표 " + results[1].goal + " NTU를 초과합니다. 이 실험에서는 주입량과 목표 pH가 함께 바뀌었습니다.";
+let start = performance.now(), current = -1, fixed = false;
+let qrReady = false, showQr = true;
+function panel() {
+  get("notes").hidden = !fixed;
+  get("scan").hidden = fixed || !qrReady || !showQr;
+  get("invite").hidden = fixed || (qrReady && showQr);
+  get("meter").hidden = fixed;
+  get("still").hidden = !fixed;
+}
+function render() {
+  const s = ((performance.now() - start) / 1000) % 30;
+  const n = fixed ? 3 : s < 5 ? 0 : s < 12 ? 1 : s < 20 ? 2 : 3;
+  if (current === n) return;
+  current = n;
+  get("intro").hidden = n !== 0;
+  get("experiment").hidden = n !== 1 && n !== 2;
+  get("compare").hidden = n !== 3;
+  if (n === 1 || n === 2) experiment(results[n-1]);
+  document.querySelectorAll("#meter i").forEach((e,i) => e.classList.toggle("on",i === n));
+}
+if (get("qr").hasAttribute("src")) {
+  get("qr").decode().then(() => {qrReady = true;panel();}).catch(() => {qrReady = false;panel();});
+}
+document.addEventListener("keydown",e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === "KeyS") fixed = true;
+  if (e.code === "KeyR") {fixed = false; start = performance.now();}
+  if (e.code === "KeyQ") showQr = !showQr;
+  panel(); render();
+});
+panel(); render(); setInterval(render,200);
+</script>
+</body>
+</html>

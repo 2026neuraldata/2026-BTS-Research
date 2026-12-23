@@ -55,6 +55,7 @@ def event_summary(directory):
  guide = relpath(event['guide_path'], directory)
  poster = relpath('deliverables/P/P03', directory)
  demo = relpath(cfg['demo']['guide_path'],directory)
+ display = relpath(cfg['demo']['display']['guide'],directory)
  preparation = relpath(cfg['demo']['preparation_record'],directory)
  prep = next(t for t in active if t['id']=='C09')
  revision = relpath(cfg['energy']['presentation_revision']['reference'],directory)
@@ -73,7 +74,8 @@ def event_summary(directory):
   f"- **{energy['due']} 마감** · [E05 INCOPA 2023 산정 기준 개정·검산·인계]({revision}) · {energy['owner']} · {labels[energy['status']]}.",
   f"- [C09 시연 서버·웹 기능·QR 준비]({preparation}) · {prep['due']} {prep['owner']} {labels[prep['status']]} 보고. 최종 웹사이트 주소 {url_status}, QR 원본 {qr_status}.",
   f"- **{app['due']} {hours['C10'][0]}–{hours['C10'][1]}** [C10 허재영 앱 반영·김선우 검수·배포]({app_notes}/). 오후 P04 대본·P05 문답 작성.",
-  f"- **{freeze} {hours['G06'][1]}까지** [G06 사전 시험·오류 조치 및 자료 확정]({demo}). 영상·인쇄 QR·보고서·대본·문답과 대체 시연 준비 마감.",
+  f"- [67번 부스 전시]({display}) · 노트북 1대에서 LLM 시연. HDMI 연결 모니터는 관람 중 30초 반복, 심사 중 결과 비교표 고정. QR은 검증한 경로만 사용함.",
+  f"- **{freeze} {hours['G06'][1]}까지** [G06 사전 시험·오류 조치 및 자료 확정]({demo}). 모니터 화면·백업 영상·인쇄 QR·보고서·대본·문답 확정 기한.",
   f"- **{audit} P06 점검 전용** · {hours['P06'][0]}부터 허재영 기기 확인, {event['p06_team_start']}부터 전원 발표 시간 확인. 수정·재배포·자료 제작 금지.",
   f"- {review['start']}–{review['end']} 서면평가 {event['written_points']}점 · {dates['presentation']} 현장평가 {event['onsite_points']}점.",
   f"- **{dates['presentation']} {event['judging_time']}** {event['venue']} · 심사 {event['judging_group']}조 · {event['booth']}번 부스 · 발표 {event['presentation_minutes']}분 · 질의응답 {event['qa_minutes']}분.",

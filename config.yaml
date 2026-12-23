@@ -204,6 +204,17 @@
     "qr_required": true,
     "computer_required": true,
     "computer_count": 1,
+    "computer_type": "laptop",
+    "display": {
+      "guide": "docs/MONITOR.md",
+      "template": "templates/monitor.html",
+      "connection": "HDMI",
+      "cable_included": true,
+      "outlets_expected": [2, 3],
+      "qr_allowed": ["screen", "print"],
+      "booth_monitor_allocation_confirmed": null,
+      "early_setup_permitted": null
+    },
     "audience_self_service": true,
     "guide_path": "docs/DEMO.md",
     "checklist": "templates/demo_check.csv",

@@ -113,6 +113,12 @@ for task,dep in [('C07','D04'),('C08','C07'),('C09','C08')]:
 if cfg['dates']['completion_report_dates'].get('C09')!=by_id.get('C09',{}).get('due'):
     errors.append('The demo preparation report belongs to C09')
 demo=cfg['demo']
+if (demo.get('computer_type'), demo.get('computer_count'), demo.get('computer_required'))!=('laptop', 1, True):
+    errors.append('Use one laptop for the booth demo')
+display=demo['display']
+for key in ('guide','template'):
+    if not (ROOT/display[key]).is_file():
+        errors.append(f'Missing display {key}')
 checks=read_csv(demo['checklist'])
 if not checks or len({x['check_id'] for x in checks})!=len(checks):errors.append('Missing or duplicate demo check IDs')
 for row in checks:
@@ -127,6 +133,7 @@ if (demo.get('preparation_task'),demo.get('verification_task'))!=('G06','P06'):
 expected_checks={f'CHK-{i:02}':task for task,first,last in
                  [('C10',1,10),('G06',11,18),('P06',19,20),('P07',21,23)]
                  for i in range(first,last+1)}
+expected_checks.update({'CHK-18A':'G06','CHK-18B':'G06','CHK-18C':'G06','CHK-19A':'P06','CHK-21A':'P07'})
 if {r['check_id']:r['task'] for r in checks}!=expected_checks:
     errors.append('Demo check assigned to the wrong stage')
 if by_id.get('C09',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():

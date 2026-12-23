@@ -32,10 +32,12 @@ for path in sorted(files):
  name=posixpath.basename(path)
  bad=['questions.jsonl','gold.jsonl','source_page_mapping.csv','scoring_rubric.md','split_manifest.csv','calibration_data.jsonl','calibration_split.csv','*responses.jsonl','*judge_scores.csv','human_scores.csv','human_judge_comparison.csv','pairwise_results.csv','judge_selection_data.jsonl','judge_selection_questions.jsonl','candidate_judge_outputs.jsonl','approved_reference_scores.csv','judge_blind.jsonl','judge_run_log.csv','response_score_differences.csv','run_logs.jsonl','access_control_check.csv','pilot_errors.csv','error_analysis.csv','judge_prompt*.md','judge_comparison.csv','L03_judge_packet_*.md','L03_judge_prompt.md','selection_gold*.md','selection_questions*.md','search_eval.json','eval_search.py','test_logic.py','literature_pages.json.gz','pages.json.gz','*.pem','*.key']
  if name.lower().endswith('.zip') or any(fnmatch.fnmatchcase(name,x) for x in bad) or (name.startswith('.env') and name!='.env.example') or {'private','raw_sources'}&set(path.split('/')):fail('private/secret candidate path: '+path)
- if path.endswith(('.md','.csv','.json','.yaml','.py','.txt','.toml','.bat')):
+ if path.endswith(('.md','.csv','.json','.yaml','.py','.txt','.toml','.bat','.html')):
   try:s=read(path)
   except (UnicodeError,OSError):fail('unreadable text: '+path);continue
   if re.search(r'(?:sk-ant-[A-Za-z0-9_-]{25,}|sk-proj-[A-Za-z0-9_-]{25,}|AIza[0-9A-Za-z_-]{35})',s):fail('possible credential: '+path)
+ if path.endswith('.html') and '<img id="qr" src="data:image/png;base64,' in s:
+  fail('keep the embedded booth QR in private/: '+path)
  if not path.endswith('.md'):continue
  for m in re.finditer(r'\]\(([^\s)]+)\)',s):
   link=m.group(1);u=urlsplit(link);p=unquote(u.path)
