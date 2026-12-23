@@ -22,6 +22,8 @@
     "pause_start": "12/7",
     "pause_end": "12/18",
     "presentation": "12/29",
+    "materials_freeze": "12/27",
+    "verification_only": "12/28",
     "completion_report_dates": {"C09": "12/23"},
     "non_working_period_exceptions": {
       "P02": {"start": "12/8", "end": "12/8"},
@@ -58,9 +60,10 @@
     "onsite_rubric": {"purpose": 5, "field_relevance": 10, "completion_and_use": 15},
     "p06_team_start": "17:30",
     "task_hours": {
-      "C10": ["10:30", "14:30"],
-      "P04": ["10:30", "12:00"],
-      "P05": ["12:30", "14:00"],
+      "C10": ["08:30", "12:30"],
+      "P04": ["13:30", "15:00"],
+      "P05": ["15:00", "16:30"],
+      "G06": ["09:30", "17:00"],
       "P06": ["14:30", "18:30"]
     }
   },
@@ -209,6 +212,7 @@
       "website_url": {"planned_date": "12/24", "received": false},
       "qr_original": {"expected_date": "12/24", "received": false}
     },
+    "preparation_task": "G06",
     "verification_task": "P06",
     "public_url_verified": false,
     "pc_verified": false,
