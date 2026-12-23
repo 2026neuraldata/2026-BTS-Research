@@ -64,11 +64,11 @@ event_day=cfg['dates']['presentation']
 if (freeze,event_day)!=('12/26','12/29'):
     errors.append('Check materials freeze and event dates')
 expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17','12/20'),
-                  'G06':('12/24','12/25'),'P05':('12/24','12/25'),'P06':('12/26','12/28'),
+                  'P04':('12/24','12/24'),'G06':('12/24','12/25'),'P05':('12/24','12/25'),'P06':('12/26','12/28'),
                   'P07':('12/28','12/28'),'P08':(event_day,event_day)}
-expected_windows.update({k:('12/23','12/23') for k in ('E05','C09','P04')})
+expected_windows.update({k:('12/23','12/23') for k in ('E05','C09')})
 expected_windows.update({k:(freeze,freeze) for k in ('C10','G07')})
-for task in ('P02','P03','G05','G06','P05'):
+for task in ('P02','P03','G05','P04','G06','P05'):
     window=cfg['dates']['non_working_period_exceptions'].get(task,{})
     if (window.get('start'),window.get('end'))!=expected_windows[task]:
         errors.append(task+': inconsistent non-working period exception')
@@ -86,7 +86,7 @@ for row in tasks:
     if row['status']=='cancelled':continue
     if row['id'] not in ('P06','P07','P08') and parse_date(row['due'])>parse_date(freeze):
         errors.append(row['id']+': preparation after materials freeze')
-    if row['id'] not in ('G06','P05') and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
+    if row['id'] not in ('P04','G06','P05') and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
         errors.append(row['id']+': unexpected holiday work')
 milestones=read_csv('management/milestones.csv')
 for row in milestones:
@@ -110,7 +110,7 @@ for task in ('P06','P07'):
         errors.append(task+': milestone owner must be 전원')
     if not row.get('deliverables','').startswith('없음'):
         errors.append(task+': individual task requires no submission')
-for task in ('P02','P03','G05','G06','P05','G07','P06','P07','P08'):
+for task in ('P02','P03','G05','P04','G06','P05','G07','P06','P07','P08'):
     dates_logged={m['date'] for m in milestones if m['title'].startswith(task+' ')}
     if not set(expected_windows[task]).issubset(dates_logged):errors.append(task+': missing task milestone')
 if by_id.get('P06',{}).get('deliverables')!='없음' or any('P06' in t['dependencies'].split(';') for t in tasks):

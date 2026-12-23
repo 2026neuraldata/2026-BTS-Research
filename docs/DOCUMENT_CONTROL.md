@@ -15,7 +15,7 @@
 | 보안 | [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) |
 | 변경 이력 | [과거 기록 목록](HISTORY_INDEX.md); 날짜별 manifest는 해당 배포 당시 증빙 |
 
-- 설정의 `completion_report_dates`는 실제 착수일을 모를 때 완료를 확인한 날짜를 보존함. C09 기간은 12/23으로만 표시하고 근거와 범위는 [C09](../deliverables/C/C09/)에 기록함. 기말고사 기간과 겹치는 C08·P02·P03·G05, 크리스마스 휴식과 겹치는 G06·P05의 작업 기간은 원장과 동일하게 설정함.
+- 설정의 `completion_report_dates`는 실제 착수일을 모를 때 완료를 확인한 날짜를 보존함. C09 기간은 12/23으로만 표시하고 근거와 범위는 [C09](../deliverables/C/C09/)에 기록함. 기말고사 기간과 겹치는 C08·P02·P03·G05, 크리스마스 휴식과 겹치는 P04·G06·P05의 작업 기간은 원장과 동일하게 설정함.
 - [연구 진행 현황](../PROGRESS.md)과 [담당별 작업표](TEAM_TASKS.md)에서 같은 작업 ID를 누르면 동일한 상세 페이지가 열림. 상단 링크로 진행 현황과 담당자별 표에 돌아갈 수 있음.
 - [기존 성과](../PROGRESS.md#기존-성과)의 H 작업은 당시 산출물과 확인 내용을 별도 페이지에 표시함. 실행 업무 집계에서는 제외함.
 - 업무 변경 시 원장과 `config.yaml`의 기준일을 갱신한 뒤 `python scripts/update_trackers.py`로 두 업무표와 `docs/tasks/<작업 ID>.md`를 함께 생성함. `python scripts/update_trackers.py --check`로 누락과 불일치를 점검함.
