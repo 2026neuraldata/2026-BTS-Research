@@ -1,6 +1,6 @@
 # 담당별 작업과 제출물
 
-- [G05 최종결과보고서](FINAL_EVENT.md) · 12/23 완료 확인 · 공식 마감 12/20 24:00 · 기업 활용확인서 별도.
+- [G05 최종결과보고서](FINAL_EVENT.md) · 김선우 · 12/23 완료 확인 · 공식 마감 12/20 24:00 · 기업 활용확인서 별도.
 - **12/23 마감** · [E05 INCOPA 2023 산정 기준 개정·검산·인계](../deliverables/E/E05/README.md) · 김선우 · 미착수.
 - [C09 시연 서버·웹 기능·QR 준비](../deliverables/C/C09/README.md) · 12/23 허재영 완료 보고. 최종 웹사이트 주소 12/24 전달 예정, QR 원본 12/24 수령 예상(미확정).
 - **12/26 08:30–12:30** [C10 허재영 앱 반영·김선우 검수·배포](../deliverables/C/C10/). 오후 P04 대본·P05 문답 작성.
@@ -21,7 +21,7 @@
 - **12/23 상태 기준:** 취소 1개 · 완료 31개 · 미착수 7개. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 회의 및 독립 업무는 예정대로 진행하고 미완료는 기록함.
 - **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.
 
-**공식 제출** · G05는 팀 공통 업무임. 세부 접수 기록은 팀 내부에만 보관함.
+**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.
 
 🔵 D 데이터 · 🟢 E 에너지·탄소 · 🟣 L LLM 평가 · 🟠 C 앱 개발 · 🔴 G 전체 조율 · 🟡 P 포스터·발표 · ⚪ H 기존 성과
 
@@ -42,6 +42,7 @@
 <tr><td width="90">🔴 <strong>G04</strong></td><td width="390">12/6 회의: G03 이관 안건 및 포스터에 넣을 최종 표·그림·결론 확정</td><td width="180">김선우</td><td width="140">12/6</td><td width="80">완료</td></tr>
 <tr><td width="90">🟡 <strong>P02</strong></td><td width="390">포스터 전체 초안 완성</td><td width="180">김선우</td><td width="140">12/8</td><td width="80">완료</td></tr>
 <tr><td width="90">🟡 <strong>P03</strong></td><td width="390">포스터 제작 및 PDF·편집 원본 보존</td><td width="180">김선우</td><td width="140">12/10</td><td width="80">완료</td></tr>
+<tr><td width="90">🔴 <strong>G05</strong></td><td width="390">최종결과보고서 제출 마감 및 접수 확인</td><td width="180">김선우</td><td width="140">12/20</td><td width="80">완료</td></tr>
 <tr><td width="90">🟢 <strong>E05</strong></td><td width="390">INCOPA 2023 LLM 업데이트 총괄 및 E 산정 기준 인계</td><td width="180">김선우</td><td width="140">12/23</td><td width="80">미착수</td></tr>
 <tr><td width="90">🟡 <strong>P04</strong></td><td width="390">관측 근거와 시연을 포함한 5분 발표 대본 작성</td><td width="180">김선우</td><td width="140">12/26 13:30–15:00</td><td width="80">미착수</td></tr>
 <tr><td width="90">🟡 <strong>P05</strong></td><td width="390">3분 질의응답용 예상 질문과 답변 작성</td><td width="180">김선우·임수현·이건희</td><td width="140">12/26 15:00–16:30</td><td width="80">미착수</td></tr>
@@ -103,15 +104,6 @@
 <tr><td width="90">🔴 <strong>G06</strong></td><td width="390">시연 사전 시험·오류 조치 및 발표 자료 최종 확정</td><td width="180">전원</td><td width="140">12/27 09:30–17:00</td><td width="80">미착수</td></tr>
 <tr><td width="90">🟡 <strong>P06</strong></td><td width="390">확정본 PC·QR·백업 및 발표 시간 점검만 진행</td><td width="180">전원</td><td width="140">12/28 14:30–17:30 허재영 · 17:30–18:30 전원</td><td width="80">미착수</td></tr>
 <tr><td width="90">🟡 <strong>P07</strong></td><td width="390">67번 부스 현장 심사·PC와 QR 체험 운영 및 종료</td><td width="180">전원</td><td width="140">12/29</td><td width="80">미착수</td></tr>
-</tbody>
-</table>
-
-## 팀 공통
-
-<table width="880">
-<thead><tr><th width="90">작업 ID</th><th width="390">해야 할 일</th><th width="180">담당</th><th width="140">기간</th><th width="80">상태</th></tr></thead>
-<tbody>
-<tr><td width="90">🔴 <strong>G05</strong></td><td width="390">최종결과보고서 제출 마감 및 접수 확인</td><td width="180">팀 공통</td><td width="140">12/20</td><td width="80">완료</td></tr>
 </tbody>
 </table>
 
@@ -687,9 +679,9 @@
 
 ### 🔴 G05 · 최종결과보고서 제출 마감 및 접수 확인
 
-- **담당:** 팀 공통.
+- **담당:** 김선우.
 - **기간:** 12/20. **상태:** 완료.
-- **목적:** 팀 공통 필수 보고서 업무 완료를 12/23 확인함. 실제 접수 시각·선택 서류·가점은 별도 기록 대상임.
+- **목적:** 김선우가 수행한 최종결과보고서 업무의 완료를 12/23 확인함. 실제 접수 시각·선택 서류·가점은 별도 기록 대상임.
 - **먼저 필요한 작업:** 없음.
 - **준비 자료:** [제출 안내와 서식](FINAL_EVENT.md), 중간보고서와 5–11월 활동보고서, [전시 포스터와 검산 기록](../deliverables/P/P03/), 실험·평가 집계.
 
