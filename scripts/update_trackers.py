@@ -21,7 +21,12 @@ def deps(t):return ', '.join(badge(x) for x in t['dependencies'].split(';') if x
 hours=cfg['final_event']['task_hours']
 def period(t):
  datestr=t['start'] if t['start']==t['due'] else t['start']+'–'+t['due']
+ if dates.get('completion_report_dates',{}).get(t['id'])==t['due'] and t['status']=='done':
+  return datestr+' 보고'
  window=hours.get(t['id'])
+ if t['id']=='P06' and window:
+  team_start=cfg['final_event']['p06_team_start']
+  return f"{datestr} {window[0]}–{team_start} 허재영 · {team_start}–{window[1]} 전원"
  return datestr + (' ' + '–'.join(window) if window else '')
 def key(t):return tuple(map(int,t['due'].split('/')))+(hours.get(t['id'],[''])[0],t['id'])
 def table(items):
@@ -50,12 +55,16 @@ def event_summary(directory):
  guide = relpath(event['guide_path'], directory)
  poster = relpath('deliverables/P/P03', directory)
  demo = relpath(cfg['demo']['guide_path'],directory)
+ preparation = relpath(cfg['demo']['preparation_record'],directory)
+ c07 = next(t for t in active if t['id']=='C07')
  revision = relpath(cfg['energy']['presentation_revision']['reference'],directory)
  date = next(t['due'] for t in active if t['id']=='E05')
  confirmation = ' · '+event['g05_confirmed_on']+' 완료 확인' if report['status']=='done' else ' · '+labels[report['status']]
  return [
   f"- [G05 최종결과보고서]({guide}){confirmation} · 공식 마감 {report['due']} {event['report_deadline_time']} · 기업 활용확인서 별도.",
-  f"- **{date} 한국 시간** [E05 김선우의 INCOPA 2023 인계]({revision}) → C10 허재영의 앱 반영 → [C07 PC 1대·모바일 QR 검증]({demo}) → P06 최종 점검. P04·P05 병행.",
+  f"- [C07 시연 서버·웹 기능·QR 준비]({preparation}) · {c07['due']} 허재영 {labels[c07['status']]} 보고. 최종 버전의 실기기 검증은 P06에서 진행함.",
+  f"- **{date} 한국 시간** [E05 김선우의 INCOPA 2023 인계]({revision}) → C10 허재영의 앱 반영 → [P06 PC·QR 검증 및 최종 점검]({demo}). P04·P05 병행.",
+  f"- P06은 {hours['P06'][0]}부터 허재영이 기기를 점검하고 {event['p06_team_start']}부터 전원이 참여함.",
   f"- {review['start']}–{review['end']} 서면평가 {event['written_points']}점 · {dates['presentation']} 현장평가 {event['onsite_points']}점.",
   f"- **{dates['presentation']} {event['judging_time']}** {event['venue']} · 심사 {event['judging_group']}조 · {event['booth']}번 부스 · 발표 {event['presentation_minutes']}분 · 질의응답 {event['qa_minutes']}분.",
   f"- {event['team']} 참석자 등록 {event['registration']['start']}–{event['registration']['end']} · 팀장 참석 필수, 팀원 전원 참석 권장.",

@@ -22,6 +22,7 @@
     "pause_start": "12/7",
     "pause_end": "12/18",
     "presentation": "12/29",
+    "completion_report_dates": {"C07": "12/23"},
     "non_working_period_exceptions": {
       "P02": {"start": "12/8", "end": "12/8"},
       "P03": {"start": "12/10", "end": "12/10"},
@@ -55,13 +56,13 @@
     "guide_path": "docs/FINAL_EVENT.md",
     "g05_confirmed_on": "12/23",
     "onsite_rubric": {"purpose": 5, "field_relevance": 10, "completion_and_use": 15},
+    "p06_team_start": "17:30",
     "task_hours": {
       "E05": ["08:30", "10:30"],
       "C10": ["10:30", "14:30"],
       "P04": ["10:30", "12:00"],
       "P05": ["12:30", "14:00"],
-      "C07": ["14:30", "17:00"],
-      "P06": ["17:30", "18:30"]
+      "P06": ["14:30", "18:30"]
     }
   },
   "data": {
@@ -204,6 +205,8 @@
     "audience_self_service": true,
     "guide_path": "docs/DEMO.md",
     "checklist": "templates/demo_check.csv",
+    "preparation_record": "deliverables/C/C07/README.md",
+    "verification_task": "P06",
     "public_url_verified": false,
     "pc_verified": false,
     "simultaneous_access_verified": false,

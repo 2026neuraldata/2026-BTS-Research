@@ -78,7 +78,10 @@ for t in tasks:
   if start>end:fail('reversed date: '+t['id'])
   exception=cfg['dates'].get('non_working_period_exceptions',{}).get(t['id'])
   within_exception=exception and dt(exception['start'])<=start<=end<=dt(exception['end'])
-  if not within_exception and any(start<=dt(x['end']) and end>=dt(x['start']) for x in cfg['dates']['non_working_periods']):fail('pause overlap: '+t['id'])
+  reported=cfg['dates'].get('completion_report_dates',{}).get(t['id'])
+  record_only=reported and t['status']=='done' and t['start']==t['due']==reported
+  if reported and not record_only:fail('inconsistent completion report: '+t['id'])
+  if not record_only and not within_exception and any(start<=dt(x['end']) and end>=dt(x['start']) for x in cfg['dates']['non_working_periods']):fail('pause overlap: '+t['id'])
   if t['status'] not in allowed:fail('unknown task status: '+t['id'])
   for dep in filter(None,t['dependencies'].split(';')):
    if dep not in by:fail('missing dependency: '+dep)
