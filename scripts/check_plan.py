@@ -119,7 +119,7 @@ if by_id.get('G06',{}).get('title')!='모니터 전시 자료 구성' or by_id.g
     errors.append('Check G06 display preparation and G07 team review')
 for task in ('P02','P03','G05','G06','P04','P05'):
     if by_id.get(task,{}).get('owner')!='김선우':errors.append(task+': sole owner must be 김선우')
-for task,dep in [('C10','E05'),('C10','C09'),('G06','D02'),('G06','P03'),('G06','P04'),('G07','G06'),('G07','C10'),('G07','C09'),('G07','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G07')]:
+for task,dep in [('C10','E05'),('C10','C09'),('G06','D02'),('G06','P03'),('G06','P04'),('G07','G06'),('G07','C10'),('G07','C11'),('G07','C09'),('G07','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G07')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
 development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
 if len(development)<11 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
@@ -174,13 +174,15 @@ if by_id.get('G07',{}).get('status')=='done':
     routes=set(demo.get('reviewed_routes',[]))
     required={'laptop':['pc_verified'],'qr':['public_url_verified','printed_qr_verified'],'concurrent':['pc_verified','public_url_verified','printed_qr_verified','simultaneous_access_verified'],'video':['backup_verified'],'offline':[],'print':[]}
     if not routes or routes-set(required):errors.append('G07: identify the reviewed routes')
-    if routes & {'laptop','qr','concurrent','video'} and by_id.get('C10',{}).get('status')!='done':
-        errors.append('G07: missing approved C10 build for app or recording')
+    if routes & {'laptop','qr','concurrent','video'}:
+        for task in ('C10','C11'):
+            if by_id.get(task,{}).get('status')!='done':
+                errors.append(f'G07: {task} website check incomplete for app or recording')
     for route in routes & set(required):
         for flag in required[route]:
             if demo.get(flag) is not True:errors.append(f'G07: missing {flag}')
 if by_id.get('C10',{}).get('status')=='done' and by_id.get('E05',{}).get('status')!='done':
-    errors.append('C10: missing E05 sign-off')
+    errors.append('C10: E05 handoff incomplete')
 if errors:
     print('\n'.join(errors));sys.exit(1)
 print(f'PASS: {len(tasks)} tasks; acyclic dependencies; handoffs, pauses, freeze and individual tasks validated; 289 Drive + 4 ZIP-only source records.')

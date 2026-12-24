@@ -13,8 +13,8 @@
 | **12/24** | [P04 발표구성·장비 점검](docs/tasks/P04.md) · 김선우 · **완료** · [5분 발표·3분 질의응답 구성](deliverables/P/P04/README.md) · [웹 점검 전체 자료](deliverables/P/P04/EVIDENCE.md) · [개인별 지참물](deliverables/P/P04/README.md#개인별-장비) |
 | **12/24–12/25** | [G06 모니터 전시 자료 구성](docs/tasks/G06.md) · 김선우가 전시 내용과 형식을 정하고 자료를 준비함 |
 | **12/24–12/25** | [P05 발표대본·장비 확정](docs/tasks/P05.md) · 김선우가 두 대본을 작성하고 12/29 개인별 지참 장비를 확정함. 나머지 팀원은 크리스마스 휴식 |
-| **12/26** | [C11 LLM 오류 수정](docs/tasks/C11.md) · 허재영 |
-| **12/26** | [C10 반영·검수·승인본 배포](deliverables/C/C10/) → [G07 노트북 시연·테이블용 QR 사진 인쇄본·백업 시험 및 모니터 전시 자료 확정](docs/tasks/G07.md) |
+| **12/26** | [C10 INCOPA 2023 적용](docs/tasks/C10.md) · [C11 기존 3건과 추가 2건](docs/tasks/C11.md) · **허재영 웹사이트 반영 및 주소 공유 → 김선우 최종 점검** |
+| **12/26** | [G07 노트북 시연·테이블용 QR 사진 인쇄본·백업 시험 및 모니터 전시 자료 확정](docs/tasks/G07.md) |
 | **12/26–12/28** | [P06 전원 연구 흐름 숙지](docs/tasks/P06.md) · **매우 중요** · 전원이 연구 전체 흐름과 결과의 근거·한계를 자기 말로 설명할 수 있도록 AI와 GitHub로 개별 학습함. 제출·공유·완료 보고 없음 |
 | **12/28** | [P07 개인별 지참물 점검](docs/tasks/P07.md) · 각자 본인이 가져갈 물품만 챙김 |
 | **12/29** | [P08 최종 성과 발표회](docs/tasks/P08.md) · [울산대학교 체육관 67번 부스 · 심사 5조](docs/FINAL_EVENT.md) · 발표 5분과 질의응답 3분 · 현장평가 30점 |
@@ -23,9 +23,9 @@
 
 [12/17 전시 포스터와 수치 검산](deliverables/P/P03/) · [제출 양식·심사표·연구주제 표기 확인](docs/FINAL_EVENT.md)
 
-**12/23 기준**　E05 인계 및 C09 준비 완료. 12/24 최종 웹사이트 주소 전달 예정, QR 원본 수령일 미확정. [전체 일정](docs/ROADMAP.md) · [업무별 상태와 담당](docs/TEAM_TASKS.md) · [발표 구성과 대본 작성 참고](docs/FINAL_EVENT.md)
+**12/25 기준**　C10·C11 진행 중. [추천 보류 사유 구분](deliverables/C/C11/04-hold-reason.md)과 [보고서 덮어쓰기 방지](deliverables/C/C11/05-report-id.md)를 추가해 웹사이트에 반영할 예정임. [전체 일정](docs/ROADMAP.md) · [업무별 상태와 담당](docs/TEAM_TASKS.md) · [발표 구성과 대본 작성 참고](docs/FINAL_EVENT.md)
 
-- 김선우가 [E05 인계본](deliverables/E/E05/e05_handoff.md)을 공유함. 17개 사례의 [364개 검사](deliverables/E/E05/e05_checks.csv)를 통과함. 전시본 H·I·J는 유지함. 12/26 [C10](deliverables/C/C10/)에서 허재영이 시연 앱에 반영하고 김선우가 검수할 예정임. 실제 외부 접속은 아직 미확인임.
+- 김선우가 [E05 인계본](deliverables/E/E05/)을 공유함. 17개 사례의 [364개 검사](deliverables/E/E05/e05_checks.csv)를 통과함. 전시본 H·I·J는 유지함. 12/26 김선우가 [웹사이트에서 확인할 수치](deliverables/C/C10/)와 [오류 5건](deliverables/C/C11/)을 함께 점검함. 별도 검수 파일 제출 없음.
 - [67번 부스 시연·전시 계획](docs/MONITOR.md) · 허재영 노트북은 시연용, 김선우 노트북은 대여 모니터 연결용임. 김선우는 HDMI 젠더, 두 사람은 각 노트북 충전기, 전원은 휴대폰을 지참함. [장비 배분](deliverables/P/P04/README.md#개인별-장비)
 - [노트북·모바일 체험](docs/DEMO.md) · QR 코드를 사진으로 인쇄해 테이블 위에 비치함. 12/26 실제 인쇄본으로 접속·조작·재접속을 확인한 경우에만 사용함. [점검표](templates/demo_check.csv)와 [오프라인 예시 생성 도구](scripts/check_demo.py) 참조. 09:00 조기 설치는 입장 및 장비 사용 허용 시에만 진행함.
 - 최신 기준일 및 업무 상태는 [진행 현황](PROGRESS.md)과 [설정](config.yaml)을 참조함.

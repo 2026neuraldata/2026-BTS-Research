@@ -74,7 +74,7 @@ active=[t for t in tasks if not t['id'].startswith('H')]
 history=[t for t in tasks if t['id'].startswith('H')]
 counts=collections.Counter(t['status'] for t in active)
 summary=' · '.join(labels[k]+' '+str(v)+'개' for k,v in sorted(counts.items()) if v)
-statusline='- 현재: '+summary+' (기존 성과 제외). 실행 승인 조건은 평가 규격 및 업무별 완료 기준 참조.'
+statusline='- 현재: '+summary+' (기존 성과 제외). 업무별 완료 기준은 각 작업 ID에서 확인함.'
 event = cfg['final_event']
 report = next(t for t in active if t['id'] == 'G05')
 review = dates['written_review']
@@ -100,8 +100,8 @@ def event_summary(directory):
  app_notes = relpath('deliverables/C/C10',directory)
  handoff = cfg['demo']['handoff']
  web, qr = handoff['website_url'], handoff['qr_original']
- url_status = '수령' if web['received'] else web['planned_date']+' 전달 예정'
- qr_status = '수령' if qr['received'] else qr['expected_date']+' 수령 예상(미확정)'
+ url_status = '수령' if web['received'] else web['planned_date']+' 웹 반영 후 공유'
+ qr_status = '수령' if qr['received'] else '수령 미확인'
  confirmation = ' · '+event['g05_confirmed_on']+' 완료 확인' if report['status']=='done' else ' · '+labels[report['status']]
  return [
   f"- {entry('P02')} → {entry('P03')} · 공식 PPT 제출 기한 {dates['poster_submission']} · [{dates['poster_display']} 전시본]({poster}/).",
@@ -111,8 +111,8 @@ def event_summary(directory):
   f"- {entry('P04')} · {p04['owner']} · **{labels[p04['status']]}** · [5분 발표·3분 질의응답]({plan}/README.md) · [웹 점검 전체 자료]({plan}/EVIDENCE.md) · [시연용 허재영·모니터 연결용 김선우 및 전원 지참물]({plan}/README.md#개인별-장비).",
   f"- {entry('G06')} · 김선우가 [전시할 내용과 표시 방식]({display})을 정하고 자료를 준비함.",
   f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.",
-  f"- {entry('C11',show_owner=True)}",
-  f"- **{app['due']}** {ref('C10','허재영 앱 반영·김선우 검수·승인본 배포',app_notes+'/')} → {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 이후 변경 없음.",
+  f"- **{app['due']}** {ref('C10','INCOPA 2023 적용',app_notes+'/')} · {ref('C11')} LLM 오류 수정(기존 3건과 추가 2건) · **허재영 웹사이트 반영 및 주소 공유 → 김선우 최종 점검**. 별도 파일 제출 없음.",
+  f"- **{app['due']}** {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 이후 변경 없음.",
   f"- {entry('P06')} · **매우 중요** · 전원이 연구 목적부터 결과의 근거와 한계까지 자기 말로 설명할 수 있도록 각자 AI와 [GitHub 자료](https://github.com/2026neuraldata/2026-BTS-Research)로 학습함. 제출·공유·완료 보고 없음.",
   f"- {entry('P07')} · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.",
   f"- {review['start']}–{review['end']} 서면평가 {event['written_points']}점 · {dates['presentation']} 현장평가 {event['onsite_points']}점.",
@@ -124,7 +124,7 @@ text=[
  '표에서 **작업 ID**를 누르면 해당 작업의 상세 페이지가 열림.','',
  f'- 기준일: {as_of}. 연도: {year}.',statusline,*event_summary('.'),'- 휴식 기간 · '+link_mentions(pauses)+'.','',legend,'',
  '## 전체 실행 업무','',
- '완료는 해당 업무의 완료 기준 충족을 뜻하며 후속 실행 승인과 별개임. 조건부 업무의 상세 조건은 업무 원장 참조.','',
+ '완료 기준은 작업별 상세 페이지에서 확인함. 평가용 모델 실행 조건은 평가 규격을 따름.','',
  table(active),'','## 기존 성과','',table(history),'',
  '[담당별 상세 작업](docs/TEAM_TASKS.md) · [전체 일정](docs/ROADMAP.md) · [LLM 평가 설계](docs/EVALUATION_PROTOCOL.md)'
 ]
@@ -136,9 +136,12 @@ owners=[name for name in dict.fromkeys(['김선우','임수현','이건희','허
 def anchor(name):return name.replace(' ','-')
 navigation=[' · '.join(f'[{name}](#{anchor(name)})' for name in owners),'',
            '표에서 **작업 ID**를 누르면 해당 작업의 실행 순서, 제출물, 완료 기준을 확인할 수 있음.','']
-team=['# 담당별 작업과 제출물','',*navigation,*event_summary('docs'),'',f'- {year}년 월/일 기준임. 개인별 작업 시각을 지정하지 않음.','- 휴식 기간 · '+link_mentions(pauses,'docs')+'.',"- **공통 제출 규칙:** 제출물이 있는 경우 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함. [전원](#전원) 업무인 [P06](tasks/P06.md) 개인 학습과 [P07](tasks/P07.md) 지참물 점검은 김선우·임수현·이건희·허재영이 각자 진행함. 두 업무 모두 제출·공유·완료 보고가 없음.","- **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.","- **진행 관리 규칙:** 김선우가 제출 대상 업무의 산출물과 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.","- **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.","- **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.",f"- **{as_of} 상태 기준:** {summary}. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 개인 학습에 대한 확인 기록은 수집하지 않음.","- **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.","","**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.","",legend,'']
+team=['# 담당별 작업과 제출물','',*navigation,*event_summary('docs'),'',f'- {year}년 월/일 기준임. 개인별 작업 시각을 지정하지 않음.','- 휴식 기간 · '+link_mentions(pauses,'docs')+'.',"- **공통 제출 규칙:** 제출물이 있는 경우 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함. [C10](tasks/C10.md)·[C11](tasks/C11.md)은 허재영이 반영한 사이트 주소만 김선우에게 공유함. [전원](#전원) 업무인 [P06](tasks/P06.md) 개인 학습과 [P07](tasks/P07.md) 지참물 점검은 김선우·임수현·이건희·허재영이 각자 진행함. 두 업무 모두 제출·공유·완료 보고가 없음.","- **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.","- **진행 관리 규칙:** 김선우가 제출 대상 업무의 산출물과 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.","- **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.","- **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.",f"- **{as_of} 상태 기준:** {summary}. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 개인 학습에 대한 확인 기록은 수집하지 않음.","- **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.","","**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.","",legend,'']
 for name in owners:
- team += ['## '+name,'',team_table(by_owner[name]),'']
+ team += ['## '+name,'']
+ if name=='김선우':
+  team += [f"**{next(t['due'] for t in active if t['id']=='C10')} 웹사이트 최종 점검**　허재영이 주소를 공유하면 [C10](tasks/C10.md)·[C11](tasks/C11.md)을 함께 확인함. 이상이 없으면 두 작업을 마침.",'']
+ team += [team_table(by_owner[name]),'']
 write_view(R/team_path,'\n'.join(team))
 
 index=relpath(team_path,detail_dir)
@@ -164,13 +167,18 @@ for t in sorted(tasks,key=key):
    '## 당시 확인 내용','',link_mentions(t['acceptance'],detail_dir).rstrip('.')+'.',''
   ]
  else:
+  steps=[f'{i}. {detail_links(step)}.' for i,step in enumerate(t['steps'].split('|'),1)]
+  if task_id=='C11':
+   instructions=['## 추가 수정 2건 · 12/25 코드 검토','',*steps[3:],'',
+                 '## 기존 3건 · 웹사이트에서 재확인','',*steps[:3]]
+  else:
+   instructions=['## 실행 순서','',*steps]
   detail += [
    f"- **목적** {detail_links(t['purpose'])}",
    f"- **먼저 필요한 작업** {deps(t)}",
    f"- **준비 자료** {detail_links(t['inputs'] or '관련 원문과 현황 보고서')}.",'',
-   '## 오류별 권고사항' if task_id == 'C11' else '## 실행 순서','',
-   *[f'{i}. {detail_links(step)}.' for i,step in enumerate(t['steps'].split('|'),1)],'',
-   '## 제출물','',detail_links(t['deliverables'])+'.','',
+   *instructions,'',
+   '## 웹사이트 공유' if task_id in ('C10','C11') else '## 제출물','',detail_links(t['deliverables'])+'.','',
    '## 완료 기준','',detail_links(t['acceptance']).rstrip('.')+'.',''
   ]
  write_view(R/detail_dir/f'{task_id}.md','\n'.join(detail))

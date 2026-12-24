@@ -181,7 +181,7 @@
       "manifest_path": "deliverables/E/E05/manifest.json",
       "implementation": "C10",
       "reference": "deliverables/E/E05/README.md",
-      "status": "planned"
+      "status": "in_progress"
     }
   },
   "tracking": {
@@ -232,7 +232,7 @@
     "checklist": "templates/demo_check.csv",
     "preparation_record": "deliverables/C/C09/README.md",
     "handoff": {
-      "website_url": {"planned_date": "12/24", "received": false},
+      "website_url": {"planned_date": "12/26", "received": false},
       "qr_original": {"expected_date": "12/24", "received": false}
     },
     "preparation_task": "G07",
