@@ -157,6 +157,8 @@ for row in checks:
         errors.append('Incomplete demo test case: '+str(row.get('check_id')))
     if row['status']!='NOT_RUN' or any(row[k] for k in ('actual','evidence_ref','device_network')):
         errors.append('Use a private copy for real demo results')
+if any(row['owner']!='김선우' for row in checks if row['task']=='C10'):
+    errors.append('C10/C11: Kim Seonwoo performs the final website checks after deployment')
 if demo['preparation_record']!='deliverables/C/C09/README.md':
     errors.append('Wrong C09 preparation record')
 if (demo.get('preparation_task'),demo.get('verification_task'))!=('G07','G07'):

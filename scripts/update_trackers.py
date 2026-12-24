@@ -52,9 +52,16 @@ def detail_links(value):
 # A shared date specifies order of handoff, never a meeting or an hour slot.
 order={task:i for i,task in enumerate(('C10','G07'))}
 def key(t):return tuple(map(int,t['due'].split('/')))+(order.get(t['id'],0),t['id'])
+# Show the implementation owner and the reviewer of the deployed website separately.
+web_tasks = {'C10', 'C11'}
+with (R / cfg['demo']['checklist']).open(encoding='utf-8-sig') as f:
+ web_reviewer = next(row['owner'] for row in csv.DictReader(f) if row['check_id']=='CHK-10')
+def assignment(t):
+ owner=t['owner'].replace(';','·')
+ return f"{owner}(웹 반영) → {web_reviewer}(최종 점검)" if t['id'] in web_tasks else owner
 def table(items):
  rows=['| 작업 ID | 해야 할 일 | 담당 | 기간 | 상태 |','|---|---|---|---|---|']
- for t in sorted(items,key=key):rows.append('| '+' | '.join([badge(t['id']),link_mentions(t['title']),t['owner'].replace(';','·'),period(t),labels[t['status']]])+' |')
+ for t in sorted(items,key=key):rows.append('| '+' | '.join([badge(t['id']),link_mentions(t['title']),assignment(t),period(t),labels[t['status']]])+' |')
  return '\n'.join(rows)
 def team_table(items):
  from html import escape
@@ -65,7 +72,7 @@ def team_table(items):
   task_id=t['id']
   href=escape(detail_path(task_id,'docs'))
   link=f'{colors[task_id[0]]} <a href="{href}"><strong>{task_id}</strong></a>'
-  cells=[link,escape(t['title']),escape(t['owner'].replace(';','·')),escape(period(t)),escape(labels[t['status']])]
+  cells=[link,escape(t['title']),escape(assignment(t)),escape(period(t)),escape(labels[t['status']])]
   rows.append('<tr>'+''.join(f'<td width="{w}">{v}</td>' for w,v in zip(widths,cells))+'</tr>')
  rows.extend(['</tbody>','</table>'])
  return '\n'.join(rows)
@@ -139,8 +146,8 @@ navigation=[' · '.join(f'[{name}](#{anchor(name)})' for name in owners),'',
 team=['# 담당별 작업과 제출물','',*navigation,*event_summary('docs'),'',f'- {year}년 월/일 기준임. 개인별 작업 시각을 지정하지 않음.','- 휴식 기간 · '+link_mentions(pauses,'docs')+'.',"- **공통 제출 규칙:** 제출물이 있는 경우 해당 업무 기간 내 BTS 카카오톡 단체방에 공유함. [C10](tasks/C10.md)·[C11](tasks/C11.md)은 허재영이 반영한 사이트 주소만 김선우에게 공유함. [전원](#전원) 업무인 [P06](tasks/P06.md) 개인 학습과 [P07](tasks/P07.md) 지참물 점검은 김선우·임수현·이건희·허재영이 각자 진행함. 두 업무 모두 제출·공유·완료 보고가 없음.","- **제출 형식 준수:** 각 업무에 명시된 제출 파일 형식(CSV, JSON, PDF, MD 등) 및 필수 제출물 구성을 반드시 준수해야 함.","- **진행 관리 규칙:** 김선우가 제출 대상 업무의 산출물과 진행 상황을 검토하고, 허재영이 GitHub 저장소와 전체 일정을 관리함.","- **업무 의존성 유지:** 특정 팀원의 결과물이 후속 업무에 필요한 경우 기존 선행 작업 및 인계 관계를 유지함.","- **제출 대상자:** 모든 팀원이 연구 이해 및 설계 검토를 위해 자료를 열람할 수 있음.",f"- **{as_of} 상태 기준:** {summary}. 완료 및 조건부의 의미는 각 업무의 완료 기준을 따름. 최종 평가 실행 승인 조건은 평가 규격 참조. 개인 학습에 대한 확인 기록은 수집하지 않음.","- **비공개 자료 보호:** 평가자료는 연구 이해 및 평가 설계 검토 목적으로 팀원이 자유롭게 열람할 수 있으나, 최종 평가문항 및 정답자료를 평가 대상 LLM의 개발·최적화·성능 개선에 사용하지 않음. 공개 GitHub·후보 LLM/RAG에 비공개 자료 입력 금지. C05 실행은 승인된 보정/검증 자료만 사용. [공유 주의사항](TEAM_SHARING_POLICY.md) 및 [평가 접근 통제](EVALUATION_ACCESS_CONTROL.md) 준수. API 키 미포함.","","**공식 제출** · G05 세부 접수 기록은 팀 내부에만 보관함.","",legend,'']
 for name in owners:
  team += ['## '+name,'']
- if name=='김선우':
-  team += [f"**{next(t['due'] for t in active if t['id']=='C10')} 웹사이트 최종 점검**　허재영이 주소를 공유하면 [C10](tasks/C10.md)·[C11](tasks/C11.md)을 함께 확인함. 이상이 없으면 두 작업을 마침.",'']
+ if name==web_reviewer:
+  team += [f"**{next(t['due'] for t in active if t['id']=='C10')} 웹사이트 최종 점검**　허재영이 [C10](tasks/C10.md)과 [C11 다섯 항목](tasks/C11.md)을 모두 반영하고 주소를 공유하면 {web_reviewer}가 해당 웹사이트를 점검함. 이상이 없으면 두 작업을 마침.",'']
  team += [team_table(by_owner[name]),'']
 write_view(R/team_path,'\n'.join(team))
 
@@ -153,12 +160,14 @@ for t in sorted(tasks,key=key):
   back=[f'[연구 진행 현황 · 기존 성과]({progress}#기존-성과)',f'[전체 실행 업무]({progress}#전체-실행-업무)']
  else:
   back=[f'[{name} 작업표]({index}#{anchor(name)})' for name in t['owner'].split(';')]
+  if task_id in web_tasks:
+   back.append(f'[{web_reviewer} 최종 점검]({index}#{anchor(web_reviewer)})')
   back.extend([f'[담당별 작업과 제출물]({index})',f'[연구 진행 현황]({progress}#전체-실행-업무)'])
  detail=[
   f"# {colors[task_id[0]]} {task_id} · {t['title']}",'',
   '← '+' · '.join(back),'',
   '| 담당 | 기록 기간 | 당시 상태 |' if historical else '| 담당 | 기간 | 상태 |','|---|---|---|',
-  f"| {t['owner'].replace(';','·')} | {period(t)} | {labels[t['status']]} |",'',
+  f"| {assignment(t)} | {period(t)} | {labels[t['status']]} |",'',
  ]
  if historical:
   detail += [
@@ -169,8 +178,8 @@ for t in sorted(tasks,key=key):
  else:
   steps=[f'{i}. {detail_links(step)}.' for i,step in enumerate(t['steps'].split('|'),1)]
   if task_id=='C11':
-   instructions=['## 추가 수정 2건 · 12/25 코드 검토','',*steps[3:],'',
-                 '## 기존 3건 · 웹사이트에서 재확인','',*steps[:3]]
+   instructions=['## 추가 수정 2건 · 허재영 웹 반영','',*steps[3:],'',
+                 '## 기존 3건 · 웹 반영 후 김선우 재확인','',*steps[:3]]
   else:
    instructions=['## 실행 순서','',*steps]
   detail += [
@@ -178,7 +187,7 @@ for t in sorted(tasks,key=key):
    f"- **먼저 필요한 작업** {deps(t)}",
    f"- **준비 자료** {detail_links(t['inputs'] or '관련 원문과 현황 보고서')}.",'',
    *instructions,'',
-   '## 웹사이트 공유' if task_id in ('C10','C11') else '## 제출물','',detail_links(t['deliverables'])+'.','',
+   '## 웹사이트 공유' if task_id in web_tasks else '## 제출물','',detail_links(t['deliverables'])+'.','',
    '## 완료 기준','',detail_links(t['acceptance']).rstrip('.')+'.',''
   ]
  write_view(R/detail_dir/f'{task_id}.md','\n'.join(detail))

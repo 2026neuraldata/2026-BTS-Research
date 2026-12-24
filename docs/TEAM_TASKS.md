@@ -34,7 +34,7 @@
 
 ## 김선우
 
-**12/26 웹사이트 최종 점검**　허재영이 주소를 공유하면 [C10](tasks/C10.md)·[C11](tasks/C11.md)을 함께 확인함. 이상이 없으면 두 작업을 마침.
+**12/26 웹사이트 최종 점검**　허재영이 [C10](tasks/C10.md)과 [C11 다섯 항목](tasks/C11.md)을 모두 반영하고 주소를 공유하면 김선우가 해당 웹사이트를 점검함. 이상이 없으면 두 작업을 마침.
 
 <table width="880">
 <thead><tr><th width="90">작업 ID</th><th width="390">해야 할 일</th><th width="180">담당</th><th width="140">기간</th><th width="80">상태</th></tr></thead>
@@ -100,8 +100,8 @@
 <tr><td width="90">🟠 <a href="tasks/C07.md"><strong>C07</strong></a></td><td width="390">시설별 현황·원수 해석 지도 화면 구현</td><td width="180">허재영</td><td width="140">12/1–12/2</td><td width="80">완료</td></tr>
 <tr><td width="90">🟠 <a href="tasks/C08.md"><strong>C08</strong></a></td><td width="390">발표용 앱 UI/UX 수정 및 결과 그림 추가</td><td width="180">허재영</td><td width="140">12/7–12/9</td><td width="80">완료</td></tr>
 <tr><td width="90">🟠 <a href="tasks/C09.md"><strong>C09</strong></a></td><td width="390">시연용 서버·웹 기능·QR 준비</td><td width="180">허재영</td><td width="140">12/23</td><td width="80">완료</td></tr>
-<tr><td width="90">🟠 <a href="tasks/C10.md"><strong>C10</strong></a></td><td width="390">E05 인계본을 시연 앱·LLM 응답·보고서에 반영</td><td width="180">허재영</td><td width="140">12/26</td><td width="80">진행 중</td></tr>
-<tr><td width="90">🟠 <a href="tasks/C11.md"><strong>C11</strong></a></td><td width="390">LLM 오류 수정</td><td width="180">허재영</td><td width="140">12/26</td><td width="80">진행 중</td></tr>
+<tr><td width="90">🟠 <a href="tasks/C10.md"><strong>C10</strong></a></td><td width="390">E05 인계본을 시연 앱·LLM 응답·보고서에 반영</td><td width="180">허재영(웹 반영) → 김선우(최종 점검)</td><td width="140">12/26</td><td width="80">진행 중</td></tr>
+<tr><td width="90">🟠 <a href="tasks/C11.md"><strong>C11</strong></a></td><td width="390">LLM 오류 수정</td><td width="180">허재영(웹 반영) → 김선우(최종 점검)</td><td width="140">12/26</td><td width="80">진행 중</td></tr>
 </tbody>
 </table>
 
