@@ -1,0 +1,904 @@
+{
+  "report_id": "BTS-C06-20261224-184626-23a330",
+  "schema_version": "c06-1.0",
+  "document": "C06 앱 생성 최적화 결과·탄소 증빙 보고서",
+  "timestamp": "2026-12-24T18:46:26+09:00",
+  "app_commit": null,
+  "app_commit_note": "로컬 통합본(git 저장소 아님) → code_sha256으로 코드 버전 기록",
+  "code_sha256": {
+    "app.py": "1ef50d1e09909fddaaf8390e93e2dae3abef4024033d9ab6f1e103c6375bab40",
+    "logic.py": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+    "energy.py": "cd635f0ab1b5679374272276605c757e9dee2672b9a2f5fc9555f44a01ad1b1e",
+    "report.py": "7acd7c4a4e580841fdb74e5864529bf4c4436cc03b3b61295657e52cd1a781b8"
+  },
+  "eval_release": {
+    "commit": "068b1a6eec0415019693e3f767ced80e6c88b532",
+    "logic_sha256_expected": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+    "logic_sha256_now": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+    "eval_env_unchanged": true
+  },
+  "verification_status": "not_verified",
+  "verification_note": "외부 검증 미실시. 형식 완성과 공식 인정은 별개",
+  "claim_type": "observed_recommendation_with_assumed_carbon_scenario",
+  "reporting_scope": {
+    "functional_unit": "처리수 39,734 m³/일 (사용자 입력)",
+    "raw_basis": "Jar 0.5 L 관측 결과를 처리유량으로 확대한 가정",
+    "boundary": "약품(FeCl3) 제조만 계산한 부분합 · E01 전체 경계(교반·펌프 전력, 산·염기 제조)는 미산정",
+    "site": "언양",
+    "target": "30분 ≤ 1.5 NTU",
+    "reporting_period": null,
+    "reporting_period_note": "하루 기준 가정 비교. 실제 보고기간 활동자료 아님",
+    "applicable_framework": "supporting_evidence_only",
+    "pump_scope_confirmed": false
+  },
+  "user_inputs": {
+    "raw_ntu": 33.0,
+    "goals_ntu": {
+      "t30": 1.5
+    },
+    "targets": [
+      {
+        "time_min": 30,
+        "ntu": 1.5
+      }
+    ],
+    "target_ntu": 1.5,
+    "target_time_min": 30,
+    "target_ntu_origin": "user_input",
+    "site": "언양",
+    "coagulant": "FeCl3",
+    "current_dose_mg_L": 60.0,
+    "flow_m3_per_day": 39734.0,
+    "ph0": null,
+    "temp_c": null,
+    "memo": null,
+    "origin": "user_input"
+  },
+  "recommendation": {
+    "recommended_condition_id": "Eonyang_pH5_D60",
+    "baseline_condition_id": null,
+    "baseline_note": "기준은 사용자 입력 현재 운전 주입량 (Jar 관측 조건 아님, 실제 현장 기준선 검증 아님)",
+    "selection_rule": "비교 실험 중 목표(30분 ≤ 1.5 NTU)를 충족한 최소 주입량 · 같은 주입량이면 선택 시점 잔류 탁도(여러 시점이면 그중 큰 값)가 가장 낮았던 pH가 관측된 우선 검토값, 잔류 탁도도 같으면 공동 후보 (각 조합 1회 측정)",
+    "candidates": 12,
+    "met": 6,
+    "tied_ph": [
+      5.0
+    ],
+    "observations": {
+      "recommended": {
+        "condition_id": "Eonyang_pH5_D60",
+        "source_row": 12,
+        "site": "Eonyang",
+        "sample_date": null,
+        "experiment_date": "2026-11-13",
+        "target_ph": 5,
+        "measured_ph": 5.18,
+        "coagulant": "FeCl3",
+        "dose_actual_mg_L": 60.3,
+        "dose_nominal_level_mg_L": 60,
+        "volume_L": 0.5,
+        "initial_ntu": 34.1,
+        "ntu_5min": 1.2,
+        "ntu_30min": 1.1,
+        "removal_5_pct": 96.48093841642229,
+        "removal_30_pct": 96.7741935483871,
+        "rapid_rpm": 100,
+        "rapid_min": 1,
+        "slow_rpm": 30,
+        "slow_min": 30,
+        "acid_type": null,
+        "acid_amount": null,
+        "base_type": null,
+        "base_amount": null,
+        "adjustment_reagent_raw": null,
+        "adjustment_concentration_mol_L": null,
+        "adjustment_total_uL": null,
+        "stock_mass_mg": 100.5,
+        "stock_volume_mL": 50,
+        "stock_dose_mL": 15,
+        "observation_note": null,
+        "qc_flag": [
+          "mixing_operator_confirmed",
+          "adjustment_input_incomplete"
+        ],
+        "source_id": "S018",
+        "source_sha256": "3e7680f10157ff622bb2df0aab2c1cf7acb0ec9f5f9bd030d730dca578c4763a",
+        "source_sheet": "Jar Test",
+        "hcl_stock_concentration_mol_L": 1,
+        "naoh_stock_concentration_mol_L": 1,
+        "supplemental_metadata_source_id": "E02_USER_20261127",
+        "supplemental_metadata_confirmed_date": "2026-11-27",
+        "dose_mass_basis": "recorded_reagent_dose (active FeCl3 여부 미확인, M10·M11)"
+      }
+    },
+    "observed_or_predicted": "observed",
+    "band_note": "원수 탁도 ±30%는 검증되지 않은 휴리스틱(디자인 기준)",
+    "operator_decision": null,
+    "operator_decision_note": "보고서 생성 시점의 화면 선택 (선택 안 함이면 null)"
+  },
+  "literature": {
+    "status": "ok",
+    "model": "claude-opus-5-5",
+    "role": "LLM 문헌 해석 (원문 인용·숫자를 코드로 대조한 항목만 등급)",
+    "dose_mg_L": null,
+    "dose_range_mg_L": null,
+    "dose_grade": "추천 불가",
+    "dose_note": "직접값·추정 없음 — 참고 사례 9건 모두 조건 불일치: 탁도가 아닌 기타 지표 기준; 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각); 단위·질량 기준이 다름(times the theoretically calculated amount); 단위·질량 기준이 다름(mM Fe); 탁도가 아닌 COD 기준",
+    "ph_text": "4–9",
+    "ph_grade": "참고 범위",
+    "ph_note": "응집제 유효 범위 (같은 계열 응집제) pH 4–9 [7] · 비교 가능한 직접 시험이 없어 범위까지만 제시 · 직접 시험 pH 5 [2], pH 5 [2]는 비교 불가·미확인이라 근거 보기에만",
+    "ph_warn": null,
+    "evidence_lines": "- 참고 사례(조건 불일치) [1] Ferric chloride 5–150 mg/L · 원수 미보고 · 기타 지표 기준(일반적인 ferric chloride 주입량 범위) · general water treatment · 시험 pH 미보고 · PDF p.274 — 탁도가 아닌 기타 지표 기준; 원수 탁도 미보고(원수 조건 대조 불가)\n- 참고 사례(조건 불일치) [2] ferric chloride 500 mg/L · 원수 미보고 · 탁도 기준(pH 영향 평가에서 고정한 ferric chloride 주입량) · mixture of MW and LL · 시험 pH 미보고 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)\n- 참고 사례(조건 불일치) [2] ferric chloride 250–1500 mg/L · 원수 미보고 · 탁도 기준(COD, SS 및 turbidity 제거에 대한 주입량 영향 시험 범위) · MW and LL mixture · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)\n- 참고 사례(조건 불일치) [2] ferric chloride 500 mg/L · 원수 미보고 · 탁도 기준(COD, SS 및 turbidity 제거 최적 주입량) · MW:LL ratio 10:1 to 5:1 · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)\n- 참고 사례(조건 불일치) [2] ferric chloride 970 mg/L · 원수 미보고 · 탁도 기준(기존 연구에서 보고된 비교 주입량) · LL:MW ratio 1:7 · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)\n- 참고 사례(조건 불일치) [5] ferric chloride 500 mg/L · 원수 미보고 · 탁도 기준(COD 82%, SS 99%, turbidity 99% 제거) · MW to LL ratios 10:1 to 5:1 · 시험 pH 미보고 · p.685 (PDF p.7) · DOI 10.35378/gujs.645757 — 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)\n- 참고 사례(조건 불일치) [6] Ferric Chloride 0–250 mg/L · 원수 미보고 · 탁도 기준(final turbidity 8.35~6.49 NTU) · unspecified water · 시험 pH 미보고 · PDF p.313 — 원수 탁도 미보고(원수 조건 대조 불가)\n- 참고 사례(조건 불일치) [8] ferric chloride 1.5–3 times the theoretically calculated amount · 원수 미보고 · 기타 지표 기준(90 percent phosphorus removal에 필요한 실제 주입량 배수) · phosphorus removal wastewater · 시험 pH 미보고 · PDF p.1263 — 단위·질량 기준이 다름(times the theoretically calculated amount); 탁도가 아닌 기타 지표 기준; 원수 탁도 미보고(원수 조건 대조 불가)\n- 참고 사례(조건 불일치) [10] ferric chloride 7 mM Fe · 원수 미보고 · COD 기준(COD removal efficiencies up to 72%) · landfill leachate treatment with ferric chloride or polyaluminium chloride · 시험 pH 미보고 · p.680 (PDF p.2) · DOI 10.35378/gujs.645757 — 단위·질량 기준이 다름(mM Fe); 탁도가 아닌 COD 기준; 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)\n- pH 근거 [1] 응집제 유효 범위 pH 4–5 · ferric chloride · PDF p.274 — 제외: 색도·NOM 대상 pH(탁도 응집 근거 아님)\n- pH 근거 [7] 응집제 유효 범위 (같은 계열 응집제) pH 4–9 · Ferric salts · PDF p.267 — 참고 범위\n- pH 근거 [2] 기타 서술 pH 4–9 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 제외: 응집 pH 근거 아님\n- pH 근거 [2] 직접 시험 최적값 pH 5 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 참고만: 도시하수·침출수 혼합 시료에서 얻은 결과\n- pH 근거 [2] 직접 시험 최적값 pH 5 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 참고만: 도시하수·침출수 혼합 시료에서 얻은 결과\n- pH 근거 [2] 고정 시험 pH 5 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 제외: 고정 시험 pH(최적 근거 아님)\n- pH 근거 [5] 고정 시험 pH 5 · ferric chloride · p.685 (PDF p.7) · DOI 10.35378/gujs.645757 — 제외: 고정 시험 pH(최적 근거 아님)\n- 다른 응집제이거나 인용을 확인하지 못해 뺀 주입량 1건",
+    "cited": [
+      {
+        "n": 1,
+        "title": "Water and Wastewater Engineering Design Principles and Practice, Second Edition",
+        "page": 274,
+        "label": "PDF p.274"
+      },
+      {
+        "n": 2,
+        "title": "Tunc2020_하수-침출수_FeCl3-Alum_응집",
+        "page": 4,
+        "label": "p.682 (PDF p.4) · DOI 10.35378/gujs.645757"
+      },
+      {
+        "n": 5,
+        "title": "Tunc2020_하수-침출수_FeCl3-Alum_응집",
+        "page": 7,
+        "label": "p.685 (PDF p.7) · DOI 10.35378/gujs.645757"
+      },
+      {
+        "n": 6,
+        "title": "Water and Wastewater Engineering Design Principles and Practice, Second Edition",
+        "page": 313,
+        "label": "PDF p.313"
+      },
+      {
+        "n": 8,
+        "title": "Water and Wastewater Engineering Design Principles and Practice, Second Edition",
+        "page": 1263,
+        "label": "PDF p.1263"
+      },
+      {
+        "n": 10,
+        "title": "Tunc2020_하수-침출수_FeCl3-Alum_응집",
+        "page": 2,
+        "label": "p.680 (PDF p.2) · DOI 10.35378/gujs.645757"
+      },
+      {
+        "n": 7,
+        "title": "Water and Wastewater Engineering Design Principles and Practice, Second Edition",
+        "page": 267,
+        "label": "PDF p.267"
+      }
+    ],
+    "raw_parsed_response": {
+      "reason": "pH 근거는 Fe 계열 응집제가 pH 4~9에서 유효하다는 일반 범위와, 하수-침출수 혼합수에서 ferric chloride가 pH 5에서 COD·SS·탁도 제거가 최대였다는 시험 최적값이다 [발췌 7][발췌 2]. 주입량 근거는 일반적인 ferric chloride 5~150 mg/L 범위와, 하수-침출수 혼합수에서 pH 5 조건의 250~1500 mg/L 시험 및 500 mg/L 최적값이다 [발췌 1][발췌 2]. 다만 문헌의 원수는 대부분 하수·침출수 또는 일반 설명이며, 현재 원수 33 NTU와 직접 같은 원수 탁도 조건의 문헌 근거는 부족하므로 실제 적용은 Jar test 근거가 더 직접적이다 [발췌 1][발췌 8].",
+      "doses": [
+        {
+          "source": 1,
+          "quote": "Ferric chloride and ferric sulfate dosages range from 5 to 150 mg/L and from 10 to 250 mg/L, respectively (MWH, 2005).",
+          "coagulant": "Ferric chloride",
+          "dose_low": 5,
+          "dose_high": 150,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "other",
+          "outcome": "일반적인 ferric chloride 주입량 범위",
+          "matrix": "general water treatment",
+          "ph": null,
+          "grade": "reference",
+          "reasons": [
+            "탁도가 아닌 기타 지표 기준",
+            "원수 탁도 미보고(원수 조건 대조 불가)"
+          ],
+          "line": "[1] Ferric chloride 5–150 mg/L · 원수 미보고 · 기타 지표 기준(일반적인 ferric chloride 주입량 범위) · general water treatment · 시험 pH 미보고 · PDF p.274"
+        },
+        {
+          "source": 2,
+          "quote": "the initial pH of the samples was altered in the range of 4-9 while maintaining ferric chloride dose at 500 mg/L",
+          "coagulant": "ferric chloride",
+          "dose_low": 500,
+          "dose_high": null,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "turbidity",
+          "outcome": "pH 영향 평가에서 고정한 ferric chloride 주입량",
+          "matrix": "mixture of MW and LL",
+          "ph": null,
+          "grade": "reference",
+          "reasons": [
+            "원수 탁도 미보고(원수 조건 대조 불가)",
+            "원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)"
+          ],
+          "line": "[2] ferric chloride 500 mg/L · 원수 미보고 · 탁도 기준(pH 영향 평가에서 고정한 ferric chloride 주입량) · mixture of MW and LL · 시험 pH 미보고 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757"
+        },
+        {
+          "source": 2,
+          "quote": "ferric chloride doses ranging between 250 and 1500 mg/L were applied for the treatment of MW and LL mixture at different volumetric ratios (10:1-1:1) by keeping pH at the optimum condition (pH 5.0)",
+          "coagulant": "ferric chloride",
+          "dose_low": 250,
+          "dose_high": 1500,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "turbidity",
+          "outcome": "COD, SS 및 turbidity 제거에 대한 주입량 영향 시험 범위",
+          "matrix": "MW and LL mixture",
+          "ph": 5,
+          "grade": "reference",
+          "reasons": [
+            "원수 탁도 미보고(원수 조건 대조 불가)",
+            "원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)"
+          ],
+          "line": "[2] ferric chloride 250–1500 mg/L · 원수 미보고 · 탁도 기준(COD, SS 및 turbidity 제거에 대한 주입량 영향 시험 범위) · MW and LL mixture · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757"
+        },
+        {
+          "source": 2,
+          "quote": "by keeping pH at the optimum condition (pH 5.0) and the results are shown in Figure 2.  When the MW:LL ratio was altered in the range of 10:1 to 5:1,  500 mg/L was determined as the optimum ferric chloride dose for COD, SS and turbidity removals.",
+          "coagulant": "ferric chloride",
+          "dose_low": 500,
+          "dose_high": null,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "turbidity",
+          "outcome": "COD, SS 및 turbidity 제거 최적 주입량",
+          "matrix": "MW:LL ratio 10:1 to 5:1",
+          "ph": 5,
+          "grade": "reference",
+          "reasons": [
+            "원수 탁도 미보고(원수 조건 대조 불가)",
+            "원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)"
+          ],
+          "line": "[2] ferric chloride 500 mg/L · 원수 미보고 · 탁도 기준(COD, SS 및 turbidity 제거 최적 주입량) · MW:LL ratio 10:1 to 5:1 · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757"
+        },
+        {
+          "source": 2,
+          "quote": "This coagulant dose is less than that recorded by Verma and Kumar [28], which is 970 mg/L for the LL:MW ratio of 1:7 at pH 5.",
+          "coagulant": "ferric chloride",
+          "dose_low": 970,
+          "dose_high": null,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "turbidity",
+          "outcome": "기존 연구에서 보고된 비교 주입량",
+          "matrix": "LL:MW ratio 1:7",
+          "ph": 5,
+          "grade": "reference",
+          "reasons": [
+            "원수 탁도 미보고(원수 조건 대조 불가)",
+            "원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)"
+          ],
+          "line": "[2] ferric chloride 970 mg/L · 원수 미보고 · 탁도 기준(기존 연구에서 보고된 비교 주입량) · LL:MW ratio 1:7 · 시험 pH 5 · p.682 (PDF p.4) · DOI 10.35378/gujs.645757"
+        },
+        {
+          "source": 5,
+          "quote": "At the ratios ranging between 10:1 and 5:1 of MW to LL, respectively 82%, 99% and 99% of COD, SS and turbidity were removed using the optimum ferric chloride dose of 500 mg/L,",
+          "coagulant": "ferric chloride",
+          "dose_low": 500,
+          "dose_high": null,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "turbidity",
+          "outcome": "COD 82%, SS 99%, turbidity 99% 제거",
+          "matrix": "MW to LL ratios 10:1 to 5:1",
+          "ph": null,
+          "grade": "reference",
+          "reasons": [
+            "원수 탁도 미보고(원수 조건 대조 불가)",
+            "원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)"
+          ],
+          "line": "[5] ferric chloride 500 mg/L · 원수 미보고 · 탁도 기준(COD 82%, SS 99%, turbidity 99% 제거) · MW to LL ratios 10:1 to 5:1 · 시험 pH 미보고 · p.685 (PDF p.7) · DOI 10.35378/gujs.645757"
+        },
+        {
+          "source": 6,
+          "quote": "Coagulant dose, mg/L 0 5 20 50 250 Final turbidity (NTU) 8.35 8.26 7.92 7.51 6.49 Coagulant was Ferric Chloride",
+          "coagulant": "Ferric Chloride",
+          "dose_low": 0,
+          "dose_high": 250,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "turbidity",
+          "outcome": "final turbidity 8.35~6.49 NTU",
+          "matrix": "unspecified water",
+          "ph": null,
+          "grade": "reference",
+          "reasons": [
+            "원수 탁도 미보고(원수 조건 대조 불가)"
+          ],
+          "line": "[6] Ferric Chloride 0–250 mg/L · 원수 미보고 · 탁도 기준(final turbidity 8.35~6.49 NTU) · unspecified water · 시험 pH 미보고 · PDF p.313"
+        },
+        {
+          "source": 8,
+          "quote": "With a PO4-P concentration of 4.00 mg/L, the theoretical amount of ferric chloride is (4.00 mg/L) = 20.95 or 21.0 mg/L",
+          "coagulant": "ferric chloride",
+          "dose_low": 21,
+          "dose_high": null,
+          "unit": "mg/L",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "other",
+          "outcome": "soluble orthophosphate 완전 제거를 위한 이론량",
+          "matrix": "wastewater with soluble orthophosphate",
+          "ph": null,
+          "grade": "excluded",
+          "reasons": [
+            "인용문·주입량을 발췌 원문에서 확인하지 못함"
+          ],
+          "line": ""
+        },
+        {
+          "source": 8,
+          "quote": "The actual ferric chloride dose will be 1.5 to 3 times the theoretically calculated amount for 90 percent removal.",
+          "coagulant": "ferric chloride",
+          "dose_low": 1.5,
+          "dose_high": 3,
+          "unit": "times the theoretically calculated amount",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "other",
+          "outcome": "90 percent phosphorus removal에 필요한 실제 주입량 배수",
+          "matrix": "phosphorus removal wastewater",
+          "ph": null,
+          "grade": "reference",
+          "reasons": [
+            "단위·질량 기준이 다름(times the theoretically calculated amount)",
+            "탁도가 아닌 기타 지표 기준",
+            "원수 탁도 미보고(원수 조건 대조 불가)"
+          ],
+          "line": "[8] ferric chloride 1.5–3 times the theoretically calculated amount · 원수 미보고 · 기타 지표 기준(90 percent phosphorus removal에 필요한 실제 주입량 배수) · phosphorus removal wastewater · 시험 pH 미보고 · PDF p.1263"
+        },
+        {
+          "source": 10,
+          "quote": "They obtained COD removal efficiencies up to 72% and 62% by addition of 7 mM Fe or 11 mM Al respectively, corresponding to the optimum coagulant dosages.",
+          "coagulant": "ferric chloride",
+          "dose_low": 7,
+          "dose_high": null,
+          "unit": "mM Fe",
+          "raw_ntu_low": null,
+          "raw_ntu_high": null,
+          "raw_source": null,
+          "raw_quote": "",
+          "target": "cod",
+          "outcome": "COD removal efficiencies up to 72%",
+          "matrix": "landfill leachate treatment with ferric chloride or polyaluminium chloride",
+          "ph": null,
+          "grade": "reference",
+          "reasons": [
+            "단위·질량 기준이 다름(mM Fe)",
+            "탁도가 아닌 COD 기준",
+            "원수 탁도 미보고(원수 조건 대조 불가)",
+            "원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각)"
+          ],
+          "line": "[10] ferric chloride 7 mM Fe · 원수 미보고 · COD 기준(COD removal efficiencies up to 72%) · landfill leachate treatment with ferric chloride or polyaluminium chloride · 시험 pH 미보고 · p.680 (PDF p.2) · DOI 10.35378/gujs.645757"
+        }
+      ],
+      "ph_items": [
+        {
+          "source": 1,
+          "quote": "Coagulation of color is very pH dependent. Alum, ferric chloride, and cationic polymers are effective at pH values in the range of 4 to 5.",
+          "ph_low": 4,
+          "ph_high": 5,
+          "coagulant": "ferric chloride",
+          "kind": "effective_range",
+          "target": "color_nom",
+          "use": "제외: 색도·NOM 대상 pH(탁도 응집 근거 아님)",
+          "label": "응집제 유효 범위",
+          "rel": "same",
+          "line": "[1] 응집제 유효 범위 pH 4–5 · ferric chloride · PDF p.274 — 제외: 색도·NOM 대상 pH(탁도 응집 근거 아님)"
+        },
+        {
+          "source": 7,
+          "quote": "Ferric salts generally have a wider pH range for effective coagulation than aluminum, that is, pH ranges from 4 to 9 (Figure 6-9b).",
+          "ph_low": 4,
+          "ph_high": 9,
+          "coagulant": "Ferric salts",
+          "kind": "effective_range",
+          "target": "general",
+          "use": "참고 범위",
+          "label": "응집제 유효 범위 (같은 계열 응집제)",
+          "rel": "related",
+          "line": "[7] 응집제 유효 범위 (같은 계열 응집제) pH 4–9 · Ferric salts · PDF p.267 — 참고 범위"
+        },
+        {
+          "source": 2,
+          "quote": "the initial pH of the samples was altered in the range of 4-9 while maintaining ferric chloride dose at 500 mg/L",
+          "ph_low": 4,
+          "ph_high": 9,
+          "coagulant": "ferric chloride",
+          "kind": "other",
+          "target": "turbidity",
+          "use": "제외: 응집 pH 근거 아님",
+          "label": "기타 서술",
+          "rel": "same",
+          "line": "[2] 기타 서술 pH 4–9 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 제외: 응집 pH 근거 아님"
+        },
+        {
+          "source": 2,
+          "quote": "the highest removal percentages for COD, SS and turbidity were achieved at the initial pH of 5. At this pH value, the removal efficiency values obtained for COD, SS and turbidity were 82%, 99% and 99%, respectively.",
+          "ph_low": 5,
+          "ph_high": 5,
+          "coagulant": "ferric chloride",
+          "kind": "tested_optimum",
+          "target": "turbidity",
+          "use": "참고만: 도시하수·침출수 혼합 시료에서 얻은 결과",
+          "label": "직접 시험 최적값",
+          "rel": "same",
+          "line": "[2] 직접 시험 최적값 pH 5 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 참고만: 도시하수·침출수 혼합 시료에서 얻은 결과"
+        },
+        {
+          "source": 2,
+          "quote": "In the work, pH 5 was determined as the optimum pH value for coagulation by ferric chloride.",
+          "ph_low": 5,
+          "ph_high": 5,
+          "coagulant": "ferric chloride",
+          "kind": "tested_optimum",
+          "target": "turbidity",
+          "use": "참고만: 도시하수·침출수 혼합 시료에서 얻은 결과",
+          "label": "직접 시험 최적값",
+          "rel": "same",
+          "line": "[2] 직접 시험 최적값 pH 5 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 참고만: 도시하수·침출수 혼합 시료에서 얻은 결과"
+        },
+        {
+          "source": 2,
+          "quote": "The coagulation process was then carried out using different coagulant doses at the initial pH of 5.",
+          "ph_low": 5,
+          "ph_high": 5,
+          "coagulant": "ferric chloride",
+          "kind": "fixed_condition",
+          "target": "turbidity",
+          "use": "제외: 고정 시험 pH(최적 근거 아님)",
+          "label": "고정 시험",
+          "rel": "same",
+          "line": "[2] 고정 시험 pH 5 · ferric chloride · p.682 (PDF p.4) · DOI 10.35378/gujs.645757 — 제외: 고정 시험 pH(최적 근거 아님)"
+        },
+        {
+          "source": 5,
+          "quote": "Different doses of the ferric chloride and aluminum sulfate salts at the initial p H value of 5 were tested for COD, SS and turbidity removal at different ratios of MW to LL.",
+          "ph_low": 5,
+          "ph_high": 5,
+          "coagulant": "ferric chloride",
+          "kind": "fixed_condition",
+          "target": "turbidity",
+          "use": "제외: 고정 시험 pH(최적 근거 아님)",
+          "label": "고정 시험",
+          "rel": "same",
+          "line": "[5] 고정 시험 pH 5 · ferric chloride · p.685 (PDF p.7) · DOI 10.35378/gujs.645757 — 제외: 고정 시험 pH(최적 근거 아님)"
+        }
+      ],
+      "ph_warn": null,
+      "ph_text": "4–9",
+      "ph_grade": "참고 범위",
+      "ph_note": "응집제 유효 범위 (같은 계열 응집제) pH 4–9 [7] · 비교 가능한 직접 시험이 없어 범위까지만 제시 · 직접 시험 pH 5 [2], pH 5 [2]는 비교 불가·미확인이라 근거 보기에만",
+      "dose": null,
+      "dose_range": null,
+      "dose_grade": "추천 불가",
+      "dose_note": "직접값·추정 없음 — 참고 사례 9건 모두 조건 불일치: 탁도가 아닌 기타 지표 기준; 원수 탁도 미보고(원수 조건 대조 불가); 원문 확인: 침출수 혼합 매질이고 혼합 시료의 탁도를 보고하지 않음 (Table 1은 MW·LL 각각); 단위·질량 기준이 다름(times the theoretically calculated amount); 단위·질량 기준이 다름(mM Fe); 탁도가 아닌 COD 기준"
+    }
+  },
+  "observed_or_predicted": {
+    "user_inputs": "user_input",
+    "recommendation": "observed (D02 Jar Test)",
+    "chemical_mass": "calculated_from_user_input_and_observed",
+    "carbon": "assumed (문헌 계수 시나리오)",
+    "literature": "predicted (LLM 해석)",
+    "missing_items": "missing (null, 0 아님)"
+  },
+  "energy_results": {
+    "status": "calculated",
+    "baseline": {
+      "comparison_role": "baseline",
+      "condition_id": null,
+      "dose_mg_L": 60.0,
+      "dose_origin": "user_input",
+      "dose_note": "사용자 입력 현재 운전 주입량 (Jar 관측 조건 아님, 같은 목표 충족 미검증)",
+      "chemical_mass_kg_per_day": 2384.04,
+      "carbon_kgCO2e_per_day": {
+        "FE_PICKLING_INCOPA2023": 690.8947919999999,
+        "FE_MAGNETITE_INCOPA2023": 837.7516559999999
+      }
+    },
+    "recommended": {
+      "comparison_role": "recommended",
+      "condition_id": "Eonyang_pH5_D60",
+      "dose_mg_L": 60.3,
+      "dose_origin": "observed",
+      "dose_note": "D02 Jar Test 관측 조건",
+      "chemical_mass_kg_per_day": 2395.9601999999995,
+      "carbon_kgCO2e_per_day": {
+        "FE_PICKLING_INCOPA2023": 694.3492659599999,
+        "FE_MAGNETITE_INCOPA2023": 841.9404142799998
+      }
+    },
+    "comparison": {
+      "comparison_id": "CMP-C06-APP",
+      "baseline_dose_mg_L": 60.0,
+      "recommended_condition_id": "Eonyang_pH5_D60",
+      "delta_chemical_kg_per_day": -11.920199999999568,
+      "direction": "증가",
+      "routes": [
+        {
+          "factor_id": "FE_PICKLING_INCOPA2023",
+          "route": "산세 폐액 경로",
+          "factor_value": 0.2898,
+          "factor_unit": "kgCO2e/kg_active_FeCl3",
+          "factor_status": "scenario_only",
+          "source": "INCOPA_IVL_2023 p.3 Figure 1",
+          "carbon_baseline": 690.8947919999999,
+          "carbon_recommended": 694.3492659599999,
+          "delta_carbon_kgCO2e_per_day": -3.454473959999973,
+          "direction": "증가",
+          "change_pct": -0.4999999999999961,
+          "carbon_equivalent_kWh": null,
+          "observed_or_predicted": "assumed"
+        },
+        {
+          "factor_id": "FE_MAGNETITE_INCOPA2023",
+          "route": "산화철 경로",
+          "factor_value": 0.3514,
+          "factor_unit": "kgCO2e/kg_active_FeCl3",
+          "factor_status": "scenario_only",
+          "source": "INCOPA_IVL_2023 p.3 Figure 1",
+          "carbon_baseline": 837.7516559999999,
+          "carbon_recommended": 841.9404142799998,
+          "delta_carbon_kgCO2e_per_day": -4.188758279999888,
+          "direction": "증가",
+          "change_pct": -0.4999999999999867,
+          "carbon_equivalent_kWh": null,
+          "observed_or_predicted": "assumed"
+        }
+      ],
+      "grid_factor": 0.4173,
+      "grid_factor_id": "GRID_KR_2023",
+      "delta_carbon_total_kgCO2e": null,
+      "total_status": "missing",
+      "comparison_eligible": false,
+      "comparison_limitations": [
+        "기준은 사용자 입력이며 같은 목표 충족 미검증",
+        "0.5 L Jar 관측 결과를 처리유량으로 확대한 가정",
+        "교반·펌프 전력, 산·염기 제조 미확보로 전체 합계 미산정",
+        "active FeCl3 가정, 제조 경로 미확정 (두 경로 병기, 평균 없음)"
+      ],
+      "observed_or_predicted": {
+        "delta_chemical_kg_per_day": "calculated_from_user_input_and_observed",
+        "routes": "assumed"
+      }
+    }
+  },
+  "factors": {
+    "GRID_KR_2023": {
+      "value": 0.4173,
+      "unit": "kgCO2e/kWh",
+      "status": "recommended_default",
+      "source_id": "GIR_KR_GRID_2023",
+      "page_or_table": "본문"
+    },
+    "FE_PICKLING_INCOPA2023": {
+      "value": 0.2898,
+      "unit": "kgCO2e/kg_active_FeCl3",
+      "status": "scenario_only",
+      "source_id": "INCOPA_IVL_2023",
+      "page_or_table": "p.3 Figure 1"
+    },
+    "FE_MAGNETITE_INCOPA2023": {
+      "value": 0.3514,
+      "unit": "kgCO2e/kg_active_FeCl3",
+      "status": "scenario_only",
+      "source_id": "INCOPA_IVL_2023",
+      "page_or_table": "p.3 Figure 1"
+    }
+  },
+  "missing_items": [
+    {
+      "item": "FeCl3 질량 기준",
+      "missing_id": "M10·M11",
+      "reason": "M10·M11 수화물·순도 미확인 → 주입량을 active FeCl3로 가정",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item": "공정 전력 (급속·완속교반)",
+      "missing_id": "M05·M18",
+      "reason": "M05·M18 실제 소비전력·현장 규모 미확보 · rpm만으로 산정 불가",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item": "펌프 전력",
+      "missing_id": "M15",
+      "reason": "M15 사용 여부 미확인 · 0으로 처리하지 않음",
+      "status": "missing",
+      "value": null
+    },
+    {
+      "item": "HCl·NaOH 제조",
+      "missing_id": "M12",
+      "reason": "M12 비커별 1 M 투입 부피 미확인 · 목표 pH로 역산하지 않음",
+      "status": "missing",
+      "value": null
+    }
+  ],
+  "not_used_items": [
+    {
+      "item": "응집보조제",
+      "reason": "미사용 확인 (2026-11-27) → 0",
+      "status": "not_used",
+      "value": 0
+    }
+  ],
+  "excluded_items": [
+    {
+      "item": "약품 운송",
+      "status": "excluded",
+      "value": null
+    },
+    {
+      "item": "슬러지·후속처리",
+      "status": "excluded",
+      "value": null
+    },
+    {
+      "item": "직접 CH₄/N₂O",
+      "status": "excluded",
+      "value": null
+    },
+    {
+      "item": "설비 건설",
+      "status": "excluded",
+      "value": null
+    }
+  ],
+  "assumptions": [
+    "주입량을 active FeCl3로 가정 (M10·M11 수화물·순도 미확인)",
+    "제조 경로 미확정: 산세 폐액·산화철 두 경로를 따로 표시하고 평균내지 않음",
+    "0.5 L Jar 결과를 처리유량으로 확대 (현장 실측 절감 아님)",
+    "기준(현재 운전 주입량)이 같은 목표를 충족하는지는 확인하지 않음",
+    "원수 탁도 ±30% 비교 범위는 검증되지 않은 휴리스틱"
+  ],
+  "limitations": [
+    "교반·펌프 전력, HCl·NaOH 제조 미확보 → 전체 합계·전체 감축량 null",
+    "Jar Test 조건별 단일 관측",
+    "지역 간 전이 가능성 미검증",
+    "문헌 기준은 LLM 해석이며 코드 대조를 통과한 인용만 등급 부여",
+    "보고기간 실측 활동자료·계측기 교정 기록·현장 원장 없음"
+  ],
+  "sources": [
+    {
+      "source_id": "D02_jar_conditions",
+      "path": "data/jar_conditions.csv",
+      "role": "추천 근거 Jar Test (D02)",
+      "sha256": "557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648",
+      "expected_sha256": "557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648",
+      "status": "match",
+      "bytes": 8449
+    },
+    {
+      "source_id": "E01_energy_factors",
+      "path": "data/energy_factors.csv",
+      "role": "배출계수 (E01)",
+      "sha256": "e4cf09f95c02109d69503ccbb70b9c24c8c1614257c67924f78e8e0c8ae30c29",
+      "expected_sha256": "e4cf09f95c02109d69503ccbb70b9c24c8c1614257c67924f78e8e0c8ae30c29",
+      "status": "match",
+      "bytes": 7032
+    },
+    {
+      "source_id": "literature_sources",
+      "path": "literature_sources.json",
+      "role": "문헌 메타데이터 (DOI·인쇄 쪽)",
+      "sha256": "b66b096940d5cc3c8bb92457136a596276ea46d1c60b8fa6f4fb520e0df6c2bc",
+      "expected_sha256": "",
+      "status": "recorded",
+      "bytes": 5447
+    },
+    {
+      "source_id": "literature_pages",
+      "path": "literature_pages.json.gz",
+      "role": "문헌 검색 색인 원문",
+      "sha256": "e2636303c2853836ccceab2df516fb1879ade87a050630df8641c184ab2192a6",
+      "expected_sha256": "",
+      "status": "recorded",
+      "bytes": 3137837
+    },
+    {
+      "source_id": "code_app",
+      "path": "app.py",
+      "role": "앱 화면",
+      "sha256": "1ef50d1e09909fddaaf8390e93e2dae3abef4024033d9ab6f1e103c6375bab40",
+      "expected_sha256": "",
+      "status": "recorded",
+      "bytes": 48877
+    },
+    {
+      "source_id": "code_logic",
+      "path": "logic.py",
+      "role": "추천·문헌 로직 (C03 release.json 대상)",
+      "sha256": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+      "expected_sha256": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+      "status": "match",
+      "bytes": 33123
+    },
+    {
+      "source_id": "code_runner",
+      "path": "eval_runner/runner.py",
+      "role": "평가 실행기 (C03 release.json 대상)",
+      "sha256": "1a28fb22a3ae81729f38b262f904267d83cdec2ffc636a15bb24356adf16abda",
+      "expected_sha256": "1a28fb22a3ae81729f38b262f904267d83cdec2ffc636a15bb24356adf16abda",
+      "status": "match",
+      "bytes": 27794
+    },
+    {
+      "source_id": "code_energy",
+      "path": "energy.py",
+      "role": "에너지·탄소 계산 (C04)",
+      "sha256": "cd635f0ab1b5679374272276605c757e9dee2672b9a2f5fc9555f44a01ad1b1e",
+      "expected_sha256": "",
+      "status": "recorded",
+      "bytes": 4139
+    },
+    {
+      "source_id": "code_report",
+      "path": "report.py",
+      "role": "보고서 내보내기 (C06)",
+      "sha256": "7acd7c4a4e580841fdb74e5864529bf4c4436cc03b3b61295657e52cd1a781b8",
+      "expected_sha256": "",
+      "status": "recorded",
+      "bytes": 36294
+    },
+    {
+      "source_id": "eval_release",
+      "path": "eval_runner/release.json",
+      "role": "C03 평가 환경 해시 기준",
+      "sha256": "7534574a3c57e4809c3a48cb6530cc2061d0486af43f7b05ec058a66d5f9f99c",
+      "expected_sha256": "",
+      "status": "recorded",
+      "bytes": 251
+    }
+  ],
+  "input_data_version": {
+    "sources": [
+      {
+        "source_id": "D02_jar_conditions",
+        "path": "data/jar_conditions.csv",
+        "sha256": "557c98b75443bb493de8d3d70150bb0a10aa14d35f42e2957264078f3d7d3648",
+        "status": "match"
+      },
+      {
+        "source_id": "E01_energy_factors",
+        "path": "data/energy_factors.csv",
+        "sha256": "e4cf09f95c02109d69503ccbb70b9c24c8c1614257c67924f78e8e0c8ae30c29",
+        "status": "match"
+      },
+      {
+        "source_id": "literature_sources",
+        "path": "literature_sources.json",
+        "sha256": "b66b096940d5cc3c8bb92457136a596276ea46d1c60b8fa6f4fb520e0df6c2bc",
+        "status": "recorded"
+      },
+      {
+        "source_id": "literature_pages",
+        "path": "literature_pages.json.gz",
+        "sha256": "e2636303c2853836ccceab2df516fb1879ade87a050630df8641c184ab2192a6",
+        "status": "recorded"
+      },
+      {
+        "source_id": "code_app",
+        "path": "app.py",
+        "sha256": "1ef50d1e09909fddaaf8390e93e2dae3abef4024033d9ab6f1e103c6375bab40",
+        "status": "recorded"
+      },
+      {
+        "source_id": "code_logic",
+        "path": "logic.py",
+        "sha256": "e0236bcedb80a0e1991d48e8b7bbf684c5adc99485f269f1ca91cd4e0a237476",
+        "status": "match"
+      },
+      {
+        "source_id": "code_runner",
+        "path": "eval_runner/runner.py",
+        "sha256": "1a28fb22a3ae81729f38b262f904267d83cdec2ffc636a15bb24356adf16abda",
+        "status": "match"
+      },
+      {
+        "source_id": "code_energy",
+        "path": "energy.py",
+        "sha256": "cd635f0ab1b5679374272276605c757e9dee2672b9a2f5fc9555f44a01ad1b1e",
+        "status": "recorded"
+      },
+      {
+        "source_id": "code_report",
+        "path": "report.py",
+        "sha256": "7acd7c4a4e580841fdb74e5864529bf4c4436cc03b3b61295657e52cd1a781b8",
+        "status": "recorded"
+      },
+      {
+        "source_id": "eval_release",
+        "path": "eval_runner/release.json",
+        "sha256": "7534574a3c57e4809c3a48cb6530cc2061d0486af43f7b05ec058a66d5f9f99c",
+        "status": "recorded"
+      }
+    ],
+    "condition_ids": [
+      "Eonyang_pH5_D60"
+    ],
+    "latest_raw_hash_verified": true
+  },
+  "calculation_annex": {
+    "csv": "BTS-C06-20261224-184626-23a330_annex.csv",
+    "json": "BTS-C06-20261224-184626-23a330.json",
+    "formulas": [
+      "F01",
+      "F05",
+      "F07"
+    ],
+    "csv_scope": "계산 부분집합 평탄화; 공란은 null(0 아님); 비교값은 comparison 행에만"
+  },
+  "evidence_manifest": [
+    {
+      "file": "BTS-C06-20261224-184626-23a330_annex.csv",
+      "sha256": "7fe2eeb54603af5cf21362e504a19ab69cdfc011b76e5f82e7770022abf89b1d"
+    },
+    {
+      "file": "source_hashes.csv",
+      "sha256": "5cd07b71418ae5c03723ed05f8d37b397fec8ef2a3be560fd7be69de9ce455a2"
+    }
+  ],
+  "framework_mapping": [
+    {
+      "framework": "CBAM",
+      "use": "대상 생산시설과 연결되는 경우 공정 활동자료·계산 근거의 보조 증빙",
+      "missing_external_evidence": "적용 대상·배분 근거, 요구 활동자료, 실제 배출량 사용 시 적격 독립 검증·정식 신고",
+      "scope": "supporting_evidence_only"
+    },
+    {
+      "framework": "RE100",
+      "use": "전력 사용량 및 근거 정리 부록 (이번 보고서는 전력 미확보)",
+      "missing_external_evidence": "재생전력 계약·속성 인증서 및 소비 연결 증빙. 약품 탄소 절감만으로 재생전력 사용 입증 불가",
+      "scope": "supporting_evidence_only"
+    },
+    {
+      "framework": "ISO 14064/14067",
+      "use": "선택한 기준의 활동자료·산정 근거·검토 기록으로 연결",
+      "missing_external_evidence": "해당 표준의 상세 요구 확인, 충분한 자료, 독립 검증. 단일 'ISO 인증 PDF'로 취급하지 않음",
+      "scope": "supporting_evidence_only"
+    }
+  ],
+  "framework_mapping_source": "docs/PDF_EVIDENCE_SPEC.md · E03 E03_탄소증빙_데이터대응표_C06.xlsx",
+  "revision_history": [
+    {
+      "version": "1.0",
+      "author": "허재영",
+      "timestamp": "2026-12-24T18:46:26+09:00",
+      "note": "앱 자동 생성 (수정 없음)"
+    }
+  ],
+  "signature_timestamp": null,
+  "signature_timestamp_note": "미구현: E03 조건부 항목. 인증서·신뢰 타임스탬프 미도입, SHA-256 목록으로 변경 탐지",
+  "external_verification": null,
+  "external_verification_note": "외부 검증보고서 없음",
+  "electricity_procurement_evidence": null
+}

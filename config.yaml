@@ -3,7 +3,7 @@
     "title": "2026 BTS Research",
     "repository": "2026neuraldata/2026-BTS-Research",
     "visibility": "public",
-    "as_of": "12/24",
+    "as_of": "12/25",
     "timezone": "Asia/Seoul",
     "plan_status": "presentation_and_demo_preparation",
     "year": 2026,
@@ -208,7 +208,12 @@
     "qr_distribution": {"medium": "photo_print", "placement": "booth_table", "verification_task": "G07"},
     "printed_qr_verified": false,
     "computer_required": true,
-    "computer_count": 1,
+    "computer_count": 2,
+    "laptops": {
+      "demo": {"owner": "허재영", "charger": true},
+      "display": {"owner": "김선우", "charger": true, "adapter": "HDMI"}
+    },
+    "phone_carriers": ["김선우", "허재영", "임수현", "이건희"],
     "computer_type": "laptop",
     "display": {
       "guide": "docs/MONITOR.md",

@@ -90,6 +90,8 @@ def event_summary(directory):
  poster = relpath('deliverables/P/P03', directory)
  demo = relpath(cfg['demo']['guide_path'],directory)
  display = relpath(cfg['demo']['display']['guide'],directory)
+ plan = relpath('deliverables/P/P04', directory)
+ p04 = next(t for t in active if t['id']=='P04')
  preparation = relpath(cfg['demo']['preparation_record'],directory)
  prep = next(t for t in active if t['id']=='C09')
  revision = relpath(cfg['energy']['presentation_revision']['reference'],directory)
@@ -106,7 +108,7 @@ def event_summary(directory):
   f"- **{period(report)}** {ref('G05','최종결과보고서',guide)} · {report['owner']} · 공식 마감 {report['due']}{confirmation} · 기업 활용확인서 별도.",
   f"- **{period(energy)}** {ref('E05','INCOPA 2023 산정 기준 개정·검산·인계',revision)} · {energy['owner']} · {labels[energy['status']]}.",
   f"- {ref('C09','시연 서버·웹 기능·QR 준비',preparation)} · {prep['due']} {prep['owner']} {labels[prep['status']]}. 최종 주소 {url_status}, QR 원본 {qr_status}. 실기기 검증은 별도임.",
-  f"- {entry('P04')} · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안]({display})을 구성함.",
+  f"- {entry('P04')} · {p04['owner']} · **{labels[p04['status']]}** · [5분 발표·3분 질의응답]({plan}/README.md) · [웹 점검 전체 자료]({plan}/EVIDENCE.md) · [시연용 허재영·모니터 연결용 김선우 및 전원 지참물]({plan}/README.md#개인별-장비).",
   f"- {entry('G06')} · 김선우가 [전시할 내용과 표시 방식]({display})을 정하고 자료를 준비함.",
   f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.",
   f"- {entry('C11',show_owner=True)}",

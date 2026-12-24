@@ -1,0 +1,22 @@
+﻿report_id,comparison_id,role,item,factor_id,value,unit,observed_or_predicted,item_status,note
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,baseline,dose,,60.0,mg/L,user_input,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,recommended,dose,,40.2,mg/L,observed,available,Eonyang_pH7_D40
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,baseline,chemical_mass,,2384.04,kg/day,calculated_from_user_input,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,recommended,chemical_mass,,1597.3068,kg/day,calculated_from_observed,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,delta_chemical_mass,,786.7331999999999,kg/day,calculated,available,"기준−추천, 감소"
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,baseline,carbon_FeCl3,FE_PICKLING_INCOPA2023,690.8947919999999,kgCO2e/day,assumed,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,recommended,carbon_FeCl3,FE_PICKLING_INCOPA2023,462.89951064,kgCO2e/day,assumed,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,delta_carbon_FeCl3,FE_PICKLING_INCOPA2023,227.99528135999992,kgCO2e/day,assumed,available,감소
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,change_pct,FE_PICKLING_INCOPA2023,32.99999999999999,%,assumed,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,carbon_equivalent_kWh,FE_PICKLING_INCOPA2023,546.3582107836087,kWh-eq,assumed,available,탄소 감소분을 같은 탄소를 내는 전력량으로 나눈 등가값이며 실제 절감 전력 아님
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,baseline,carbon_FeCl3,FE_MAGNETITE_INCOPA2023,837.7516559999999,kgCO2e/day,assumed,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,recommended,carbon_FeCl3,FE_MAGNETITE_INCOPA2023,561.29360952,kgCO2e/day,assumed,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,delta_carbon_FeCl3,FE_MAGNETITE_INCOPA2023,276.4580464799999,kgCO2e/day,assumed,available,감소
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,change_pct,FE_MAGNETITE_INCOPA2023,32.99999999999999,%,assumed,available,
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,carbon_equivalent_kWh,FE_MAGNETITE_INCOPA2023,662.4923232207043,kWh-eq,assumed,available,탄소 감소분을 같은 탄소를 내는 전력량으로 나눈 등가값이며 실제 절감 전력 아님
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,comparison,delta_carbon_total,,,kgCO2e/day,,missing,포함 항목 미확보
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,both,FeCl3 질량 기준,,,,,missing,M10·M11 M10·M11 수화물·순도 미확인 → 주입량을 active FeCl3로 가정
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,both,공정 전력 (급속·완속교반),,,,,missing,M05·M18 M05·M18 실제 소비전력·현장 규모 미확보 · rpm만으로 산정 불가
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,both,펌프 전력,,,,,missing,M15 M15 사용 여부 미확인 · 0으로 처리하지 않음
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,both,HCl·NaOH 제조,,,,,missing,M12 M12 비커별 1 M 투입 부피 미확인 · 목표 pH로 역산하지 않음
+BTS-C06-20261224-174248-70d076,CMP-C06-APP,both,응집보조제,,0.0,kg,observed,not_used,미사용 확인 (2026-11-27) → 0

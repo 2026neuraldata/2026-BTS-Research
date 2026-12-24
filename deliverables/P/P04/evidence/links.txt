@@ -1,0 +1,10 @@
+﻿심사 기준   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/docs/FINAL_EVENT.md
+행사 시연안   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/docs/DEMO.md
+전시 포스터   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/deliverables/P/P03/README.md
+D02 실험표   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/deliverables/D/D02/jar_conditions.csv
+평가 결과   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/deliverables/L/L06/RESULTS.md
+E05 산정표   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/deliverables/E/E05/README.md
+C10   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/docs/tasks/C10.md
+C11   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/docs/tasks/C11.md
+G07   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/docs/tasks/G07.md
+발표 구성   https://github.com/2026neuraldata/2026-BTS-Research/blob/2af232596fa4ccf48a3dcff92ab23f35705cb8a8/docs/tasks/P04.md

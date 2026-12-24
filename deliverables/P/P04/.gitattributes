@@ -1,0 +1,7 @@
+# Preserve the original exported bytes when cloning on Windows.
+*.csv -text
+*.json -text
+*.txt -text
+*.md text eol=lf
+*.py text eol=lf
+SHA256SUMS text eol=lf

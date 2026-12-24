@@ -1,0 +1,10 @@
+{
+  "report_id": "BTS-C06-20261224-175230-70d076",
+  "timestamp": "2026-12-24T17:52:30+09:00",
+  "files": {
+    "BTS-C06-20261224-175230-70d076.pdf": "f4e93ae13fb456cb73b229464562b3b2601d842fe5bf5a1b09c47a615054384c",
+    "BTS-C06-20261224-175230-70d076.json": "2cdefac787c6883c4bb85b5b8ad11885df704862af6d85a296af180b3f92ae9e",
+    "BTS-C06-20261224-175230-70d076_annex.csv": "c94b004bae449dfddbf2452d410c1beaedcdb897ddd20ca0a011274aa4da3159",
+    "source_hashes.csv": "5cd07b71418ae5c03723ed05f8d37b397fec8ef2a3be560fd7be69de9ce455a2"
+  }
+}

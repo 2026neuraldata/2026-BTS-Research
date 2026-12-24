@@ -130,8 +130,17 @@ for task,dep in [('C07','D04'),('C08','C07'),('C09','C08')]:
 if cfg['dates']['completion_report_dates'].get('C09')!=by_id.get('C09',{}).get('due'):
     errors.append('The demo preparation report belongs to C09')
 demo=cfg['demo']
-if (demo.get('computer_type'), demo.get('computer_count'), demo.get('computer_required'))!=('laptop', 1, True):
-    errors.append('Use one laptop for the booth demo')
+if (demo.get('computer_type'), demo.get('computer_count'), demo.get('computer_required'))!=('laptop', 2, True):
+    errors.append('P04 requires separate laptops for the demo and the display')
+laptops = demo.get('laptops', {})
+for role, owner in [('demo', '허재영'), ('display', '김선우')]:
+    laptop = laptops.get(role, {})
+    if laptop.get('owner') != owner or laptop.get('charger') is not True:
+        errors.append(f'P04: {owner} must bring the {role} laptop and its charger')
+if laptops.get('display', {}).get('adapter') != 'HDMI':
+    errors.append('P04: the display laptop needs an HDMI adapter')
+if sorted(demo.get('phone_carriers', [])) != sorted(['김선우', '허재영', '임수현', '이건희']):
+    errors.append('P04: all four team members must bring their phones')
 display=demo['display']
 if (display.get('materials_task'),display.get('approval_task'),display.get('onsite_setup_task'))!=('G06','G07','P08'):
     errors.append('Prepare in G06, finalize in G07 and connect on site in P08')
