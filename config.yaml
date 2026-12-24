@@ -32,8 +32,8 @@
       "P04": {"start": "12/24", "end": "12/24"},
       "G06": {"start": "12/24", "end": "12/25"},
       "P05": {"start": "12/24", "end": "12/25"},
-      "C10": {"start": "12/24", "end": "12/26"},
-      "C11": {"start": "12/24", "end": "12/26"}
+      "C10": {"start": "12/24", "end": "12/27"},
+      "C11": {"start": "12/24", "end": "12/27"}
     },
     "non_working_periods": [
       {
@@ -234,7 +234,7 @@
     "checklist": "templates/demo_check.csv",
     "preparation_record": "deliverables/C/C09/README.md",
     "handoff": {
-      "website_url": {"planned_date": "12/26", "received": false},
+      "website_url": {"planned_date": "12/27", "required_tasks": ["C10", "C11"], "received": false},
       "qr_original": {"expected_date": "12/24", "received": false}
     },
     "preparation_task": "G07",

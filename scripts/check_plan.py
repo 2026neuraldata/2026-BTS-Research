@@ -68,7 +68,11 @@ expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17'
                   'P07':('12/28','12/28'),'P08':(event_day,event_day)}
 expected_windows.update({k:('12/23','12/23') for k in ('E05','C09')})
 web_tasks=('C10','C11')
-expected_windows.update({k:('12/24',freeze) for k in web_tasks})
+web_handoff=cfg['demo']['handoff']['website_url']
+web_due=web_handoff['planned_date']
+if web_due!='12/27' or tuple(web_handoff.get('required_tasks',[]))!=web_tasks:
+    errors.append('Check the C10/C11 final website handoff and deadline')
+expected_windows.update({k:('12/24',web_due) for k in web_tasks})
 expected_windows['G07']=(freeze,freeze)
 holiday_tasks=('P04','G06','P05')+web_tasks
 for task in ('P02','P03','G05')+holiday_tasks:
@@ -87,8 +91,9 @@ for task,(first,last) in expected_windows.items():
         errors.append(f'{task}: personal time slot in task ledger')
 for row in tasks:
     if row['status']=='cancelled':continue
-    if row['id'] not in ('P06','P07','P08') and parse_date(row['due'])>parse_date(freeze):
-        errors.append(row['id']+': preparation after materials freeze')
+    deadline=web_due if row['id'] in web_tasks else freeze
+    if row['id'] not in ('P06','P07','P08') and parse_date(row['due'])>parse_date(deadline):
+        errors.append(row['id']+': preparation after deadline')
     if row['id'] not in holiday_tasks and parse_date(row['start'])<=parse_date('12/25') and parse_date(row['due'])>=parse_date('12/24'):
         errors.append(row['id']+': unexpected holiday work')
 milestones=read_csv('management/milestones.csv')
@@ -124,7 +129,7 @@ if by_id.get('G06',{}).get('title')!='모니터 전시 자료 구성' or by_id.g
     errors.append('Check G06 display preparation and G07 team review')
 for task in ('P02','P03','G05','G06','P04','P05'):
     if by_id.get(task,{}).get('owner')!='김선우':errors.append(task+': sole owner must be 김선우')
-for task,dep in [('C10','E05'),('C10','C09'),('G06','D02'),('G06','P03'),('G06','P04'),('G07','G06'),('G07','C10'),('G07','C11'),('G07','C09'),('G07','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G07')]:
+for task,dep in [('C10','E05'),('C10','C09'),('G06','D02'),('G06','P03'),('G06','P04'),('G07','G06'),('G07','C09'),('G07','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G07')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
 development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
 if len(development)<11 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
@@ -176,15 +181,17 @@ if {r['check_id']:r['task'] for r in checks}!=expected_checks:
     errors.append('Demo check assigned to the wrong stage')
 if by_id.get('C09',{}).get('status')=='done' and not (ROOT/demo['preparation_record']).is_file():
     errors.append('C09: missing preparation record')
+# G07 can test equipment and finalize exhibition materials before the web handoff.
+# Each confirmed online route or recording still requires both completed web tasks.
+routes=set(demo.get('reviewed_routes',[]))
+if routes & {'laptop','qr','concurrent','video'}:
+    for task in web_tasks:
+        if by_id.get(task,{}).get('status')!='done':
+            errors.append(f'G07: {task} website check incomplete for app or recording')
 if by_id.get('G07',{}).get('status')=='done':
     # A verified fallback does not certify an unavailable live channel.
-    routes=set(demo.get('reviewed_routes',[]))
     required={'laptop':['pc_verified'],'qr':['public_url_verified','printed_qr_verified'],'concurrent':['pc_verified','public_url_verified','printed_qr_verified','simultaneous_access_verified'],'video':['backup_verified'],'offline':[],'print':[]}
     if not routes or routes-set(required):errors.append('G07: identify the reviewed routes')
-    if routes & {'laptop','qr','concurrent','video'}:
-        for task in ('C10','C11'):
-            if by_id.get(task,{}).get('status')!='done':
-                errors.append(f'G07: {task} website check incomplete for app or recording')
     for route in routes & set(required):
         for flag in required[route]:
             if demo.get(flag) is not True:errors.append(f'G07: missing {flag}')
