@@ -52,13 +52,12 @@ def detail_links(value):
 # A shared date specifies order of handoff, never a meeting or an hour slot.
 order={task:i for i,task in enumerate(('C10','G07'))}
 def key(t):return tuple(map(int,t['due'].split('/')))+(order.get(t['id'],0),t['id'])
-# Show the implementation owner and the reviewer of the deployed website separately.
+# The owner column follows the ledger. Show the website reviewer in the handoff instructions.
 web_tasks = {'C10', 'C11'}
 with (R / cfg['demo']['checklist']).open(encoding='utf-8-sig') as f:
  web_reviewer = next(row['owner'] for row in csv.DictReader(f) if row['check_id']=='CHK-10')
 def assignment(t):
- owner=t['owner'].replace(';','·')
- return f"{owner}(웹 반영) → {web_reviewer}(최종 점검)" if t['id'] in web_tasks else owner
+ return t['owner'].replace(';','·')
 def table(items):
  rows=['| 작업 ID | 해야 할 일 | 담당 | 기간 | 상태 |','|---|---|---|---|---|']
  for t in sorted(items,key=key):rows.append('| '+' | '.join([badge(t['id']),link_mentions(t['title']),assignment(t),period(t),labels[t['status']]])+' |')
@@ -117,8 +116,8 @@ def event_summary(directory):
   f"- {ref('C09','시연 서버·웹 기능·QR 준비',preparation)} · {prep['due']} {prep['owner']} {labels[prep['status']]}. 최종 주소 {url_status}, QR 원본 {qr_status}. 실기기 검증은 별도임.",
   f"- {entry('P04')} · {p04['owner']} · **{labels[p04['status']]}** · [5분 발표·3분 질의응답]({plan}/README.md) · [웹 점검 전체 자료]({plan}/EVIDENCE.md) · [시연용 허재영·모니터 연결용 김선우 및 전원 지참물]({plan}/README.md#개인별-장비).",
   f"- {entry('G06')} · 김선우가 [전시할 내용과 표시 방식]({display})을 정하고 자료를 준비함.",
-  f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.",
-  f"- **{app['due']}** {ref('C10','INCOPA 2023 적용',app_notes+'/')} · {ref('C11')} LLM 오류 수정(기존 3건과 추가 2건) · **허재영 웹사이트 반영 및 주소 공유 → 김선우 최종 점검**. 별도 파일 제출 없음.",
+  f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함.",
+  f"- **{period(app)}** {ref('C10','INCOPA 2023 적용',app_notes+'/')} · {ref('C11')} LLM 오류 수정(기존 3건과 추가 2건) · **담당 {app['owner']}**. 웹사이트에 모두 반영하고 주소를 공유하면 {web_reviewer}가 최종 점검함. 별도 파일 제출 없음.",
   f"- **{app['due']}** {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 이후 변경 없음.",
   f"- {entry('P06')} · **매우 중요** · 전원이 연구 목적부터 결과의 근거와 한계까지 자기 말로 설명할 수 있도록 각자 AI와 [GitHub 자료](https://github.com/2026neuraldata/2026-BTS-Research)로 학습함. 제출·공유·완료 보고 없음.",
   f"- {entry('P07')} · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.",

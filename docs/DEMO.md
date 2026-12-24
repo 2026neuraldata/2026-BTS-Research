@@ -40,7 +40,7 @@
 
 ## C10·C11 · 허재영 웹사이트 반영 → 김선우 최종 점검
 
-1. **허재영**　12/26 [C10의 INCOPA 2023 계산](../deliverables/C/C10/)과 [C11 오류 수정](tasks/C11.md)을 같은 웹사이트에 모두 반영한 후 김선우에게 접속 주소만 공유함. 기존 세 건에 [보류 사유 구분](../deliverables/C/C11/04-hold-reason.md)과 [연간 지표 누락 수정](../deliverables/C/C11/05-annual-metrics.md)을 추가함.
+1. **허재영**　12/24–12/26 [C10의 INCOPA 2023 계산](../deliverables/C/C10/)과 [C11 오류 수정](tasks/C11.md)을 같은 웹사이트에 모두 반영한 후 김선우에게 접속 주소만 공유함. 기존 세 건에 [보류 사유 구분](../deliverables/C/C11/04-hold-reason.md)과 [연간 지표 누락 수정](../deliverables/C/C11/05-annual-metrics.md)을 추가함.
 2. **김선우**　주소를 받은 뒤 같은 버전에서 언양 목표 3 → 1.5 → 3 NTU의 계산과 근거, [오류 다섯 건](../deliverables/C/C11/)을 함께 확인함. [점검표](../templates/demo_check.csv) CHK-01–10과 CHK-09A는 김선우가 최종 점검하며 보고서는 웹에서 직접 확인함. 별도 검수 파일 제출 없음.
 3. **종료**　이상이 없으면 C10·C11을 마치고 같은 버전으로 G07을 진행함. 문제가 남으면 허재영이 해당 부분을 수정해 반영한 뒤 김선우가 재확인함.
 
