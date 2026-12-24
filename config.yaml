@@ -235,7 +235,15 @@
     "preparation_record": "deliverables/C/C09/README.md",
     "handoff": {
       "website_url": {"planned_date": "12/27", "required_tasks": ["C10", "C11"], "received": false},
-      "qr_original": {"expected_date": "12/24", "received": false}
+      "qr_original": {
+        "received": true,
+        "receipt_confirmed_on": "12/25",
+        "shared_by": "허재영",
+        "image_format": "WebP",
+        "width_px": 516,
+        "height_px": 516,
+        "matches_test_url_from": "12/24"
+      }
     },
     "preparation_task": "G07",
     "verification_task": "G07",
