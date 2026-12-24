@@ -64,7 +64,7 @@ event_day=cfg['dates']['presentation']
 if (freeze,event_day)!=('12/27','12/29'):
     errors.append('Check materials freeze and event dates')
 expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17','12/20'),
-                  'P04':('12/24','12/24'),'G06':('12/24','12/25'),'P05':('12/24','12/25'),'P06':('12/26','12/28'),
+                  'P04':('12/24','12/24'),'G06':('12/24','12/26'),'P05':('12/24','12/26'),'P06':('12/26','12/28'),
                   'P07':('12/28','12/28'),'P08':(event_day,event_day)}
 expected_windows.update({k:('12/23','12/23') for k in ('E05','C09')})
 web_tasks=('C10','C11')
