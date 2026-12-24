@@ -67,7 +67,7 @@ expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17'
                   'P04':('12/24','12/24'),'G06':('12/24','12/25'),'P05':('12/24','12/25'),'P06':('12/26','12/28'),
                   'P07':('12/28','12/28'),'P08':(event_day,event_day)}
 expected_windows.update({k:('12/23','12/23') for k in ('E05','C09')})
-expected_windows.update({k:(freeze,freeze) for k in ('C10','G07')})
+expected_windows.update({k:(freeze,freeze) for k in ('C10','C11','G07')})
 for task in ('P02','P03','G05','P04','G06','P05'):
     window=cfg['dates']['non_working_period_exceptions'].get(task,{})
     if (window.get('start'),window.get('end'))!=expected_windows[task]:
@@ -122,8 +122,8 @@ for task in ('P02','P03','G05','G06','P04','P05'):
 for task,dep in [('C10','E05'),('C10','C09'),('G06','D02'),('G06','P03'),('G06','P04'),('G07','G06'),('G07','C10'),('G07','C09'),('G07','P05'),('P05','P04'),('P07','P05'),('P08','P05'),('P08','P07'),('P08','G07')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):errors.append(f'{task}: missing handoff {dep}')
 development=[t['id'] for t in tasks if t['id'].startswith('C') and t['owner']=='허재영']
-if len(development)<10 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
-    errors.append('Development tasks must appear in C01–C10 order')
+if len(development)<11 or development != [f'C{i:02}' for i in range(1,len(development)+1)]:
+    errors.append('Development tasks must appear in C01–C11 order')
 for task,dep in [('C07','D04'),('C08','C07'),('C09','C08')]:
     if dep not in by_id.get(task,{}).get('dependencies','').split(';'):
         errors.append(f'{task}: missing dependency {dep}')

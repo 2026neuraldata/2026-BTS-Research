@@ -82,9 +82,10 @@ def event_summary(directory):
  def ref(task_id,title=None,resource=None):
   link=link_mentions(task_id,directory)
   return f'{link} [{title}]({resource})' if title else link
- def entry(task_id):
+ def entry(task_id,show_owner=False):
   task=next(t for t in active if t['id']==task_id)
-  return f"**{period(task)}** {ref(task_id)} {task['title']}"
+  owner = f" · {task['owner']}" if show_owner else ""
+  return f"**{period(task)}** {ref(task_id)} {task['title']}{owner}"
  guide = relpath(event['guide_path'], directory)
  poster = relpath('deliverables/P/P03', directory)
  demo = relpath(cfg['demo']['guide_path'],directory)
@@ -108,6 +109,7 @@ def event_summary(directory):
   f"- {entry('P04')} · 김선우가 5분 발표·3분 질의응답 흐름과 [개인별 장비 배분안]({display})을 구성함.",
   f"- {entry('G06')} · 김선우가 [전시할 내용과 표시 방식]({display})을 정하고 자료를 준비함.",
   f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함. 다른 팀원은 휴식함.",
+  f"- {entry('C11',show_owner=True)}",
   f"- **{app['due']}** {ref('C10','허재영 앱 반영·김선우 검수·승인본 배포',app_notes+'/')} → {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 이후 변경 없음.",
   f"- {entry('P06')} · **매우 중요** · 전원이 연구 목적부터 결과의 근거와 한계까지 자기 말로 설명할 수 있도록 각자 AI와 [GitHub 자료](https://github.com/2026neuraldata/2026-BTS-Research)로 학습함. 제출·공유·완료 보고 없음.",
   f"- {entry('P07')} · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.",

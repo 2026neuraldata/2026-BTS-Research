@@ -1,11 +1,11 @@
-# 현행 문서 관리 기준 (2026-12-23)
+# 현행 문서 관리 기준 (2026-12-24)
 
 상태·담당·기간은 [업무 원장](../management/tasks.csv)을 따름. 업무 기간에는 날짜만 표시함. 주최 측 등록·심사 시각은 [행사 안내](FINAL_EVENT.md)에서 별도 관리함. [결정 목록](DECISIONS.md)의 현행 발표 운영은 DEC16–24, 평가 이력은 DEC15 및 유효한 DEC14 기준임.
 
 | 분야 | 기준 |
 |---|---|
 | 업무/제출/기한/상태 | [tasks.csv](../management/tasks.csv), [자동 생성 업무표](TEAM_TASKS.md) |
-| 개발 업무 번호 | [C01–C10 목록과 이전 번호](../deliverables/C/). 12/23부터 시설 지도 C07, 화면 개선 C08, 시연 준비 C09를 사용함 |
+| 개발 업무 번호 | [C01–C11 목록과 이전 번호](../deliverables/C/). 12/23부터 시설 지도 C07, 화면 개선 C08, 시연 준비 C09를 사용함 |
 | 연구 설정 | [config.yaml](../config.yaml) |
 | 평가 설계/실행 | [평가 규격](EVALUATION_PROTOCOL.md), [L02 설정](../deliverables/L/L02/evaluation_config.json), [허용자료](../deliverables/L/L02/corpus_manifest.json) |
 | 채점 세부 | 팀 내부 rubric/Gold 열람 허용; 실제 채점 단계 및 개발 활용 제한; 공개 설정의 형식 규칙과 일치 |
