@@ -23,7 +23,7 @@
 
 [12/17 전시 포스터와 수치 검산](deliverables/P/P03/) · [제출 양식·심사표·연구주제 표기 확인](docs/FINAL_EVENT.md)
 
-**12/25 기준**　C10·C11 진행 중. [추천 보류 사유 구분](deliverables/C/C11/04-hold-reason.md)과 [보고서 덮어쓰기 방지](deliverables/C/C11/05-report-id.md)를 추가해 웹사이트에 반영할 예정임. [전체 일정](docs/ROADMAP.md) · [업무별 상태와 담당](docs/TEAM_TASKS.md) · [발표 구성과 대본 작성 참고](docs/FINAL_EVENT.md)
+**12/25 기준**　C10·C11 진행 중. [추천 보류 사유 구분](deliverables/C/C11/04-hold-reason.md)과 [연간 지표 누락 수정](deliverables/C/C11/05-annual-metrics.md)을 웹사이트에 반영할 예정임. [전체 일정](docs/ROADMAP.md) · [업무별 상태와 담당](docs/TEAM_TASKS.md) · [발표 구성과 대본 작성 참고](docs/FINAL_EVENT.md)
 
 - 김선우가 [E05 인계본](deliverables/E/E05/)을 공유함. 17개 사례의 [364개 검사](deliverables/E/E05/e05_checks.csv)를 통과함. 전시본 H·I·J는 유지함. 12/26 김선우가 [웹사이트에서 확인할 수치](deliverables/C/C10/)와 [오류 5건](deliverables/C/C11/)을 함께 점검함. 별도 검수 파일 제출 없음.
 - [67번 부스 시연·전시 계획](docs/MONITOR.md) · 허재영 노트북은 시연용, 김선우 노트북은 대여 모니터 연결용임. 김선우는 HDMI 젠더, 두 사람은 각 노트북 충전기, 전원은 휴대폰을 지참함. [장비 배분](deliverables/P/P04/README.md#개인별-장비)

@@ -13,4 +13,4 @@
 
 **12/25 코드 확인**　전달본의 `app/app.py`에서 `result_context`가 추천 후보가 없는 두 경우를 하나로 처리함. `app/tests/c10_check.py`의 보류 사례별 기대 문구도 함께 확인할 수 있음. 실제 웹 답변은 반영 후 점검 예정임.
 
-[← C11](../../../docs/tasks/C11.md) · [재시험표](README.md) · [다음 오류 →](05-report-id.md)
+[← C11](../../../docs/tasks/C11.md) · [재시험표](README.md) · [다음 오류 →](05-annual-metrics.md)
