@@ -61,7 +61,7 @@ if 'task_hours' in event or 'p06_team_start' in event or 'verification_only' in 
     errors.append('Remove obsolete time slots and single-day review settings')
 freeze=cfg['dates']['materials_freeze']
 event_day=cfg['dates']['presentation']
-if (freeze,event_day)!=('12/26','12/29'):
+if (freeze,event_day)!=('12/27','12/29'):
     errors.append('Check materials freeze and event dates')
 expected_windows={'P02':('12/11','12/11'),'P03':('12/12','12/17'),'G05':('12/17','12/20'),
                   'P04':('12/24','12/24'),'G06':('12/24','12/25'),'P05':('12/24','12/25'),'P06':('12/26','12/28'),
@@ -73,7 +73,7 @@ web_due=web_handoff['planned_date']
 if web_due!='12/27' or tuple(web_handoff.get('required_tasks',[]))!=web_tasks:
     errors.append('Check the C10/C11 final website handoff and deadline')
 expected_windows.update({k:('12/24',web_due) for k in web_tasks})
-expected_windows['G07']=(freeze,freeze)
+expected_windows['G07']=('12/26',freeze)
 holiday_tasks=('P04','G06','P05')+web_tasks
 for task in ('P02','P03','G05')+holiday_tasks:
     window=cfg['dates']['non_working_period_exceptions'].get(task,{})
@@ -103,8 +103,8 @@ for row in milestones:
     if row['date'] in ('12/23','12/24','12/25','12/26','12/27','12/28') and re.search(r'\d+:\d+',row['title']):
         errors.append('Personal time slot in milestones')
     task=row['title'].split()[0]
-    if task in web_tasks and row['owner']!=by_id.get(task,{}).get('owner'):
-        errors.append(task+': website milestone owner must match the task owner')
+    if task in web_tasks+('G07',) and row['owner']!=by_id.get(task,{}).get('owner'):
+        errors.append(task+': milestone owner must match the task owner')
     if task in expected_windows and not (task=='C09' and row['title'].startswith('C09 자료 전달 안내')):
         first,last=expected_windows[task]
         if not parse_date(first)<=parse_date(row['date'])<=parse_date(last):

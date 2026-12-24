@@ -22,7 +22,7 @@
     "pause_start": "12/7",
     "pause_end": "12/18",
     "presentation": "12/29",
-    "materials_freeze": "12/26",
+    "materials_freeze": "12/27",
     "completion_report_dates": {"C09": "12/23"},
     "non_working_period_exceptions": {
       "P02": {"start": "12/11", "end": "12/11"},

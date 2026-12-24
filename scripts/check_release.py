@@ -139,12 +139,14 @@ g04_m=[x for x in milestones if 'G03 이관 안건' in x.get('title','')]
 if len(g04_m)!=1:fail('milestones must contain exactly one current G04 row')
 elif g04_m[0]['date']!=g04.get('due') or not g04_m[0]['title'].startswith(g04.get('due','')+' 회의'):
  fail('milestones G04 date/title mismatch with task ledger')
+if periods.get('G07')!='12/26–12/27' or by['G07']['due']!=cfg['dates']['materials_freeze']:
+ fail('G07 schedule and presentation materials deadline must agree')
 schedule_paths=['README.md','PROGRESS.md','docs/TEAM_TASKS.md','docs/ROADMAP.md','docs/DECISIONS.md','docs/EVALUATION_PROTOCOL.md','docs/EVALUATION_ACCESS_CONTROL.md','docs/PDF_EVIDENCE_SPEC.md','docs/DOCUMENT_CONTROL.md','docs/POSTER_PLAN.md','deliverables/C/C01/README.md']
 schedule_paths+=['docs/DEMO.md','docs/MONITOR.md','docs/FINAL_EVENT.md','deliverables/C/C07/README.md','deliverables/C/C08/README.md','deliverables/C/C09/README.md','deliverables/C/C10/README.md','deliverables/E/E05/README.md','management/milestones.csv','templates/demo_check.csv']
 for path in schedule_paths+detail_paths:
  text=read(path)
  # Check for superseded assignments, allowing individual study and packing.
- for phrase in ['12/23 보고','12/27 G06','12/27 G07','12/27 확정본','12/28 점검 전용','12/28 최종 점검','12/26 오전','12/27 17:00','12/26 08:30','12/28 14:30','12/28 17:30']:
+ for phrase in ['12/23 보고','12/27 G06','12/28 점검 전용','12/28 최종 점검','12/26 오전','12/27 17:00','12/26 08:30','12/28 14:30','12/28 17:30']:
   if phrase in text:fail('obsolete preparation instruction: '+path+' '+phrase)
  for notice in re.findall(r'12/28[^.\n|]*',text):
   if re.search(r'업무·점검 없음|전원 업무 없음|기기 시험 진행|리허설 실시|^12/28\s*(?:P05|G06|G07)\b',notice):

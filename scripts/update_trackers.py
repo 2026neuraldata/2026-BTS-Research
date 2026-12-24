@@ -119,7 +119,7 @@ def event_summary(directory):
   f"- {entry('G06')} · 김선우가 [전시할 내용과 표시 방식]({display})을 정하고 자료를 준비함.",
   f"- {entry('P05')} · 김선우가 5분 발표·3분 질의응답 대본과 12/29 개인별 지참 장비를 확정함.",
   f"- **{period(app)}** {ref('C10','INCOPA 2023 적용',app_notes+'/')} · {ref('C11')} LLM 오류 수정(기존 3건과 추가 2건) · **담당 {app['owner']}**. 웹사이트에 모두 반영하고 주소를 공유하면 {web_reviewer}가 최종 점검함. 별도 파일 제출 없음.",
-  f"- **{period(demo_check)}** {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 웹 관련 미확인·변경 항목만 {app['due']}까지 최종본으로 확인함.",
+  f"- **{period(demo_check)}** {ref('G07','노트북 시연·테이블용 QR 사진 인쇄본·백업 시험과 모니터 전시 자료 확정',demo)}. 웹·QR·영상은 {web_reviewer}가 최종 점검한 버전으로 확인함.",
   f"- {entry('P06')} · **매우 중요** · 전원이 연구 목적부터 결과의 근거와 한계까지 자기 말로 설명할 수 있도록 각자 AI와 [GitHub 자료](https://github.com/2026neuraldata/2026-BTS-Research)로 학습함. 제출·공유·완료 보고 없음.",
   f"- {entry('P07')} · 각자 본인이 가져갈 물품만 챙김. 모임·기기 시험·리허설 없음.",
   f"- {review['start']}–{review['end']} 서면평가 {event['written_points']}점 · {dates['presentation']} 현장평가 {event['onsite_points']}점.",
