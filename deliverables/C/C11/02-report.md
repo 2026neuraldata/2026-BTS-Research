@@ -2,13 +2,25 @@
 
 **새 결과가 뜬 뒤에도 직전 PDF가 다운로드됨. 추천 보류 시 문헌 조회 중에 이전 절감액도 남아 있었음.**
 
-| 목표를 1.5 NTU로 바꾼 뒤에도 작동한 버튼 | 이때 받은 직전 PDF의 목표와 추천량 |
-|:---:|:---:|
-| ![문헌 조회 중 흐리게 보이지만 클릭할 수 있었던 PDF 버튼](screenshots/02-pdf-button.png) | ![직전 PDF의 30분 목표 3 NTU](screenshots/02-pdf-target.png)<br>![직전 PDF의 추천 주입량 40.2 mg/L](screenshots/02-pdf-dose.png) |
+**운전 판단 오른쪽 → 보고서 → PDF**
 
-| 별도 재현 · 추천 보류 시 목표 3 NTU | 같은 화면에 남은 직전 그래프의 목표 1.5 NTU |
-|:---:|:---:|
-| ![언양 원수 100 NTU와 30분 목표 3 NTU](screenshots/02-hold-input.png) | ![같은 화면 하단에 남은 이전 실험 12건과 목표 1.5 NTU](screenshots/02-hold-chart.png) |
+목표를 **1.5 NTU**로 바꿔도 ‘보고서 만들기’ 아래의 **PDF** 버튼이 작동함. [보정 전 화면](screenshots/02-pdf-button-original.png)
+
+![운전 판단 오른쪽 보고서 영역에 이전 PDF 다운로드 버튼이 남은 화면](screenshots/02-pdf-button.png)
+
+**내려받은 PDF 1쪽** · ‘입력 조건’과 ‘추천 결과’에 직전 값인 **3 NTU · 40.2 mg/L**가 남아 있음.
+
+![직전 보고서 입력 조건 표의 원수 33 NTU와 30분 목표 3 NTU](screenshots/02-pdf-target.png)
+
+![직전 보고서 추천 결과 표의 주입량 40.2 mg/L와 목표 pH 7](screenshots/02-pdf-dose.png)
+
+**별도 재현 · 추천 현황 → 비교한 Jar Test**
+
+상단은 원수 100 NTU · 목표 **3 NTU**로 추천 보류 상태임. 하단에는 직전 실험 **12건 · 목표 1.5 NTU**가 남아 있음. [보정 전 화면](screenshots/02-hold-input.png)
+
+![같은 화면 상단에는 비교할 실험이 없다는 안내, 하단에는 이전 실험 12건과 목표 1.5 NTU가 표시됨](screenshots/02-hold-chart.png)
+
+> 문헌 조회 중 앱이 흐리게 표시한 부분만 대비를 높임. PDF는 당시 내려받은 파일에서 발췌함.
 
 **시작**　언양 · FeCl₃ · 원수 33 NTU · 30분 목표 3 NTU · 현재 주입량 60 mg/L · 유량 39,734 m³/일 입력. 추천 후 **보고서 만들기** 실행.
 
