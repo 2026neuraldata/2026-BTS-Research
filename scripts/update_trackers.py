@@ -166,7 +166,7 @@ for t in sorted(tasks,key=key):
    f"- **목적** {detail_links(t['purpose'])}",
    f"- **먼저 필요한 작업** {deps(t)}",
    f"- **준비 자료** {detail_links(t['inputs'] or '관련 원문과 현황 보고서')}.",'',
-   '## 실행 순서','',
+   '## 오류별 권고사항' if task_id == 'C11' else '## 실행 순서','',
    *[f'{i}. {detail_links(step)}.' for i,step in enumerate(t['steps'].split('|'),1)],'',
    '## 제출물','',detail_links(t['deliverables'])+'.','',
    '## 완료 기준','',detail_links(t['acceptance']).rstrip('.')+'.',''
